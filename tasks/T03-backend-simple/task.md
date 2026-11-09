@@ -14,8 +14,8 @@ Input is currently only validated in the frontend. A request sent directly to th
 2. `workload` must be an integer between 1 and 3.
 3. `dueDate` is required.
 4. `category` is required.
-4. If any of these rules is violated, the backend responds with HTTP 400 and a JSON error response that names the invalid field.
-5. Valid requests behave as before.
+5. If any of these rules is violated, the backend responds with HTTP 400 and a JSON error response that names the invalid field.
+6. Valid requests behave as before.
 
 ### Constraints
 

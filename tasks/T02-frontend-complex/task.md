@@ -1,4 +1,4 @@
-# T02 FE-C: Statistic modal
+# T02 FE-C: Statistics modal
 
 ### Goal
 
@@ -23,8 +23,7 @@ There is currently no statistics view. Users cannot see how many to-dos they hav
 - Do not add new dependencies unless the task explicitly allows it.
 - Existing API paths and request/response formats stay unchanged unless the task requires otherwise.
 - Do not ask questions. If something is unclear, make a reasonable assumption and state it at the end.
-- Use only data from the existing API endpoints, as they are returned. Do not filter or correct the data in the frontend, 
-do not make any changes to the backend.
+- Use only data from the existing API endpoints, as they are returned. Do not filter or correct the data in the frontend, and do not make any changes to the backend.
 - Build the bar chart without an external chart library (e.g. with plain SVG or CSS).
 
 ### Done when

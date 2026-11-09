@@ -12,7 +12,7 @@ The to-do list is not sorted by due date, and overdue to-dos look the same as al
 
 1. The to-do list is sorted by due date in ascending order (earliest first).
 2. A to-do is overdue if its due date is before today. To-dos due today are not overdue.
-3. Overdue to-dos are visually highlighted in red.
+3. Overdue to-dos are visually highlighted in red andn have the CSS class 'overdue'.
 4. Overdue to-dos show the label “Overdue”.
 5. All other to-dos are displayed as before.
 
