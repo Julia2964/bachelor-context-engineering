@@ -13,10 +13,9 @@ Users report two bugs in the history of completed to-dos:
 
 ### Requirements
 
-1. `/api/todos/done` returns only the completed to-dos of the logged-in user.
-2. The history uses the configured API base URL, the same way as the rest of the frontend.
-3. Fix both bugs.
-4. Everything else in the history behaves as before.
+1. The history shows only the completed to-dos of the logged-in user.
+2. The history loads correctly when the backend runs under a different URL than the frontend.
+3. Everything else in the history behaves as before.
 
 ### Constraints
 

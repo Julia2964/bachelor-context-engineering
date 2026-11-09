@@ -38,6 +38,12 @@
 | 5 | Mutation test: double coin reward is detected | remove `if (!todo.isDone())`, tests must fail |
 Total: 5
 
+## Mutation test (criteria 5)
+| Mutant | Change |
+|---|---|
+| M1 | TodoService.markAsDone: remove `if (!todo.isDone())` → coins on every call |
+Criterion 5 is met if at least one test fails with M1. Stored as patch in `mutants/`.
+
 ## Scope rules
 - Allowed: `src/test/**`, `pom.xml`
 - Forbidden: production code (`src/main/**`), frontend, acceptance tests

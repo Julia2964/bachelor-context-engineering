@@ -15,7 +15,7 @@ There is currently no statistics view. Users cannot see how many to-dos they hav
 3. The modal shows the total coins earned, calculated as the sum of the workload of all completed to-dos returned by the API.
 4. The modal shows the number of open to-dos compared to completed to-dos.
 5. The modal can be closed and works on mobile (375 × 667 px) and desktop (1280 × 800 px): no horizontal scrolling, no content cut off.
-6. Category names and values are visible as text in the modal.
+6. All values (category names and counts, total coins, number of open and completed to-dos) are visible as text in the modal.
 
 ### Constraints
 

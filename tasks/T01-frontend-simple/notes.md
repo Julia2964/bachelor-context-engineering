@@ -16,7 +16,7 @@
 
 ## Decisions
 - Sorting: ascending by `dueDate` (earliest first).
-- Overdue = `dueDate` < now. Only these get the red marking and the label "Überfällig".
+- Overdue = `dueDate` < now. Only these get the red marking and the label "Overdue".
 - No backend changes.
 
 ## Expected solution

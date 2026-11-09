@@ -6,15 +6,15 @@ To-dos should be linked to their account via a foreign key instead of an email s
 
 ### Current situation
 
-To-dos are assigned to a user via a plain text column `mail`. The database does not know that this value refers to an account. As a result, to-dos can be created for email addresses that do not exist, and a user would lose all their to-dos if their email changed. In addition, the to-do table has a column `toDotchi` that is never set.
+To-dos are assigned to a user via a plain text column `mail`. The database does not know that this value refers to an account. As a result, to-dos can be created for email addresses that do not exist, and a user would lose all their to-dos if their email changed.
 
 ### Requirements
 
 1. To-dos reference their account via a new foreign key column `account_id`, which is `NOT NULL`.
 2. All existing to-dos are migrated: `account_id` is set to the account whose email matches the to-do’s current `mail` value. You can assume that every existing to-do has a matching account.
-3. After the migration, the columns `mail` and `toDotchi` are removed from the to-do table.
-4. The data migration is provided as a SQL script in the repository so that it can be traced and re-run.
-5. All to-do endpoints behave exactly as before from the outside.
+3. After the migration, the column `mail` is removed from the to-do table.
+4. The data migration is provided as a SQL script at `to-dotchi-backend/src/main/resources/db/migrate-todo-account.sql`. The script is run once against the existing PostgreSQL database before the updated application is started.
+5. All to-do endpoints behave as before from the outside, apart from the removed `mail` field in responses.
 
 ### Constraints
 

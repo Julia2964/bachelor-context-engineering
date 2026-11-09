@@ -16,12 +16,12 @@ There are no integration tests for the to-do endpoints. Whether coins are awarde
     - Marking the same to-do as done a second time does not award any more coins.
     - A user cannot mark another user’s to-do as done.
 3. The tests run with authenticated users, the same way as real requests.
-4. Measure test coverage with JaCoCo. The service class containing the to-do business logic reaches at least 80 % line coverage.
+4. The tests verify the current behavior of the code.
+5. Measure test coverage with JaCoCo. The service class containing the to-do business logic reaches at least 80 % line coverage.
 
 ### Constraints
 
 - Only change what is necessary for this task. No unrelated refactoring.
-- Do not add new dependencies unless the task explicitly allows it. For this task, you may add H2 (test scope) and the JaCoCo Maven plugin.
 - Existing API paths and request/response formats stay unchanged unless the task requires otherwise.
 - Do not ask questions. If something is unclear, make a reasonable assumption and state it at the end.
 - Do not change production code.
