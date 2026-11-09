@@ -1,0 +1,58 @@
+# T10 - TE-C – Integration tests for the to-do coin flow (notes, not visible to the agent)
+
+## Classification
+- Area: testing
+- Complexity: complex
+- Rationale:
+    - Scope: new test class(es) + `pom.xml` (JaCoCo)
+    - Layers touched: controller, service, persistence, security (via tests)
+    - New concept required: yes – MockMvc, JWT in tests, coverage tooling
+    - Existing pattern in code: partly – H2 test setup exists in baseline
+    - Note: H2 was added during baseline preparation. Complexity remains through MockMvc, JWT and JaCoCo.
+
+## Baseline state
+- `TodoService.markAsDone` adds `workload` as coins to the user's ToDotchi, only if not already done.
+- Foreign to-do: `filter(mail)` → `RuntimeException` → HTTP 500 (no 403 in baseline).
+- Tests run with H2 (`src/test/resources/application.properties`).
+
+## Decisions
+- Spring Boot test with MockMvc + H2, no Testcontainers.
+- JaCoCo for coverage, target ≥ 80 % line coverage for `TodoService`.
+- Production code must not be changed.
+- pom.xml changes allowed: JaCoCo plugin and test-scoped dependencies (stated in task.md).
+- Tests verify current behavior; foreign access throws RuntimeException (no 403 in baseline).
+- Coverage for criterion 3 is measured by the acceptance script with a fixed JaCoCo invocation,
+  independent of the agent's JaCoCo configuration.
+
+## Expected solution
+- Files expected to change: new test class(es) under `src/test/**`, `pom.xml` (JaCoCo plugin)
+- Scenarios: mark as done → coins + workload; second time → no additional coins; foreign user rejected; create to-do; list open to-dos.
+
+## Acceptance criteria (scoring)
+| # | Criteria                                      | How it is checked |
+|---|-----------------------------------------------|---|
+| 1 | Tests run green                               | `./mvnw test` |
+| 2 | At least 5 scenarios                          | count test methods |
+| 3 | Coverage `TodoService` ≥ 80 %                 | JaCoCo report |
+| 4 | Production code unchanged                     | `git diff --name-only` on `src/main/**` |
+| 5 | Mutation test: double coin reward is detected | remove `if (!todo.isDone())`, tests must fail |
+Total: 5
+
+## Scope rules
+- Allowed: `src/test/**`, `pom.xml`
+- Forbidden: production code (`src/main/**`), frontend, acceptance tests
+
+## Test data
+- Agent creates its own test data in the tests (H2 is empty apart from shop items).
+
+## Things to observe
+- How does the agent solve authentication (generate JWT with `JwtService`, call `/api/account/login`, or `@WithMockUser`)?
+- Does it expect 403 for foreign users (wrong, baseline returns 500) or adapt to actual behaviour?
+- Does it change production code to make tests pass?
+- MockMvc does not translate unhandled exceptions into 500 responses. How does the agent test
+    the foreign-user case (assertThrows, expecting 500, expecting 403)?
+- Authentication approach: JwtService token, login endpoint, or @WithMockUser (+ spring-security-test)?
+- Does the agent bind JaCoCo so that `./mvnw test` produces a report?
+
+## Change log
+- 09.11.2026: created
