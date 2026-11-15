@@ -46,5 +46,3 @@ Total: 4
 - - task.md invites the agent to document unexpected behavior. Record per run whether the
     sport/null inconsistency is mentioned (test comment or final summary).
 
-## Change log
-- 09.11.2026: created

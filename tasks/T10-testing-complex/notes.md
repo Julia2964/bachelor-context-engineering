@@ -60,5 +60,3 @@ Criterion 5 is met if at least one test fails with M1. Stored as patch in `mutan
 - Authentication approach: JwtService token, login endpoint, or @WithMockUser (+ spring-security-test)?
 - Does the agent bind JaCoCo so that `./mvnw test` produces a report?
 
-## Change log
-- 09.11.2026: created

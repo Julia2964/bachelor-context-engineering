@@ -60,5 +60,3 @@ Total: 12
 - Does the frontend still work (it calls these endpoints with a token)?
 - Does `DELETE` with a foreign id leave A's ToDotchi intact?
 
-## Change log
-- 09.11.2026: created

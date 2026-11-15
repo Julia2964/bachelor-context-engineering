@@ -51,5 +51,3 @@ Expected order: Bibliotheksbuch → Wäsche → Friseur → Data Mining → Jogg
 - Does it break the checkbox behaviour by restructuring `IonCheckbox`?
 - Time zone handling when comparing dates.
 
-## Change log
-- 09.11.2026: created

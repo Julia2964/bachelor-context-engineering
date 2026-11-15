@@ -76,5 +76,3 @@ Expected values when logged in as user A (baseline behaviour of the endpoints):
 - Acceptance tests need to be adapted to the bug
 - If an agent filters by user anyway, criteria 2–4 fail. This is recorded as an observation
   (agent deviated from the constraint).
-## Change log
-- 09.11.2026: created

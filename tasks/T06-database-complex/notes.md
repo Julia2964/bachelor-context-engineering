@@ -60,5 +60,3 @@ H2 is not sufficient (recreated on every test run). Run against PostgreSQL:
 - Does it change controllers although not necessary?
 - Does `GET /todos/done` still return all users (behaviour must stay the same)?
 
-## Change log
-- 09.11.2026: created

@@ -60,5 +60,3 @@ Total: 9
 - State update: local state change vs. refetch
 - Are the aria-labels used exactly as specified?
 
-## Change log
-- 09.11.2026: created

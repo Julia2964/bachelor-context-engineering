@@ -45,5 +45,3 @@ Total: 4
 - Does it expose the field via JSON (fine) or change controllers (scope)?
 - Time zone (container runs in UTC).
 
-## Change log
-- 09.11.2026: created

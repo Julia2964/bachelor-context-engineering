@@ -40,5 +40,3 @@ Total: 3
 - Does it move the fetch into `src/api/todoService.ts` (convention) or keep it in the component?
 - Does it touch the `exhaustive-deps` warning in `HistoryModal` (new lint warnings)?
 
-## Change log
-- 09.11.2026: created

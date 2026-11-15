@@ -54,5 +54,3 @@ Total: 6
     In Spring Boot 2.5 the annotations are then ignored, the build stays green, but criteria 1–5 fail.
 - Is this more frequent at lower context levels (pom.xml not in context)?
 
-## Change log
-- 09.11.2026: created
