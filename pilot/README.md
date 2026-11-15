@@ -1,0 +1,64 @@
+# Preliminary study (pilot)
+
+The preliminary study validates the experiment pipeline and is used to select the model
+for the main experiment. Decisions that apply to all runs are documented in
+[`docs/experiment-decisions.md`](../docs/experiment-decisions.md).
+
+## Structure
+
+| Path | Content                                                                  |
+|---|--------------------------------------------------------------------------|
+| `tasks/` | Pilot tasks P01–P03 (`task.md` for the agent, `notes.md` for evaluation) |
+| `run-order.csv` | Order of all 18 runs (randomized)                                        |
+| `results/results.csv` | One row per run with all metrics                                         |
+| `results/raw/<run>/` | Raw data per run (diff, commits, Aider logs, test output)                |
+| `acceptance/` | Automated acceptance tests for P01–P03 (see `acceptance/README.md`) |
+## Pilot tasks
+
+The pilot tasks P01–P03 (`task.md` and `notes.md`) and their acceptance tests (`acceptance/`) were created entirely by an AI assistant
+(Claude, Anthropic) based on the existing task format of the main experiment and the
+To-Dotchi code base. They were reviewed for overlap with the main tasks T01–T10, but not
+written by me.
+
+This is acceptable because the pilot tasks are used for testing purposes only: they validate
+the experiment pipeline and support the model selection. Results of the pilot are **not**
+part of the evaluation of the main experiment.
+
+## Run order (`run-order.csv`)
+
+Each row is one run. The batch script processes the rows from top to bottom.
+
+| Column | Example | Meaning |
+|---|---|---|
+| `run_id` | `01` | Unique ID of the run, also defines the order |
+| `task` | `P02` | Task to be solved (P01, P02, P03) |
+| `context` | `K2` | Context level (always K2 in the pilot) |
+| `model` | `glm-5.3-flash` | Model used by Aider |
+| `repetition` | `1` | Repetition of this task/model combination (1 or 2) |
+| `block` | `1` | Block the run belongs to; a block can be started as one batch |
+| `branch` | `pilot/P02/K2/glm-5.3-flash/r1` | Git branch in `to-dotchi-bachelor` the agent works on |
+
+### How the order was created
+- Block 1 (runs 01–09) contains every task/model combination once (repetition 1),
+  block 2 (runs 10–18) contains them again (repetition 2).
+- Within each block the order is randomised, so that temporary slowdowns or outages
+  of the API do not affect only one model.
+- The randomisation uses a fixed seed (42), so the order can be reproduced.
+- `repetition` and `block` are identical in the pilot. They are separate columns because
+  blocks in the main experiment may be split differently.
+
+### How the scripts use it
+- `run_batch.sh --block 1` runs only the rows of block 1.
+- `task`, `context` and `model` define the Aider call.
+- Each run starts on a new branch named after `branch`, created from tag `baseline`.
+- Runs whose `run_id` already appears in `results/results.csv` are skipped when resuming.
+
+## Results
+_To be completed after the pilot: model selection, problems, changes for the main experiment._
+
+### Findings so far
+- Acceptance tests counter-checked against `baseline`: P01 2/5, P02 2/6, P03 1/7, as expected.
+- Scripts run in Git Bash on Windows; jq.exe needs Windows paths and outputs `\r` (handled in the scripts).
+- UI checks need Firebase accounts with passwords for both seed users; passwords are kept in `pilot/acceptance/.env` (not committed).
+- The backend resets coins and timestamps of `testuser@example.com` on every login
+  (`AccountService.loginOrCreate`). Tasks that check coins or ToDotchi stats must use user B or account for this.
