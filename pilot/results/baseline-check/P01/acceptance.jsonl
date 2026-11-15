@@ -1,0 +1,5 @@
+{"task":"P01","criterion":1,"passed":false,"check":"cypress","description":"C1 items with price > coins have a disabled button"}
+{"task":"P01","criterion":2,"passed":false,"check":"cypress","description":"C2 unaffordable items have the class \"unaffordable\""}
+{"task":"P01","criterion":3,"passed":false,"check":"cypress","description":"C3 label \"Not enough coins\" is shown on exactly these items"}
+{"task":"P01","criterion":4,"passed":true,"check":"cypress","description":"C4 affordable items are enabled and not marked"}
+{"task":"P01","criterion":5,"passed":true,"check":"cypress","description":"C5 already bought clothing still shows \"Already bought\""}

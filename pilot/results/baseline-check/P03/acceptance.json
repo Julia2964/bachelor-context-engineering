@@ -1,0 +1,17 @@
+{
+  "task": "P03",
+  "score": 1,
+  "max_score": 7,
+  "passed_criteria": [
+    7
+  ],
+  "failed_criteria": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "infrastructure_error": false
+}
