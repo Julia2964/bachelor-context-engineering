@@ -1,0 +1,5 @@
+# --file
+to-dotchi-frontend/src/components/ShopModal.tsx
+to-dotchi-frontend/src/components/stylesheets/ShopModal.css
+# --read
+to-dotchi-frontend/src/models/types.ts

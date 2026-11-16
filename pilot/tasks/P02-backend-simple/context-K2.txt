@@ -1,0 +1,6 @@
+# --file
+to-dotchi-backend/src/main/java/com/todotchi/backend/controller/ShopController.java
+to-dotchi-backend/src/main/java/com/todotchi/backend/service/ShopService.java
+to-dotchi-backend/src/main/java/com/todotchi/backend/repository/ShopRepository.java
+# --read
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Shop.java

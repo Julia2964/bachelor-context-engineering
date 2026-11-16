@@ -1,0 +1,11 @@
+# --file
+to-dotchi-backend/src/main/java/com/todotchi/backend/controller/ToDotchiController.java
+to-dotchi-backend/src/main/java/com/todotchi/backend/service/ToDotchiService.java
+to-dotchi-frontend/src/api/toDotchiService.ts
+to-dotchi-frontend/src/pages/Home.tsx
+to-dotchi-frontend/src/pages/stylesheets/Home.css
+# --read
+to-dotchi-backend/src/main/java/com/todotchi/backend/dto/ToDotchiDto.java
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/ToDotchi.java
+to-dotchi-backend/src/main/java/com/todotchi/backend/repository/ToDotchiRepository.java
+to-dotchi-frontend/src/models/types.ts
