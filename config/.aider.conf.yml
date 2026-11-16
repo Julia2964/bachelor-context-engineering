@@ -1,0 +1,21 @@
+# Aider configuration for all experiment runs (pilot + main experiment)
+# Model, weak model, files and log paths are passed per run on the command line.
+
+# --- Experiment decisions see experiment-decisions.md ---
+edit-format: diff          # same edit format for all models
+map-tokens: 0              # repo map disabled, context only by context levels
+auto-commits: true         # every agent step is a commit
+yes-always: true           # no human interaction during runs
+
+# --- Correction rounds ---
+# Only Aider's built-in syntax check. No lint-cmd / test-cmd on purpose
+auto-lint: true            # Aider's built-in syntax check after edits (default)
+auto-test: false           # no test command run by Aider
+
+# --- Keep runs unattended and side-effect free ---
+suggest-shell-commands: false  # agent must not run shell commands (e.g. npm install)
+detect-urls: false             # no web scraping of URLs in the prompt
+gitignore: false               # do not add .aider* to To-Dotchi's .gitignore
+show-model-warnings: false     # no prompt for unknown SAIA models
+check-update: false            # no update check during runs
+analytics-disable: true        # no telemetry

@@ -28,7 +28,9 @@ Wall-clock time of the agent run (start of Aider until Aider exits). Build, chec
 | Auto commits | enabled                    | every agent step is traceable as a commit |
 | Weak model | same as main model         | no other model involved in a run |
 | Confirmations | `yes-always`               | runs without human interaction |
-
+| Config file | `config/.aider.conf.yml` | all settings in one place |
+| Lint / test by Aider | built-in syntax check only (`auto-lint`), no `lint-cmd` / `test-cmd`, `auto-test: false` | the result should reflect what the model achieves with the given context, without feedback from project checks; build, lint and tests are run after the agent run |
+| Shell commands | disabled | agent must not change the environment |
 ## Context levels
 
 The context levels are cumulative: each level contains everything from the level below.
