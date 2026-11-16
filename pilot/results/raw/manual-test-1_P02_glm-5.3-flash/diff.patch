@@ -1,0 +1,74 @@
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/ShopController.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/ShopController.java
+index f19cd97..fa04700 100644
+--- a/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/ShopController.java
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/ShopController.java
+@@ -2,8 +2,10 @@ package com.todotchi.backend.controller;
+ 
+ import com.todotchi.backend.entity.Shop;
+ import com.todotchi.backend.service.ShopService;
++import org.springframework.http.ResponseEntity;
+ import org.springframework.web.bind.annotation.GetMapping;
+ import org.springframework.web.bind.annotation.RequestMapping;
++import org.springframework.web.bind.annotation.RequestParam;
+ import org.springframework.web.bind.annotation.RestController;
+ import java.util.HashMap;
+ import java.util.Map;
+@@ -19,12 +21,24 @@ public class ShopController {
+ 
+ 
+     /**
+-     * Retrieves a list of all items available in the shop.
++     * Retrieves a list of items available in the shop, optionally filtered by category.
+      *
+-     * @return a list of Shop objects representing the items in the shop
++     * @param category optional query parameter to filter the items by category
++     * @return a list of Shop objects representing the items in the shop,
++     *         or a 400 response with a JSON error if the category is invalid
+      */
+     @GetMapping("/item")
+-    public List<Shop> getItems() {
+-        return service.findAll();
++    public ResponseEntity<?> getItems(@RequestParam(required = false) String category) {
++        if (category == null) {
++            return ResponseEntity.ok(service.findAll());
++        }
++        try {
++            Shop.Category parsedCategory = Shop.Category.valueOf(category);
++            return ResponseEntity.ok(service.findByCategory(parsedCategory));
++        } catch (IllegalArgumentException e) {
++            Map<String, String> error = new HashMap<>();
++            error.put("error", "Invalid category: " + category);
++            return ResponseEntity.badRequest().body(error);
++        }
+     }
+ }
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/repository/ShopRepository.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/repository/ShopRepository.java
+index 0762375..ca8e804 100644
+--- a/to-dotchi-backend/src/main/java/com/todotchi/backend/repository/ShopRepository.java
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/repository/ShopRepository.java
+@@ -10,4 +10,6 @@ import java.util.List;
+  */
+ public interface ShopRepository extends JpaRepository<Shop, Integer> {
+     List<Shop> findAll();
++
++    List<Shop> findByCategory(Shop.Category category);
+ }
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/service/ShopService.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/service/ShopService.java
+index 93cf316..6c36ab2 100644
+--- a/to-dotchi-backend/src/main/java/com/todotchi/backend/service/ShopService.java
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/service/ShopService.java
+@@ -20,4 +20,14 @@ public class ShopService {
+     public List<Shop> findAll() {
+         return repo.findAll();
+     }
++
++    /**
++     * Retrieves all shop items of the given category from the repository.
++     *
++     * @param category the category to filter by
++     * @return a list of shop items belonging to the given category
++     */
++    public List<Shop> findByCategory(Shop.Category category) {
++        return repo.findByCategory(category);
++    }
+ }

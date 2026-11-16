@@ -1,0 +1,1 @@
+ff055e9 feat: Shop-Items per Query-Parameter nach Kategorie filtern
