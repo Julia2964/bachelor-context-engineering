@@ -1,0 +1,1 @@
+5ea7cd2 feat: filter shop items by optional category query parameter
