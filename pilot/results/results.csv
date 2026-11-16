@@ -1,1 +1,2 @@
 run_id,task,context,model,repetition,branch,start,end,duration_s,iterations,tokens_sent,tokens_received,commits,files_changed,scope_ok,build_ok,tests_ok,lint_ok,acceptance_score,acceptance_max,infra_error,notes
+06,P01,K2,deepseek-v4-flash-0731,1,pilot/P01/K2/deepseek-v4-flash-0731/r1,2026-11-16T23:47:33+01:00,2026-11-16T23:48:01+01:00,28,1,8750,1501,1,2,1,1,NA,1,5,5,0,

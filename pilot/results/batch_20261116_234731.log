@@ -1,0 +1,12 @@
+[23:47:32] Batch start: study=pilot block=all run=06 dry_run=0
+[23:47:32] === Run 06: P01 K2 deepseek-v4-flash-0731 r1 -> pilot/P01/K2/deepseek-v4-flash-0731/r1
+[23:48:01] Agent finished (exit 0)
+[23:48:02] Check: npm ci / build / lint
+[23:50:11] Starting app
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copying
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copied
+[23:54:34] Acceptance tests
+[23:56:00] SCORE P01: 5/5
+Appended run 06: 06,P01,K2,deepseek-v4-flash-0731,1,pilot/P01/K2/deepseek-v4-flash-0731/r1,2026-11-16T23:47:33+01:00,2026-11-16T23:48:01+01:00,28,1,8750,1501,1,2,1,1,NA,1,5,5,0,
+[23:56:07] Run 06 done
+[23:56:07] Batch end
