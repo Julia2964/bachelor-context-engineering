@@ -152,8 +152,7 @@ to-dotchi/
 3. The frontend stores `token` and `accountId` in `localStorage`.
 4. Requests send `Authorization: Bearer <token>`. `JwtAuthenticationFilter` validates the
    token and sets the authenticated `Account` in the security context.
-5. `SecurityConfig` defines public paths (e.g. `/api/account/login`, `/api/shop/item`,
-   `/api/todotchi/{id}/**`); all other requests require a valid token.
+5. `SecurityConfig` defines which paths are public; all other requests require a valid token.
 
 ### Frontend
 - Routes `App.tsx`: `/login`, `/register`, `/home` (protected by `PrivateRoute`).
@@ -162,9 +161,7 @@ to-dotchi/
 - Components in `components/` render parts of the home screen and the modals
   (shop, closet, history, add to-do).
 - Most backend calls are in `src/api/*Service.ts` (`fetch` with the base URL from `env.ts`,
-  token and `accountId` read from `localStorage`). Some pages and components call `fetch`
-  directly: `Login.tsx` (login, ToDotchi creation), `Home.tsx` (account reset),
-  `HistoryModal.tsx` (done to-dos).
+  token and `accountId` read from `localStorage`). Some pages and components call `fetch` directly.
 - Shared TypeScript types are in `models/types.ts`.
 - User feedback for errors is shown with Ionic alerts (`useIonAlert`).
 
@@ -199,12 +196,7 @@ UI action in a component → callback in `Home.tsx` → function in `src/api/*Se
 | `OutfitDto` | `hatId`, `shirtId`, `trousersId` |
 
 ### Repositories (`repository/`)
-All extend `JpaRepository`. Custom query methods:
-- `AccountRepository`: `findByMail`
-- `ToDotchiRepository`: `findByOwner`, `deleteByOwner`
-- `TodoRepository`: `findById`, `findByIsDoneFalse`, `findByIsDoneFalseAndMail`, `findByIsDoneTrueOrderByDueDateDesc`, `deleteByMail`, `existsByMail`
-- `ClosetRepository`: `findAllByUser`, `deleteByUser`
-- `ShopRepository`: `findAll`
+One Spring Data JPA repository per entity (`JpaRepository`), with derived query methods.
 
 ### Initial data
 `DataInitializer` inserts the shop items on application start.
@@ -255,7 +247,6 @@ All endpoints are under `/api`. The current user is taken from the JWT
 
 Errors are returned as HTTP status codes (400, 404, 500) with a message (see section 4).
 
-## 7. Frontend modules
 ## 7. Frontend modules
 
 ### Pages (`src/pages/`)
