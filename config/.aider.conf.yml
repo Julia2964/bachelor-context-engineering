@@ -19,3 +19,6 @@ gitignore: false               # do not add .aider* to To-Dotchi's .gitignore
 show-model-warnings: false     # no prompt for unknown SAIA models
 check-update: false            # no update check during runs
 analytics-disable: true        # no telemetry
+chat-language: English         # default language for the chat
+commit-language: English       # default language for the commit
+max-chat-history-tokens: 100000   # avoid summarization of the chat during a run
