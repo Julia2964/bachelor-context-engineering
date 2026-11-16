@@ -20,14 +20,58 @@ Wall-clock time of the agent run (start of Aider until Aider exits). Build, chec
 
 ## Agent configuration
 
-| Setting | Value | Reason |
-|---|---|---|
-| Agent | Aider (version: _fill in_) | fixed for all runs |
-| Edit format | `diff` | same for all models; edit-format errors are part of the comparison |
+| Setting | Value                      | Reason |
+|---|----------------------------|---|
+| Agent | Aider (version:0.86.2)     | fixed for all runs |
+| Edit format | `diff`                     | same for all models; edit-format errors are part of the comparison |
 | Repo map | disabled (`map-tokens: 0`) | context is controlled only via the context levels |
-| Auto commits | enabled | every agent step is traceable as a commit |
-| Weak model | same as main model | no other model involved in a run |
-| Confirmations | `yes-always` | runs without human interaction |
+| Auto commits | enabled                    | every agent step is traceable as a commit |
+| Weak model | same as main model         | no other model involved in a run |
+| Confirmations | `yes-always`               | runs without human interaction |
+
+## Context levels
+
+The context levels are cumulative: each level contains everything from the level below.
+
+| Level | Content | Passed to Aider as |
+|---|---|---|
+| K1 | Task-relevant files | `--file` (editable) and `--read` (read-only) |
+| K2 | K1 + project structure document `shared-context/project-structure.md` | additionally `--read` |
+| K3 | Entire repository | _to be defined before the main experiment_ |
+
+The pilot uses K2 only.
+
+### Selection of task-relevant files (K1)
+
+- **Editable files (`--file`):** the files expected to change, as listed under
+  "Expected solution" in the task's `notes.md`.
+- **Read-only files (`--read`):** types and classes that are used directly at the
+  code locations to be changed (e.g. DTOs, entities, enums, repository interfaces,
+  frontend type definitions). Only one level of dependencies is included; other
+  imports of the changed files are not added.
+- New files that a solution may create are not part of the context; the agent has to create them itself.
+- The file list of each task is stored in `<task folder>/context-K2.txt` and stays the same for all runs of that task.
+
+Main experiment: the editable files are taken from the diff of my own reference solution
+(`git diff --name-only baseline..<reference branch>`), the read-only files follow the same rule as above.
+
+### Project structure document (K2)
+
+`shared-context/project-structure.md` describes the tech stack, the file tree,
+the architecture and data flow, the data model and the API endpoints.
+It is the same for all tasks and is not changed after it was committed
+(commit: _fill in_).
+- The file tree in the structure document contains all source, test, build and run configuration files; project metadata, editor/platform configuration and static placeholder files are omitted.
+- Size: 3,259 tokens (approximation via Aider `/tokens`, default tokenizer; actual token counts per model are taken from the run logs).
+
+### Excluded from the context
+
+- `notes.md` of a task is never part of the context, because it contains the expected solution
+  and the acceptance criteria.
+- Acceptance tests, seed data and result files are never part of the context.
+- Aider's repo map is disabled (`map-tokens: 0`), so the agent receives no context
+  beyond the defined level.
+- `shared-context/raw/` contains the raw data used to write the structure document and is never part of the context.
 
 ## Runs
 
@@ -41,4 +85,6 @@ Wall-clock time of the agent run (start of Aider until Aider exits). Build, chec
 - Context level fixed at K2
 - Models: glm-5.3-flash, qwen3-coder-next, deepseek-v4-flash-0731
 - Goal: validate the experiment pipeline and select the model for the main experiment
+
+
 
