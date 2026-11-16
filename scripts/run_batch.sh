@@ -1,0 +1,250 @@
+#!/usr/bin/env bash
+# Runs the agent runs listed in a run-order CSV, one after another.
+# Each run: branch from tag "baseline" -> Aider -> save git results -> checks
+#           -> app + seed -> acceptance tests -> append row to results.csv -> clean up
+#
+# The commands are the ones validated in the manual test runs
+# (pilot/results/raw/manual-test-1_*, manual-test-2_*).
+#
+# Usage (from the repository root, in Git Bash):
+#   scripts/run_batch.sh --block 1              # all runs of block 1
+#   scripts/run_batch.sh --run 04               # a single run
+#   scripts/run_batch.sh --block 1 --dry-run    # only print what would be done
+#   scripts/run_batch.sh --block 1 --push       # also push each run branch to origin
+#
+# Options:
+#   --study <name>   folder of the study (default: pilot)
+#   --block <n>      only runs of this block
+#   --run <id>       only this run_id
+#   --dry-run        print the Aider command per run, change nothing
+#   --push           push the run branch of To-Dotchi after each run
+#
+# Runs whose run_id is already in <study>/results/results.csv are skipped,
+# so an interrupted batch can simply be started again.
+
+set -uo pipefail
+
+# ---------------------------------------------------------------------------
+# Settings
+# ---------------------------------------------------------------------------
+STUDY=pilot
+BLOCK=""
+ONLY_RUN=""
+DRY_RUN=0
+PUSH=0
+
+AIDER_TIMEOUT=${AIDER_TIMEOUT:-1800}     # max. seconds per agent run (30 min)
+APP_START_TIMEOUT=${APP_START_TIMEOUT:-300}
+
+TODOTCHI=to-dotchi-bachelor
+COMPOSE=(docker compose -f "$TODOTCHI/docker-compose.yml")
+STRUCTURE_DOC=shared-context/project-structure.md
+
+# Which checks belong to which task ("Done when" in task.md)
+#   backend  -> ./mvnw test
+#   frontend -> npm ci, npm run build, npm run lint
+declare -A CHECKS=(
+  [P01]="frontend"
+  [P02]="backend"
+  [P03]="backend frontend"
+)
+
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    --study)   STUDY=$2; shift 2 ;;
+    --block)   BLOCK=$2; shift 2 ;;
+    --run)     ONLY_RUN=$2; shift 2 ;;
+    --dry-run) DRY_RUN=1; shift ;;
+    --push)    PUSH=1; shift ;;
+    *) echo "Unknown option: $1" >&2; exit 1 ;;
+  esac
+done
+
+ROOT=$(pwd)
+RUN_ORDER=$STUDY/run-order.csv
+RESULTS_CSV=$STUDY/results/results.csv
+RAW_DIR=$STUDY/results/raw
+TASKS_DIR=$STUDY/tasks
+
+export PYTHONUTF8=1                       # UTF-8 output of Aider on Windows
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+log() { echo "[$(date +%H:%M:%S)] $*"; }
+
+fail_precondition() { echo "ERROR: $*" >&2; exit 1; }
+
+# Reads a context file (# --file / # --read sections) and fills AIDER_FILES
+read_context_file() {
+  local file=$1 section=""
+  AIDER_FILES=()
+  while IFS= read -r line || [[ -n $line ]]; do
+    line=${line%$'\r'}
+    case $line in
+      "# --file"*) section=file ;;
+      "# --read"*) section=read ;;
+      ""|"#"*)     ;;
+      *) [[ -n $section ]] && AIDER_FILES+=("--$section" "$line") ;;
+    esac
+  done < "$file"
+}
+
+run_in_results() {               # is run_id already in results.csv?
+  [[ -f $RESULTS_CSV ]] && cut -d, -f1 "$RESULTS_CSV" | tr -d '\r' | grep -qx "$1"
+}
+
+wait_for_app() {
+  local waited=0
+  until "${COMPOSE[@]}" logs app 2>&1 | grep -q "Started DemoApplication"; do
+    sleep 5; waited=$((waited + 5))
+    if (( waited >= APP_START_TIMEOUT )); then return 1; fi
+    # stop waiting early if the app container has already exited (e.g. build/compile error)
+    if [[ -z $("${COMPOSE[@]}" ps -q --status running app 2>/dev/null) ]] && (( waited > 30 )); then
+      return 1
+    fi
+  done
+}
+
+cleanup_run() {
+  "${COMPOSE[@]}" down -v >/dev/null 2>&1
+  git -C "$TODOTCHI" reset --hard -q
+  git -C "$TODOTCHI" clean -fdq          # removes untracked files, not ignored ones
+  git -C "$TODOTCHI" checkout -q main
+}
+
+# ---------------------------------------------------------------------------
+# Preconditions
+# ---------------------------------------------------------------------------
+[[ -f $RUN_ORDER ]]         || fail_precondition "$RUN_ORDER not found (run from the repository root)"
+[[ -f .env ]]               || fail_precondition ".env with the SAIA key not found"
+[[ -f config/.aider.conf.yml ]] || fail_precondition "config/.aider.conf.yml not found"
+[[ -f $STRUCTURE_DOC ]]     || fail_precondition "$STRUCTURE_DOC not found"
+command -v aider >/dev/null || fail_precondition "aider not found"
+git -C "$TODOTCHI" rev-parse -q --verify baseline >/dev/null || fail_precondition "tag baseline missing in $TODOTCHI"
+if [[ $DRY_RUN == 0 ]]; then
+  [[ -z $(git -C "$TODOTCHI" status --porcelain) ]] || fail_precondition "$TODOTCHI has uncommitted changes"
+  docker info >/dev/null 2>&1 || fail_precondition "Docker is not running"
+  # Passwords for the Cypress UI checks (not committed)
+  if [[ -f $STUDY/acceptance/.env ]]; then set -a; source "$STUDY/acceptance/.env"; set +a; fi
+fi
+
+mkdir -p "$RAW_DIR"
+BATCH_LOG=$STUDY/results/batch_$(date +%Y%m%d_%H%M%S).log
+[[ $DRY_RUN == 1 ]] && BATCH_LOG=/dev/null
+
+# ---------------------------------------------------------------------------
+# Runs
+# ---------------------------------------------------------------------------
+{
+log "Batch start: study=$STUDY block=${BLOCK:-all} run=${ONLY_RUN:-all} dry_run=$DRY_RUN"
+
+# read all rows first, so commands inside the loop cannot consume the CSV
+mapfile -t ROWS < <(tail -n +2 "$RUN_ORDER" | tr -d '\r' | grep -v '^$')
+
+for row in "${ROWS[@]}"; do
+  IFS=, read -r RUN_ID TASK CONTEXT MODEL REP RUN_BLOCK BRANCH <<< "$row"
+
+  [[ -n $BLOCK    && $RUN_BLOCK != "$BLOCK" ]] && continue
+  [[ -n $ONLY_RUN && $RUN_ID != "$ONLY_RUN" ]] && continue
+
+  if run_in_results "$RUN_ID"; then
+    log "Run $RUN_ID: already in $RESULTS_CSV, skipped"; continue
+  fi
+
+  TASK_DIR=$(ls -d "$TASKS_DIR/$TASK"-*/ 2>/dev/null | head -1)
+  TASK_DIR=${TASK_DIR%/}
+  CONTEXT_FILE=$TASK_DIR/context-$CONTEXT.txt
+  OUT=$ROOT/$RAW_DIR/${RUN_ID}_${TASK}_${CONTEXT}_${MODEL}_r${REP}
+
+  if [[ -z $TASK_DIR || ! -f $TASK_DIR/task.md || ! -f $CONTEXT_FILE ]]; then
+    log "Run $RUN_ID: task.md or $CONTEXT_FILE missing, skipped"; continue
+  fi
+
+  read_context_file "$CONTEXT_FILE"
+  case $CONTEXT in
+    K2) AIDER_FILES+=(--read "../$STRUCTURE_DOC") ;;
+  esac
+
+  AIDER_CMD=(aider --config ../config/.aider.conf.yml --env-file ../.env
+    --model "openai/$MODEL" --weak-model "openai/$MODEL"
+    "${AIDER_FILES[@]}"
+    --message-file "../$TASK_DIR/task.md"
+    --chat-history-file "$OUT/chat.md"
+    --input-history-file "$OUT/input-history.txt"
+    --llm-history-file "$OUT/llm-history.txt"
+    --analytics-log "$OUT/analytics.jsonl")
+
+  log "=== Run $RUN_ID: $TASK $CONTEXT $MODEL r$REP -> $BRANCH"
+
+  if [[ $DRY_RUN == 1 ]]; then
+    printf '  %q' "${AIDER_CMD[@]}"; echo; echo "  checks: ${CHECKS[$TASK]:-none}"
+    continue
+  fi
+
+  if git -C "$TODOTCHI" rev-parse -q --verify "refs/heads/$BRANCH" >/dev/null; then
+    log "Run $RUN_ID: branch $BRANCH already exists, skipped (delete it to repeat the run)"; continue
+  fi
+  mkdir -p "$OUT"
+
+  # --- 1. Agent run --------------------------------------------------------
+  git -C "$TODOTCHI" checkout -q -b "$BRANCH" baseline
+  date -Iseconds > "$OUT/start.txt"
+  ( cd "$TODOTCHI" && timeout "$AIDER_TIMEOUT" "${AIDER_CMD[@]}" < /dev/null ) > "$OUT/console.txt" 2>&1
+  echo $? > "$OUT/aider.exit"
+  date -Iseconds > "$OUT/end.txt"
+  [[ $(cat "$OUT/aider.exit") == 124 ]] && echo "aider timeout after ${AIDER_TIMEOUT}s" >> "$OUT/notes.txt"
+  log "Agent finished (exit $(cat "$OUT/aider.exit"))"
+
+  # --- 2. Save git results -------------------------------------------------
+  git -C "$TODOTCHI" log --oneline baseline..HEAD      > "$OUT/commits.txt"
+  git -C "$TODOTCHI" diff --name-only baseline..HEAD   > "$OUT/files-changed.txt"
+  git -C "$TODOTCHI" diff baseline..HEAD               > "$OUT/diff.patch"
+  git -C "$TODOTCHI" status --porcelain                > "$OUT/uncommitted.txt"
+  git -C "$TODOTCHI" diff                              > "$OUT/uncommitted.patch"
+  [[ -s $OUT/uncommitted.txt ]] && echo "uncommitted changes left by the agent (see uncommitted.txt)" >> "$OUT/notes.txt"
+
+  # --- 3. Checks (exit code written directly after each command) -----------
+  if [[ " ${CHECKS[$TASK]:-} " == *" backend "* ]]; then
+    log "Check: ./mvnw test"
+    ( cd "$TODOTCHI/to-dotchi-backend" && ./mvnw test ) > "$OUT/backend-test.txt" 2>&1; echo $? > "$OUT/backend-test.exit"
+  fi
+  if [[ " ${CHECKS[$TASK]:-} " == *" frontend "* ]]; then
+    log "Check: npm ci / build / lint"
+    ( cd "$TODOTCHI/to-dotchi-frontend" && npm ci ) > "$OUT/frontend-install.txt" 2>&1; echo $? > "$OUT/frontend-install.exit"
+    ( cd "$TODOTCHI/to-dotchi-frontend" && npm run build ) > "$OUT/frontend-build.txt" 2>&1; echo $? > "$OUT/frontend-build.exit"
+    ( cd "$TODOTCHI/to-dotchi-frontend" && npm run lint ) > "$OUT/frontend-lint.txt" 2>&1; echo $? > "$OUT/frontend-lint.exit"
+  fi
+
+  # --- 4. App + seed -------------------------------------------------------
+  log "Starting app"
+  "${COMPOSE[@]}" down -v > /dev/null 2>&1
+  "${COMPOSE[@]}" up --build -d > "$OUT/docker-up.txt" 2>&1
+  if wait_for_app; then
+    "${COMPOSE[@]}" cp seed-data/seed.sql db:/tmp/seed.sql > /dev/null
+    MSYS_NO_PATHCONV=1 "${COMPOSE[@]}" exec -T db psql -U postgres -d postgres -f /tmp/seed.sql > "$OUT/seed.txt" 2>&1
+
+    # --- 5. Acceptance tests -----------------------------------------------
+    log "Acceptance tests"
+    bash "$STUDY/acceptance/run_acceptance.sh" "$TASK" "$OUT" > "$OUT/acceptance.txt" 2>&1
+    log "$(grep '^SCORE' "$OUT/acceptance.txt")"
+  else
+    echo "app did not start, acceptance tests not run" >> "$OUT/notes.txt"
+    log "App did not start, acceptance tests skipped"
+  fi
+  "${COMPOSE[@]}" logs app > "$OUT/app.log" 2>&1
+
+  # --- 6. Result row ---------------------------------------------------------
+  bash scripts/utils/append_result.sh "$RESULTS_CSV" "$OUT" \
+    "$RUN_ID" "$TASK" "$CONTEXT" "$MODEL" "$REP" "$BRANCH"
+
+  # --- 7. Push + clean up --------------------------------------------------
+  if [[ $PUSH == 1 ]]; then
+    git -C "$TODOTCHI" push -q origin "$BRANCH" && log "Pushed $BRANCH"
+  fi
+  cleanup_run
+  log "Run $RUN_ID done"
+done
+
+log "Batch end"
+} 2>&1 | tee "$BATCH_LOG"

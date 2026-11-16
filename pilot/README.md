@@ -62,3 +62,9 @@ _To be completed after the pilot: model selection, problems, changes for the mai
 - UI checks need Firebase accounts with passwords for both seed users; passwords are kept in `pilot/acceptance/.env` (not committed).
 - The backend resets coins and timestamps of `testuser@example.com` on every login
   (`AccountService.loginOrCreate`). Tasks that check coins or ToDotchi stats must use user B or account for this.
+- Run 06 was executed first, separately, as a test of the frontend path (npm, Cypress); the remaining runs of block 1 follow in the defined order.
+
+### Changes for the main experiment
+- Move main tasks into `main/` (same structure as `pilot/`).
+- `run_batch.sh`: add T01–T10 to `CHECKS`, add context levels K1 and K3.
+- `run_acceptance.sh`: add T01–T10 to `MAX_SCORE`.

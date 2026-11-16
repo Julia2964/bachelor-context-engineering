@@ -36,7 +36,7 @@ Cypress test titles start with `C<number>`, so results can be mapped to criteria
 From the repository root, with the app running (agent's code) and `seed-data/seed.sql` loaded on a fresh database:
 
 ```bash
-pilot/acceptance/run_acceptance.sh P02 pilot/results/raw/04_P02_qwen3-coder-next_r1
+pilot/acceptance/run_acceptance.sh P02 pilot/results/raw/04_P02_K2_qwen3-coder-next_r1
 ```
 
 Output in the given folder:
