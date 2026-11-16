@@ -3,7 +3,7 @@
 | Item | Value            |
 |---|------------------|
 | Git tag | baseline         |
-| Commit | a9edeeb          |
+| Commit | a9edeeb013601d64a11fe61ed65966be29428f2c          |
 | JDK | Corretto 17.0.21 |
 | Node | v22.11.0         |
 

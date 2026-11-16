@@ -60,9 +60,9 @@ Main experiment: the editable files are taken from the diff of my own reference 
 `shared-context/project-structure.md` describes the tech stack, the file tree,
 the architecture and data flow, the data model and the API endpoints.
 It is the same for all tasks and is not changed after it was committed
-(commit: _fill in_).
+(commit: e6d76c40b60a999ae8fa865729065288d4bff1ab).
 - The file tree in the structure document contains all source, test, build and run configuration files; project metadata, editor/platform configuration and static placeholder files are omitted.
-- Size: 3,259 tokens (approximation via Aider `/tokens`, default tokenizer; actual token counts per model are taken from the run logs).
+- Size: 3,109 tokens (approximation via Aider `/tokens`, default tokenizer; actual token counts per model are taken from the run logs).
 
 ### Excluded from the context
 
