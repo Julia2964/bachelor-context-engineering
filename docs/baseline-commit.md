@@ -1,11 +1,11 @@
 # Baseline
 
-| Item | Value |
-|---|---|
-| Git tag | baseline |
-| Commit | (hash after tagging) |
+| Item | Value            |
+|---|------------------|
+| Git tag | baseline         |
+| Commit | a9edeeb          |
 | JDK | Corretto 17.0.21 |
-| Node | (output of `node -v`) |
+| Node | v22.11.0         |
 
 ## Static analysis
 
