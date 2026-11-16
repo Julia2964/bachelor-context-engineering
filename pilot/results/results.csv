@@ -1,0 +1,1 @@
+run_id,task,context,model,repetition,branch,start,end,duration_s,iterations,tokens_sent,tokens_received,commits,files_changed,scope_ok,build_ok,tests_ok,lint_ok,acceptance_score,acceptance_max,infra_error,notes
