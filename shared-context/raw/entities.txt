@@ -1,0 +1,42 @@
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Account.java:7:@Table(name = "account")
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Account.java:12:    private int id;
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Account.java:15:    private String mail;
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Closet.java:9:@Table(name = "closet")
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Closet.java:14:    private int id;
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Closet.java:16:    @ManyToOne(fetch = FetchType.EAGER)
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Closet.java:18:    private Shop item;
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Closet.java:20:    @ManyToOne(fetch = FetchType.EAGER)
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Closet.java:22:    private Account user;
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Shop.java:9:@Table(name = "shop")
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Shop.java:14:    private int id;
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Shop.java:18:    private Category category;
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Shop.java:21:    private String description;
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Shop.java:24:    private String image;
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Shop.java:27:    private int price;
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Shop.java:29:    public enum Category {
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Todo.java:6:@Table(name = "todo")
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Todo.java:23:    @ManyToOne
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Todo.java:33:    public enum Category {
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Todo.java:37:    private String mail;
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/ToDotchi.java:11:@Table(name = "to_dotchi")
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/ToDotchi.java:16:    private int id;
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/ToDotchi.java:18:    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/ToDotchi.java:20:    private Account owner;
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/ToDotchi.java:23:    private String name;
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/ToDotchi.java:26:    private int hunger = 3;
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/ToDotchi.java:29:    private int thirst = 3;
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/ToDotchi.java:32:    private int happiness = 2;
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/ToDotchi.java:35:    private int smartness = 1;
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/ToDotchi.java:38:    private int sport = 1;
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/ToDotchi.java:41:    private LocalDateTime lastMeal;
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/ToDotchi.java:44:    private LocalDateTime lastDrink;
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/ToDotchi.java:47:    private LocalDateTime lastFun;
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/ToDotchi.java:50:    private LocalDateTime lastLearn;
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/ToDotchi.java:53:    private LocalDateTime lastSport;
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/ToDotchi.java:55:    @ManyToOne(fetch = FetchType.LAZY)
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/ToDotchi.java:57:    private Closet shirt;
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/ToDotchi.java:59:    @ManyToOne(fetch = FetchType.LAZY)
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/ToDotchi.java:61:    private Closet trousers;
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/ToDotchi.java:63:    @ManyToOne(fetch = FetchType.LAZY)
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/ToDotchi.java:65:    private Closet hat;
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/ToDotchi.java:68:    private int coins = 10;

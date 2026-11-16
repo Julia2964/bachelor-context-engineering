@@ -1,0 +1,135 @@
+.gitignore
+.gitlab-ci.yml
+CHANGELOG.md
+CONTRIBUTING.md
+Dockerfile
+LICENSE
+README.md
+docker-compose.db.yml
+docker-compose.yml
+pom.xml
+to-dotchi-backend/
+  pom.xml
+  src/
+    main/
+      java/
+        com/
+          todotchi/
+            backend/
+              DemoApplication.java
+              WebConfig.java
+              controller/
+                AccountController.java
+                ClosetController.java
+                ShopController.java
+                SpaForwardingController.java
+                ToDotchiController.java
+                TodoController.java
+              dto/
+                ClosetDto.java
+                LoginResponseDto.java
+                OutfitDto.java
+                ShopDto.java
+                ToDoDto.java
+                ToDotchiDto.java
+              entity/
+                Account.java
+                Closet.java
+                Shop.java
+                ToDotchi.java
+                Todo.java
+              initializer/
+                DataInitializer.java
+              repository/
+                AccountRepository.java
+                ClosetRepository.java
+                ShopRepository.java
+                ToDotchiRepository.java
+                TodoRepository.java
+              security/
+                JwtAuthenticationFilter.java
+                SecurityConfig.java
+              service/
+                AccountService.java
+                ClosetService.java
+                JwtService.java
+                ShopService.java
+                ToDotchiService.java
+                TodoService.java
+      resources/
+        application.properties
+        static/
+          .gitkeep
+    test/
+      java/
+        com/
+          todotchi/
+            backend/
+              DemoApplicationTests.java
+      resources/
+        application.properties
+to-dotchi-frontend/
+  .browserslistrc
+  .gitignore
+  .vscode/
+    extensions.json
+  capacitor.config.ts
+  cypress.config.ts
+  cypress/
+    e2e/
+      test.cy.ts
+    fixtures/
+      example.json
+    support/
+      commands.ts
+      e2e.ts
+  eslint.config.js
+  index.html
+  ionic.config.json
+  package.json
+  public/
+    manifest.json
+  src/
+    App.test.tsx
+    App.tsx
+    api/
+      closetService.ts
+      shopService.ts
+      toDotchiService.ts
+      todoService.ts
+    components/
+      AddTodoModal.tsx
+      AuthContext.tsx
+      ClosetModal.tsx
+      HistoryModal.tsx
+      PrivateRoute.tsx
+      ShopModal.tsx
+      ToDotchiAnimation.tsx
+      ToDotchiStatus.tsx
+      TodoList.tsx
+      stylesheets/
+        AddTodoModal.css
+        ClosetModal.css
+        ShopModal.css
+        ToDotchiStatus.css
+        TodoList.css
+    env.ts
+    firebaseConfig.ts
+    main.tsx
+    models/
+      types.ts
+    pages/
+      Home.tsx
+      Login.tsx
+      Register.tsx
+      stylesheets/
+        Home.css
+        Login.css
+    setupTests.ts
+    theme/
+      global.css
+      variables.css
+    vite-env.d.ts
+  tsconfig.json
+  tsconfig.node.json
+  vite.config.ts
