@@ -1,0 +1,1 @@
+209d042 feat: disable unaffordable shop items and show "Not enough coins"

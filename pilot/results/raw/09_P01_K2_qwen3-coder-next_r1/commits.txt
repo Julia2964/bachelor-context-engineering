@@ -1,0 +1,1 @@
+9e496c2 feat: disable unaffordable shop items with visual styling

@@ -1,0 +1,226 @@
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/ToDotchiController.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/ToDotchiController.java
+index 4f3afee..6058deb 100644
+--- a/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/ToDotchiController.java
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/ToDotchiController.java
+@@ -248,4 +248,19 @@ public class ToDotchiController {
+         ToDotchiDto dto = service.toDto(updated);
+         return ResponseEntity.ok(dto);
+     }
++
++    @PutMapping("/{id}/name")
++    public ResponseEntity<ToDotchiDto> updateName(
++            @PathVariable int id,
++            @RequestBody NameUpdateDto nameDto
++    ) {
++        String mail = SecurityContextHolder.getContext().getAuthentication().getName();
++        try {
++            ToDotchi updated = service.updateName(id, nameDto.getName(), mail);
++            ToDotchiDto dto = service.toDto(updated);
++            return ResponseEntity.ok(dto);
++        } catch (IllegalArgumentException e) {
++            return ResponseEntity.badRequest().body(null);
++        }
++    }
+ }
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/service/ToDotchiService.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/service/ToDotchiService.java
+index 43c98a5..5f128b0 100644
+--- a/to-dotchi-backend/src/main/java/com/todotchi/backend/service/ToDotchiService.java
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/service/ToDotchiService.java
+@@ -345,5 +345,27 @@ public class ToDotchiService {
+ 
+         return toDotchiRepository.save(todotchi);
+     }
++
++    /**
++     * Updates the name of a ToDotchi
++     * @param todotchiId ID of the ToDotchi
++     * @param name new name (will be trimmed)
++     * @return updated ToDotchi
++     * @throws IllegalArgumentException if name is empty or longer than 20 characters
++     */
++    public ToDotchi updateName(int todotchiId, String name, String mail) {
++        ToDotchi todotchi = getById(todotchiId, mail);
++        
++        String trimmedName = name.trim();
++        if (trimmedName.isEmpty()) {
++            throw new IllegalArgumentException("Name cannot be empty");
++        }
++        if (trimmedName.length() > 20) {
++            throw new IllegalArgumentException("Name cannot be longer than 20 characters");
++        }
++        
++        todotchi.setName(trimmedName);
++        return toDotchiRepository.save(todotchi);
++    }
+ }
+ 
+diff --git a/to-dotchi-frontend/src/models/types.ts b/to-dotchi-frontend/src/models/types.ts
+index 8843637..cbc8fd2 100644
+--- a/to-dotchi-frontend/src/models/types.ts
++++ b/to-dotchi-frontend/src/models/types.ts
+@@ -55,6 +55,9 @@ export interface ToDotchi {
+     smartness: number;
+     sport: number;
+     coins: number;
++    hatId?: number;
++    shirtId?: number;
++    trousersId?: number;
+ }
+ 
+ export interface WornItems {
+@@ -71,4 +74,4 @@ export interface DoneTodo {
+     dueDate: string;
+     category: string;
+     workload: number;
+-}
+\ No newline at end of file
++}
+diff --git a/to-dotchi-frontend/src/pages/Home.tsx b/to-dotchi-frontend/src/pages/Home.tsx
+index abcf8df..6c58d0c 100644
+--- a/to-dotchi-frontend/src/pages/Home.tsx
++++ b/to-dotchi-frontend/src/pages/Home.tsx
+@@ -32,6 +32,8 @@ const Home: React.FC = () => {
+     const [showShopModal, setShowShopModal] = useState(false);
+     const [showHistoryModal, setShowHistoryModal] = useState(false);
+     const [showClosetModal, setShowClosetModal] = useState(false);
++    const [showRenameModal, setShowRenameModal] = useState(false);
++    const [renameInput, setRenameInput] = useState('');
+     const [selectedCategory, setSelectedCategory] = useState<Category>('food');
+     const [currentCategory, setCurrentCategory] = useState<ClosetCategory>('hat');
+     const [todos, setTodos] = useState<Todo[]>([]);
+@@ -147,6 +149,37 @@ const Home: React.FC = () => {
+         loadTodos();
+     }, []);
+ 
++    const handleRenameToDotchi = async () => {
++        const trimmedName = renameInput.trim();
++        if (!trimmedName || trimmedName.length > 20) {
++            alert('Name must be between 1 and 20 characters');
++            return;
++        }
++
++        try {
++            const token = localStorage.getItem('token');
++            const response = await fetch(`${env.VITE_API_BASE_URL}/api/todotchi/${toDotchi?.id}/name`, {
++                method: 'PUT',
++                headers: {
++                    'Content-Type': 'application/json',
++                    'Authorization': `Bearer ${token}`,
++                },
++                body: JSON.stringify({ name: trimmedName }),
++            });
++
++            if (response.ok) {
++                const updatedToDotchi = await response.json();
++                setToDotchi(updatedToDotchi);
++                setShowRenameModal(false);
++            } else {
++                alert('Failed to rename ToDotchi. Name must be between 1 and 20 characters.');
++            }
++        } catch (error) {
++            console.error('Error renaming ToDotchi:', error);
++            alert('An error occurred while renaming ToDotchi.');
++        }
++    };
++
+ 
+     /**
+      * Handles the click event for resetting all user data.
+@@ -227,6 +260,26 @@ const Home: React.FC = () => {
+                 <div className="container">
+                     <div className="todotchi-name">
+                         {toDotchi?.name ?? 'test'}
++                        <button 
++                            aria-label="Rename ToDotchi" 
++                            onClick={() => {
++                                if (toDotchi) {
++                                    setRenameInput(toDotchi.name);
++                                    setShowRenameModal(true);
++                                }
++                            }}
++                            style={{
++                                marginLeft: '10px',
++                                background: 'none',
++                                border: 'none',
++                                cursor: 'pointer',
++                                padding: '5px',
++                                fontSize: '1rem',
++                                color: 'var(--pink-main)'
++                            }}
++                        >
++                            ✎
++                        </button>
+                     </div>
+                         <ToDotchiAnimation>
+                             {(faceState, triggerHappyFace, triggerEatFace, triggerDrinkFace) => (
+@@ -290,6 +343,70 @@ const Home: React.FC = () => {
+                                         isOpen={showHistoryModal}
+                                         onClose={() => setShowHistoryModal(false)}
+                                     />
++
++                                    {showRenameModal && toDotchi && (
++                                        <div style={{
++                                            position: 'fixed',
++                                            top: 0,
++                                            left: 0,
++                                            right: 0,
++                                            bottom: 0,
++                                            background: 'rgba(0,0,0,0.5)',
++                                            display: 'flex',
++                                            justifyContent: 'center',
++                                            alignItems: 'center',
++                                            zIndex: 1000
++                                        }}>
++                                            <div style={{
++                                                background: 'white',
++                                                padding: '20px',
++                                                borderRadius: '10px',
++                                                textAlign: 'center'
++                                            }}>
++                                                <input
++                                                    type="text"
++                                                    value={renameInput}
++                                                    onChange={(e) => setRenameInput(e.target.value)}
++                                                    style={{
++                                                        padding: '10px',
++                                                        fontSize: '1.2rem',
++                                                        width: '200px',
++                                                        marginBottom: '10px'
++                                                    }}
++                                                    placeholder="Enter new name"
++                                                />
++                                                <br />
++                                                <button
++                                                    aria-label="Save name"
++                                                    onClick={handleRenameToDotchi}
++                                                    style={{
++                                                        padding: '10px 20px',
++                                                        fontSize: '1rem',
++                                                        background: 'var(--pink-light)',
++                                                        border: '2px solid var(--pink-main)',
++                                                        borderRadius: '5px',
++                                                        cursor: 'pointer',
++                                                        marginRight: '10px'
++                                                    }}
++                                                >
++                                                    Save
++                                                </button>
++                                                <button
++                                                    onClick={() => setShowRenameModal(false)}
++                                                    style={{
++                                                        padding: '10px 20px',
++                                                        fontSize: '1rem',
++                                                        background: '#f0f0f0',
++                                                        border: '2px solid #ccc',
++                                                        borderRadius: '5px',
++                                                        cursor: 'pointer'
++                                                    }}
++                                                >
++                                                    Cancel
++                                                </button>
++                                            </div>
++                                        </div>
++                                    )}
+                                 </>
+                             )}
+                         </ToDotchiAnimation>

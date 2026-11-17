@@ -1,0 +1,1 @@
+2ae4cf6 feat: add rename ToDotchi functionality with PUT /api/todotchi/{id}/name endpoint

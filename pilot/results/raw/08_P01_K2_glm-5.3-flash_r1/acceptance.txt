@@ -1,0 +1,24 @@
+== Acceptance checks P01
+-- setup.sql
+-- UI checks (Cypress)
+
+
+DevTools listening on ws://127.0.0.1:51379/devtools/browser/265e17d1-3a63-4c5f-92c8-3a4adbd8411c
+
+
+  P01 acceptance
+    √ C1 items with price > coins have a disabled button (13982ms)
+    √ C2 unaffordable items have the class "unaffordable" (12547ms)
+    √ C3 label "Not enough coins" is shown on exactly these items (14288ms)
+    √ C4 affordable items are enabled and not marked (13058ms)
+    √ C5 already bought clothing still shows "Already bought" (16097ms)
+
+
+  5 passing (1m)
+
+  [PASS] C1 items with price > coins have a disabled button
+  [PASS] C2 unaffordable items have the class "unaffordable"
+  [PASS] C3 label "Not enough coins" is shown on exactly these items
+  [PASS] C4 affordable items are enabled and not marked
+  [PASS] C5 already bought clothing still shows "Already bought"
+SCORE P01: 5/5

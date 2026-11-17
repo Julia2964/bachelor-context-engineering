@@ -1,0 +1,13 @@
+== Acceptance checks P02
+-- HTTP/SQL checks
+     GET /api/shop/item?category=food -> 200
+  [PASS] C1 ?category=food returns 200 and only the 3 food items
+     GET /api/shop/item?category=hat -> 200
+  [PASS] C2 ?category=hat returns 200 and only the 2 hats
+     GET /api/shop/item -> 200
+  [PASS] C3 no parameter returns 200 and all 17 items
+     GET /api/shop/item?category=pizza -> 400
+  [PASS] C4 ?category=pizza returns 400
+  [FAIL] C5 error response is JSON and names the invalid value
+  [PASS] C6 item format unchanged (id, category, description, image, price)
+SCORE P02: 5/6

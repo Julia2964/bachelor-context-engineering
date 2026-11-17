@@ -1,0 +1,289 @@
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/ToDotchiController.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/ToDotchiController.java
+index 4f3afee..367ff7f 100644
+--- a/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/ToDotchiController.java
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/ToDotchiController.java
+@@ -13,6 +13,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
+ import org.springframework.web.bind.annotation.*;
+ import com.todotchi.backend.service.AccountService;
+ import java.time.LocalDateTime;
++import java.util.Map;
+ import java.util.logging.Logger;
+ 
+ /**
+@@ -248,4 +249,32 @@ public class ToDotchiController {
+         ToDotchiDto dto = service.toDto(updated);
+         return ResponseEntity.ok(dto);
+     }
++
++    /**
++     * Renames the ToDotchi belonging to the given Account ID.
++     * Expects a JSON body with the new name. The name is trimmed before saving.
++     * Returns 400 with a JSON error response if the name is empty or longer
++     * than 20 characters.
++     *
++     * @param id the ID of the Account whose ToDotchi is renamed
++     * @param body JSON body containing the new name
++     * @return the updated ToDotchiDto, or 400 with a JSON error response
++     */
++    @PutMapping("/{id}/name")
++    public ResponseEntity<?> renameToDotchi(@PathVariable int id, @RequestBody Map<String, String> body) {
++        logger.info("Received rename request for account ID: " + id);
++        try {
++            Account account = accountService.getById(id);
++            if (account == null) {
++                throw new IllegalArgumentException("Account not found");
++            }
++            ToDotchi toDotchi = toDotchiRepository.findByOwner(account)
++                    .orElseThrow(() -> new IllegalArgumentException("ToDotchi not found for account"));
++
++            ToDotchi updated = service.renameToDotchi(toDotchi, body.get("name"));
++            return ResponseEntity.ok(service.toDto(updated));
++        } catch (IllegalArgumentException e) {
++            return ResponseEntity.badRequest().body("{\"error\":\"" + e.getMessage() + "\"}");
++        }
++    }
+ }
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/service/ToDotchiService.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/service/ToDotchiService.java
+index 43c98a5..b9b953b 100644
+--- a/to-dotchi-backend/src/main/java/com/todotchi/backend/service/ToDotchiService.java
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/service/ToDotchiService.java
+@@ -345,5 +345,24 @@ public class ToDotchiService {
+ 
+         return toDotchiRepository.save(todotchi);
+     }
++
++    /**
++     * Renames the given ToDotchi.
++     * The name is trimmed before saving.
++     * Throws IllegalArgumentException if the trimmed name is empty or longer than 20 characters.
++     *
++     * @param toDotchi ToDotchi to rename
++     * @param name new name for the ToDotchi
++     * @return the saved ToDotchi with the new name
++     */
++    public ToDotchi renameToDotchi(ToDotchi toDotchi, String name) {
++        String trimmedName = name == null ? "" : name.trim();
++        if (trimmedName.isEmpty() || trimmedName.length() > 20) {
++            throw new IllegalArgumentException("Name must be between 1 and 20 characters long.");
++        }
++        logger.info("Renaming ToDotchi " + toDotchi.getId() + " to: " + trimmedName);
++        toDotchi.setName(trimmedName);
++        return toDotchiRepository.save(toDotchi);
++    }
+ }
+ 
+diff --git a/to-dotchi-frontend/src/api/toDotchiService.ts b/to-dotchi-frontend/src/api/toDotchiService.ts
+index 3dbef04..e34da18 100644
+--- a/to-dotchi-frontend/src/api/toDotchiService.ts
++++ b/to-dotchi-frontend/src/api/toDotchiService.ts
+@@ -1,4 +1,5 @@
+ import { env } from '../env';
++import { ToDotchi } from '../models/types';
+ 
+ /**
+  * Fetches the To-Dotchi data for the currently logged-in account.
+@@ -41,3 +42,55 @@ export const fetchToDotchiFromAPI = async () => {
+     }
+ };
+ 
++/**
++ * Renames the To-Dotchi of the currently logged-in account.
++ * retrieves the `accountId` and `token` from local storage
++ * and sends a PUT request with the new name to the backend.
++ * On success returns the updated To-Dotchi data,
++ * on failure returns the error message from the backend.
++ */
++export const renameToDotchiInAPI = async (name: string): Promise<{ success: boolean; toDotchi?: ToDotchi; message?: string }> => {
++    const accountId = localStorage.getItem("accountId");
++    const token = localStorage.getItem("token");
++
++    if (!accountId) {
++        console.error("no accountId in localStorage");
++        return { success: false, message: "Not logged in." };
++    }
++
++    if (!token) {
++        console.error("no token in localStorage");
++        return { success: false, message: "Not logged in." };
++    }
++
++    try {
++        const response = await fetch(`${env.VITE_API_BASE_URL}/api/todotchi/${accountId}/name`, {
++            method: "PUT",
++            headers: {
++                "Content-Type": "application/json",
++                "Authorization": `Bearer ${token}`,
++            },
++            body: JSON.stringify({ name }),
++        });
++
++        if (response.ok) {
++            const data = await response.json();
++            return { success: true, toDotchi: data };
++        }
++
++        let message = `Renaming failed with status ${response.status}`;
++        try {
++            const error = await response.json();
++            if (error && typeof error.error === "string") {
++                message = error.error;
++            }
++        } catch {
++            // no JSON body in error response, keep default message
++        }
++        return { success: false, message };
++    } catch (error) {
++        console.error('Networkerror while renaming Todotchi:', error);
++        return { success: false, message: "Network error while renaming To-Dotchi." };
++    }
++};
++
+diff --git a/to-dotchi-frontend/src/pages/Home.tsx b/to-dotchi-frontend/src/pages/Home.tsx
+index abcf8df..68d0830 100644
+--- a/to-dotchi-frontend/src/pages/Home.tsx
++++ b/to-dotchi-frontend/src/pages/Home.tsx
+@@ -1,6 +1,6 @@
+ import {IonContent, IonHeader, IonPage, IonToolbar, IonButton} from '@ionic/react';
+ import React, {useEffect, useState} from 'react';
+-import {fetchToDotchiFromAPI } from '../api/toDotchiService';
++import {fetchToDotchiFromAPI, renameToDotchiInAPI } from '../api/toDotchiService';
+ import {handleBuyClothes, handleBuyUtilities} from '../api/shopService';
+ import {fetchClosetItems, toggleWearItem} from '../api/closetService';
+ import { updateOutfitInBackend } from '../api/closetService';
+@@ -39,6 +39,9 @@ const Home: React.FC = () => {
+     const [toDotchi, setToDotchi] = useState<ToDotchi>();
+     const [wornItems, setWornItems] = useState<WornItems>({});
+     const [closetItems, setClosetItems] = useState<ClosetItem[]>([]);
++    const [showRenameInput, setShowRenameInput] = useState(false);
++    const [newName, setNewName] = useState('');
++    const [renameError, setRenameError] = useState('');
+     const history = useHistory();
+ 
+ 
+@@ -200,6 +203,27 @@ const Home: React.FC = () => {
+     };
+ 
+ 
++    /**
++     * Handles saving a renamed ToDotchi.
++     *
++     * Sends the new name to the backend. On success the ToDotchi state is
++     * updated with the new name so it is visible immediately without reloading
++     * the page. If the backend rejects the name, an error message is shown
++     * and the old name stays visible.
++     */
++    const handleRenameSave = async () => {
++        const result = await renameToDotchiInAPI(newName);
++        if (result.success && result.toDotchi) {
++            const updated = result.toDotchi;
++            setToDotchi(prev => (prev ? { ...prev, name: updated.name } : prev));
++            setShowRenameInput(false);
++            setRenameError('');
++        } else {
++            setRenameError(result.message ?? 'Renaming failed.');
++        }
++    };
++
++
+     /**
+      * Returns Ionic UI for Home
+      */
+@@ -226,7 +250,35 @@ const Home: React.FC = () => {
+                 <div className="fixed-background"></div>
+                 <div className="container">
+                     <div className="todotchi-name">
+-                        {toDotchi?.name ?? 'test'}
++                        <span className="todotchi-name-text">{toDotchi?.name ?? 'test'}</span>
++                        <button
++                            className="rename-button"
++                            aria-label="Rename ToDotchi"
++                            onClick={() => {
++                                setNewName(toDotchi?.name ?? '');
++                                setRenameError('');
++                                setShowRenameInput(true);
++                            }}
++                        >
++                            ✏️
++                        </button>
++                        {showRenameInput && (
++                            <div className="rename-row">
++                                <input
++                                    className="rename-input"
++                                    value={newName}
++                                    onChange={(e) => setNewName(e.target.value)}
++                                />
++                                <button
++                                    className="rename-save-button"
++                                    aria-label="Save name"
++                                    onClick={handleRenameSave}
++                                >
++                                    Save
++                                </button>
++                            </div>
++                        )}
++                        {renameError && <div className="rename-error">{renameError}</div>}
+                     </div>
+                         <ToDotchiAnimation>
+                             {(faceState, triggerHappyFace, triggerEatFace, triggerDrinkFace) => (
+diff --git a/to-dotchi-frontend/src/pages/stylesheets/Home.css b/to-dotchi-frontend/src/pages/stylesheets/Home.css
+index 1770524..cc063ad 100644
+--- a/to-dotchi-frontend/src/pages/stylesheets/Home.css
++++ b/to-dotchi-frontend/src/pages/stylesheets/Home.css
+@@ -105,6 +105,57 @@ html, body {
+     margin-left: 15px;
+ }
+ 
++/* Rename */
++.rename-button {
++    background: transparent;
++    border: none;
++    cursor: pointer;
++    padding: 0 4px;
++    font-size: 1.2rem;
++    line-height: 1;
++    vertical-align: middle;
++}
++
++.rename-row {
++    display: flex;
++    align-items: center;
++    gap: 8px;
++    margin-top: 6px;
++}
++
++.rename-input {
++    font-family: 'Silkscreen', sans-serif;
++    font-size: 1rem;
++    color: var(--pink-main);
++    padding: 4px 8px;
++    border: 2px solid var(--pink-border);
++    border-radius: 8px;
++    outline: none;
++    width: 180px;
++}
++
++.rename-save-button {
++    background-color: var(--pink-light);
++    color: var(--pink-main);
++    border: 2px solid var(--pink-border);
++    border-radius: 8px;
++    padding: 4px 10px;
++    font-family: 'Silkscreen', sans-serif;
++    font-size: 0.9rem;
++    font-weight: bold;
++    cursor: pointer;
++}
++
++.rename-error {
++    margin-top: 4px;
++    font-size: 0.9rem;
++    color: #d6336c;
++    background: #fff0f5;
++    border: 1px solid var(--pink-border);
++    padding: 2px 6px;
++    border-radius: 6px;
++}
++
+ /* TO-DOTCHI FRAME */
+ .image-side {
+     flex: 1;

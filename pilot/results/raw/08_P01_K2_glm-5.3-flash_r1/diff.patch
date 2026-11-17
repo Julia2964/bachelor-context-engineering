@@ -1,0 +1,59 @@
+diff --git a/to-dotchi-frontend/src/components/ShopModal.tsx b/to-dotchi-frontend/src/components/ShopModal.tsx
+index dcd76c6..1cd9b2d 100644
+--- a/to-dotchi-frontend/src/components/ShopModal.tsx
++++ b/to-dotchi-frontend/src/components/ShopModal.tsx
+@@ -202,9 +202,10 @@ const ShopModal: React.FC<ShopModalProps> = ({
+                                 localClosetItems.some(
+                                     (closetItem) => closetItem.item.id === item.id
+                                 );
++                            const unaffordable = item.price > toDotchiCoins;
+ 
+                             return (
+-                                <div key={item.id} className="shop-item">
++                                <div key={item.id} className={"shop-item" + (unaffordable ? " unaffordable" : "")}>
+                                     <img src={item.image} className="shop-item-image" />
+                                     <div className="shop-item-info">
+                                         <h3>{item.description}</h3>
+@@ -212,10 +213,10 @@ const ShopModal: React.FC<ShopModalProps> = ({
+                                         <IonButton
+                                             size="small"
+                                             className="buy-button"
+-                                            disabled={alreadyOwned}
++                                            disabled={alreadyOwned || unaffordable}
+                                             onClick={() => handleBuyItem(item)}
+                                         >
+-                                            {alreadyOwned ? "Already bought" : "Buy"}
++                                            {alreadyOwned ? "Already bought" : unaffordable ? "Not enough coins" : "Buy"}
+                                         </IonButton>
+                                     </div>
+                                 </div>
+@@ -228,4 +229,4 @@ const ShopModal: React.FC<ShopModalProps> = ({
+     );
+ };
+ 
+-export default ShopModal;
+\ No newline at end of file
++export default ShopModal;
+diff --git a/to-dotchi-frontend/src/components/stylesheets/ShopModal.css b/to-dotchi-frontend/src/components/stylesheets/ShopModal.css
+index 13a7ee4..1172460 100644
+--- a/to-dotchi-frontend/src/components/stylesheets/ShopModal.css
++++ b/to-dotchi-frontend/src/components/stylesheets/ShopModal.css
+@@ -89,6 +89,11 @@
+     transform: scale(1.05);
+ }
+ 
++.shop-item.unaffordable {
++    opacity: 0.5;
++    filter: grayscale(100%);
++}
++
+ .shop-item-image {
+     width: 90px;
+     height: 90px;
+@@ -209,4 +214,4 @@
+     }
+ }
+ 
+-/* SHOP END */
+\ No newline at end of file
++/* SHOP END */

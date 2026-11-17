@@ -1,0 +1,7 @@
+{"task":"P03","criterion":1,"passed":false,"check":"http+sql","description":"valid name returns 200 and is saved"}
+{"task":"P03","criterion":2,"passed":false,"check":"http+sql","description":"name is trimmed before saving"}
+{"task":"P03","criterion":3,"passed":false,"check":"http+sql","description":"empty / whitespace-only name returns 400, DB unchanged"}
+{"task":"P03","criterion":4,"passed":false,"check":"http+sql","description":"name with 21 characters returns 400, DB unchanged"}
+{"task":"P03","criterion":5,"passed":false,"check":"cypress","description":"C5 rename via UI is visible without reload"}
+{"task":"P03","criterion":6,"passed":false,"check":"cypress","description":"C6 invalid name shows an error and the old name stays visible"}
+{"task":"P03","criterion":7,"passed":true,"check":"cypress","description":"C7 rest of the home screen still works (shop opens)"}

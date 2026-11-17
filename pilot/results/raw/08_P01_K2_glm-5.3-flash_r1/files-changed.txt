@@ -1,0 +1,2 @@
+to-dotchi-frontend/src/components/ShopModal.tsx
+to-dotchi-frontend/src/components/stylesheets/ShopModal.css

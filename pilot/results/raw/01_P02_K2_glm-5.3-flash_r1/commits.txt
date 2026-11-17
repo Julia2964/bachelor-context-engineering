@@ -1,0 +1,1 @@
+70b9e1e feat: filter shop items by category query parameter

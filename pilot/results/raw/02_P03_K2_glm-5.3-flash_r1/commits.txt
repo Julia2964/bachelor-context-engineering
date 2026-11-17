@@ -1,0 +1,1 @@
+94ce33c feat: add ToDotchi rename endpoint and home screen rename UI
