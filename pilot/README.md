@@ -68,7 +68,7 @@ _To be completed after the pilot: model selection, problems, changes for the mai
 - Run 03 (qwen, P03): edit format errors (4 SEARCH/REPLACE blocks failed), compile error; read-only file types.ts was edited.
 - Input tokens are identical for all models per task: Aider counts them with one uniform tokenizer (approximation).
 - Baseline already passes some criteria (P02: 2/6, P03: 1/7); main metric: task fully solved (score = max).
-- Changes before block 2: timeout 10 min, score 0 if the app does not start, detection of edited read-only files, notes column filled automatically, CSV bug for empty files fixed.
+- Changes before block 2: timeout 15 min, score 0 if the app does not start, detection of edited read-only files, notes column filled automatically, CSV bug for empty files fixed.
 
 ### Changes for the main experiment
 - Move main tasks into `main/` (same structure as `pilot/`).

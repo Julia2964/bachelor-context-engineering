@@ -33,7 +33,7 @@ ONLY_RUN=""
 DRY_RUN=0
 PUSH=0
 
-AIDER_TIMEOUT=${AIDER_TIMEOUT:-900}     # max. seconds per agent run (30 min)
+AIDER_TIMEOUT=${AIDER_TIMEOUT:-900}     # max. seconds per agent run (15 min)
 APP_START_TIMEOUT=${APP_START_TIMEOUT:-300}
 
 TODOTCHI=to-dotchi-bachelor

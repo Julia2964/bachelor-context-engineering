@@ -84,6 +84,7 @@ It is the same for all tasks and is not changed after it was committed
 - Branch name: `<study>/<task>/<context>/<model>/r<repetition>`, e.g. `pilot/P01/K2/qwen3-coder-next/r1`
 - Run order is randomised within blocks (one block = one repetition), seed 42. See `pilot/run-order.csv`.
 - Results per run: `<study>/results/raw/<run_id>_<task>_<context>_<model>_r<repetition>/`
+- Timeout per agent run: 15 min. Runs that exceed it are stopped and counted as failed (note in `results.csv`).
 ## Preliminary study (pilot)
 
 - 3 tasks (P01 FE-S, P02 BE-S, P03 CO-C) × 3 models × 2 repetitions = 18 runs
