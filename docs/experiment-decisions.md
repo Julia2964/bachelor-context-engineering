@@ -16,6 +16,7 @@ Source: Aider LLM history log of the run.
 - Tokens for Aider's automatic commit messages are logged **separately** and are not part of the token usage of the task.
 - Source: Aider LLM history log / Aider console output ("Tokens: … sent, … received").
 - Source: Aider analytics log (`--analytics-log`, local file only), sum of `prompt_tokens` / `completion_tokens` over all `message_send` events. Commit message calls are not included in these events.
+- Input tokens are counted by Aider with a uniform tokenizer (identical counts for all models with the same context); they are an approximation, but comparable across models and context levels.
 
 ### Duration
 Wall-clock time of the agent run (start of Aider until Aider exits). Build, checks and acceptance tests are logged separately.

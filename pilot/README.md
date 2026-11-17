@@ -64,6 +64,12 @@ _To be completed after the pilot: model selection, problems, changes for the mai
   (`AccountService.loginOrCreate`). Tasks that check coins or ToDotchi stats must use user B or account for this.
 - Run 06 was executed first, separately, as a test of the frontend path (npm, Cypress); the remaining runs of block 1 follow in the defined order.
 
+- Block 1: deepseek-v4-flash entered repetition loops in runs 05 and 07 (timeout after 30 min).
+- Run 03 (qwen, P03): edit format errors (4 SEARCH/REPLACE blocks failed), compile error; read-only file types.ts was edited.
+- Input tokens are identical for all models per task: Aider counts them with one uniform tokenizer (approximation).
+- Baseline already passes some criteria (P02: 2/6, P03: 1/7); main metric: task fully solved (score = max).
+- Changes before block 2: timeout 10 min, score 0 if the app does not start, detection of edited read-only files, notes column filled automatically, CSV bug for empty files fixed.
+
 ### Changes for the main experiment
 - Move main tasks into `main/` (same structure as `pilot/`).
 - `run_batch.sh`: add T01–T10 to `CHECKS`, add context levels K1 and K3.

@@ -33,7 +33,7 @@ ONLY_RUN=""
 DRY_RUN=0
 PUSH=0
 
-AIDER_TIMEOUT=${AIDER_TIMEOUT:-1800}     # max. seconds per agent run (30 min)
+AIDER_TIMEOUT=${AIDER_TIMEOUT:-900}     # max. seconds per agent run (30 min)
 APP_START_TIMEOUT=${APP_START_TIMEOUT:-300}
 
 TODOTCHI=to-dotchi-bachelor
@@ -47,6 +47,14 @@ declare -A CHECKS=(
   [P01]="frontend"
   [P02]="backend"
   [P03]="backend frontend"
+)
+
+# Max. acceptance score per task (same values as in run_acceptance.sh).
+# Used to record score 0 when the app does not start (e.g. compile error).
+declare -A MAX_SCORE=(
+  [P01]=5
+  [P02]=6
+  [P03]=7
 )
 
 while [[ $# -gt 0 ]]; do
@@ -79,13 +87,15 @@ fail_precondition() { echo "ERROR: $*" >&2; exit 1; }
 read_context_file() {
   local file=$1 section=""
   AIDER_FILES=()
+  READ_ONLY_FILES=()
   while IFS= read -r line || [[ -n $line ]]; do
     line=${line%$'\r'}
     case $line in
       "# --file"*) section=file ;;
       "# --read"*) section=read ;;
       ""|"#"*)     ;;
-      *) [[ -n $section ]] && AIDER_FILES+=("--$section" "$line") ;;
+      *) [[ -n $section ]] && AIDER_FILES+=("--$section" "$line")
+         [[ $section == read ]] && READ_ONLY_FILES+=("$line") ;;
     esac
   done < "$file"
 }
@@ -204,6 +214,11 @@ for row in "${ROWS[@]}"; do
   git -C "$TODOTCHI" diff                              > "$OUT/uncommitted.patch"
   [[ -s $OUT/uncommitted.txt ]] && echo "uncommitted changes left by the agent (see uncommitted.txt)" >> "$OUT/notes.txt"
 
+  # files passed as --read that the agent edited anyway (Aider adds them on request because of yes-always)
+  for f in "${READ_ONLY_FILES[@]}"; do
+    grep -qxF "$f" "$OUT/files-changed.txt" && echo "read-only file edited: $f" >> "$OUT/notes.txt"
+  done
+
   # --- 3. Checks (exit code written directly after each command) -----------
   if [[ " ${CHECKS[$TASK]:-} " == *" backend "* ]]; then
     log "Check: ./mvnw test"
@@ -229,8 +244,11 @@ for row in "${ROWS[@]}"; do
     bash "$STUDY/acceptance/run_acceptance.sh" "$TASK" "$OUT" > "$OUT/acceptance.txt" 2>&1
     log "$(grep '^SCORE' "$OUT/acceptance.txt")"
   else
-    echo "app did not start, acceptance tests not run" >> "$OUT/notes.txt"
-    log "App did not start, acceptance tests skipped"
+    # the task is not fulfilled if the app does not start: score 0 instead of NA
+    echo "app did not start, acceptance score set to 0" >> "$OUT/notes.txt"
+    printf '{"task": "%s", "score": 0, "max_score": %s, "passed_criteria": [], "failed_criteria": [], "infrastructure_error": false}\n' \
+      "$TASK" "${MAX_SCORE[$TASK]:-0}" > "$OUT/acceptance.json"
+    log "App did not start, acceptance score set to 0"
   fi
   "${COMPOSE[@]}" logs app > "$OUT/app.log" 2>&1
 

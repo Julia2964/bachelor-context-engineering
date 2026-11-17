@@ -51,14 +51,17 @@ fi
 # --- Tokens: sum over all message_send events of the analytics log ---
 TOKENS_SENT=NA TOKENS_RECEIVED=NA
 if [[ -s $OUT/analytics.jsonl ]]; then
-  TOKENS_SENT=$(jq -s '[.[] | select(.event == "message_send") | .properties.prompt_tokens // 0] | add // "NA"' \
+  TOKENS_SENT=$(jq -rs '[.[] | select(.event == "message_send") | .properties.prompt_tokens // 0] | add // "NA"' \
     "$OUT/analytics.jsonl" | clean)
-  TOKENS_RECEIVED=$(jq -s '[.[] | select(.event == "message_send") | .properties.completion_tokens // 0] | add // "NA"' \
+  TOKENS_RECEIVED=$(jq -rs '[.[] | select(.event == "message_send") | .properties.completion_tokens // 0] | add // "NA"' \
     "$OUT/analytics.jsonl" | clean)
 fi
 
 # --- Commits and changed files ---
-count_lines() { [[ -f $1 ]] && grep -c . "$1" || echo NA; }
+# number of non-empty lines, NA if the file is missing
+count_lines() {
+  if [[ -f $1 ]]; then grep -c . "$1" || true; else echo NA; fi
+}
 COMMITS=$(count_lines "$OUT/commits.txt")
 FILES_CHANGED=$(count_lines "$OUT/files-changed.txt")
 
@@ -105,6 +108,12 @@ if [[ -f $OUT/acceptance.json ]]; then
   INFRA=$(jq -r 'if .infrastructure_error then 1 else 0 end' "$OUT/acceptance.json" | clean)
 fi
 
+# --- Notes: lines of notes.txt joined with "; " (commas/quotes removed for the CSV) ---
+NOTES=""
+if [[ -s $OUT/notes.txt ]]; then
+  NOTES=$(tr -d '\r"' < "$OUT/notes.txt" | grep . | tr ',' ';' | paste -sd '|' - | sed 's/|/; /g')
+fi
+
 # --- Write row ---
 [[ -f $CSV ]] || echo "$HEADER" > "$CSV"
 if cut -d, -f1 "$CSV" | grep -qx "$RUN_ID"; then
@@ -112,6 +121,6 @@ if cut -d, -f1 "$CSV" | grep -qx "$RUN_ID"; then
   exit 0
 fi
 
-ROW="$RUN_ID,$TASK,$CONTEXT,$MODEL,$REP,$BRANCH,$START,$END,$DURATION,$ITERATIONS,$TOKENS_SENT,$TOKENS_RECEIVED,$COMMITS,$FILES_CHANGED,$SCOPE_OK,$BUILD_OK,$TESTS_OK,$LINT_OK,$ACC_SCORE,$ACC_MAX,$INFRA,"
+ROW="$RUN_ID,$TASK,$CONTEXT,$MODEL,$REP,$BRANCH,$START,$END,$DURATION,$ITERATIONS,$TOKENS_SENT,$TOKENS_RECEIVED,$COMMITS,$FILES_CHANGED,$SCOPE_OK,$BUILD_OK,$TESTS_OK,$LINT_OK,$ACC_SCORE,$ACC_MAX,$INFRA,$NOTES"
 echo "$ROW" >> "$CSV"
 echo "Appended run $RUN_ID: $ROW"
