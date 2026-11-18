@@ -1,0 +1,137 @@
+[00:12:51] Batch start: study=pilot block=2 run=all dry_run=0
+[00:12:51] === Run 10: P03 K2 qwen3-coder-next r2 -> pilot/P03/K2/qwen3-coder-next/r2
+[00:14:31] Agent finished (exit 0)
+[00:14:32] Check: ./mvnw test
+[00:15:16] Check: npm ci / build / lint
+[00:19:18] Starting app
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copying
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copied
+[00:21:42] Acceptance tests
+[00:23:53] SCORE P03: 5/7
+Appended run 10: 10,P03,K2,qwen3-coder-next,2,pilot/P03/K2/qwen3-coder-next/r2,2026-11-18T00:12:52+01:00,2026-11-18T00:14:30+01:00,98,1,17105,4478,1,1,1,1,1,1,5,7,0,
+remote: 
+remote: Create a pull request for 'pilot/P03/K2/qwen3-coder-next/r2' on GitHub by visiting:        
+remote:      https://github.com/Julia2964/to-dotchi-bachelor/pull/new/pilot/P03/K2/qwen3-coder-next/r2        
+remote: 
+[00:24:08] Pushed pilot/P03/K2/qwen3-coder-next/r2
+[00:24:12] Run 10 done
+[00:24:12] === Run 11: P01 K2 deepseek-v4-flash-0731 r2 -> pilot/P01/K2/deepseek-v4-flash-0731/r2
+[00:25:09] Agent finished (exit 0)
+[00:25:10] Check: npm ci / build / lint
+[00:28:54] Starting app
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copying
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copied
+[00:34:08] Acceptance tests
+[00:37:06] SCORE P01: 5/5
+Appended run 11: 11,P01,K2,deepseek-v4-flash-0731,2,pilot/P01/K2/deepseek-v4-flash-0731/r2,2026-11-18T00:24:12+01:00,2026-11-18T00:25:09+01:00,57,1,8750,1498,1,2,1,1,NA,1,5,5,0,
+remote: 
+remote: Create a pull request for 'pilot/P01/K2/deepseek-v4-flash-0731/r2' on GitHub by visiting:        
+remote:      https://github.com/Julia2964/to-dotchi-bachelor/pull/new/pilot/P01/K2/deepseek-v4-flash-0731/r2        
+remote: 
+[00:37:19] Pushed pilot/P01/K2/deepseek-v4-flash-0731/r2
+[00:37:24] Run 11 done
+[00:37:24] === Run 12: P02 K2 deepseek-v4-flash-0731 r2 -> pilot/P02/K2/deepseek-v4-flash-0731/r2
+[00:52:26] Agent finished (exit 124)
+[00:52:27] Check: ./mvnw test
+[00:53:05] Starting app
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copying
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copied
+[00:57:12] Acceptance tests
+[00:57:18] SCORE P02: 2/6
+Appended run 12: 12,P02,K2,deepseek-v4-flash-0731,2,pilot/P02/K2/deepseek-v4-flash-0731/r2,2026-11-18T00:37:25+01:00,2026-11-18T00:52:26+01:00,901,0,NA,NA,0,0,1,1,1,NA,2,6,0,aider timeout after 900s
+remote: 
+remote: Create a pull request for 'pilot/P02/K2/deepseek-v4-flash-0731/r2' on GitHub by visiting:        
+remote:      https://github.com/Julia2964/to-dotchi-bachelor/pull/new/pilot/P02/K2/deepseek-v4-flash-0731/r2        
+remote: 
+[00:57:30] Pushed pilot/P02/K2/deepseek-v4-flash-0731/r2
+[00:57:33] Run 12 done
+[00:57:34] === Run 13: P03 K2 glm-5.3-flash r2 -> pilot/P03/K2/glm-5.3-flash/r2
+[01:03:52] Agent finished (exit 0)
+[01:03:53] Check: ./mvnw test
+[01:04:32] Check: npm ci / build / lint
+[01:06:17] Starting app
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copying
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copied
+[01:10:56] Acceptance tests
+[01:12:29] SCORE P03: 5/7
+Appended run 13: 13,P03,K2,glm-5.3-flash,2,pilot/P03/K2/glm-5.3-flash/r2,2026-11-18T00:57:34+01:00,2026-11-18T01:03:51+01:00,377,1,17105,2936,1,6,1,1,1,1,5,7,0,
+remote: 
+remote: Create a pull request for 'pilot/P03/K2/glm-5.3-flash/r2' on GitHub by visiting:        
+remote:      https://github.com/Julia2964/to-dotchi-bachelor/pull/new/pilot/P03/K2/glm-5.3-flash/r2        
+remote: 
+[01:12:41] Pushed pilot/P03/K2/glm-5.3-flash/r2
+[01:12:46] Run 13 done
+[01:12:46] === Run 14: P01 K2 glm-5.3-flash r2 -> pilot/P01/K2/glm-5.3-flash/r2
+[01:14:05] Agent finished (exit 0)
+[01:14:06] Check: npm ci / build / lint
+[01:15:35] Starting app
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copying
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copied
+[01:19:53] Acceptance tests
+[01:21:12] SCORE P01: 5/5
+Appended run 14: 14,P01,K2,glm-5.3-flash,2,pilot/P01/K2/glm-5.3-flash/r2,2026-11-18T01:12:47+01:00,2026-11-18T01:14:05+01:00,78,1,8750,713,1,2,1,1,NA,1,5,5,0,
+remote: 
+remote: Create a pull request for 'pilot/P01/K2/glm-5.3-flash/r2' on GitHub by visiting:        
+remote:      https://github.com/Julia2964/to-dotchi-bachelor/pull/new/pilot/P01/K2/glm-5.3-flash/r2        
+remote: 
+[01:21:23] Pushed pilot/P01/K2/glm-5.3-flash/r2
+[01:21:26] Run 14 done
+[01:21:27] === Run 15: P02 K2 glm-5.3-flash r2 -> pilot/P02/K2/glm-5.3-flash/r2
+[01:22:42] Agent finished (exit 0)
+[01:22:43] Check: ./mvnw test
+[01:23:56] Starting app
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copying
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copied
+[01:28:02] Acceptance tests
+[01:28:08] SCORE P02: 6/6
+Appended run 15: 15,P02,K2,glm-5.3-flash,2,pilot/P02/K2/glm-5.3-flash/r2,2026-11-18T01:21:27+01:00,2026-11-18T01:22:41+01:00,74,1,6475,911,1,3,1,1,1,NA,6,6,0,
+remote: 
+remote: Create a pull request for 'pilot/P02/K2/glm-5.3-flash/r2' on GitHub by visiting:        
+remote:      https://github.com/Julia2964/to-dotchi-bachelor/pull/new/pilot/P02/K2/glm-5.3-flash/r2        
+remote: 
+[01:28:20] Pushed pilot/P02/K2/glm-5.3-flash/r2
+[01:28:24] Run 15 done
+[01:28:25] === Run 16: P02 K2 qwen3-coder-next r2 -> pilot/P02/K2/qwen3-coder-next/r2
+[01:28:51] Agent finished (exit 0)
+[01:28:53] Check: ./mvnw test
+[01:29:49] Starting app
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copying
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copied
+[01:31:33] Acceptance tests
+[01:31:37] SCORE P02: 5/6
+Appended run 16: 16,P02,K2,qwen3-coder-next,2,pilot/P02/K2/qwen3-coder-next/r2,2026-11-18T01:28:25+01:00,2026-11-18T01:28:51+01:00,26,1,6475,1069,1,3,1,1,1,NA,5,6,0,
+remote: 
+remote: Create a pull request for 'pilot/P02/K2/qwen3-coder-next/r2' on GitHub by visiting:        
+remote:      https://github.com/Julia2964/to-dotchi-bachelor/pull/new/pilot/P02/K2/qwen3-coder-next/r2        
+remote: 
+[01:31:48] Pushed pilot/P02/K2/qwen3-coder-next/r2
+[01:31:52] Run 16 done
+[01:31:52] === Run 17: P01 K2 qwen3-coder-next r2 -> pilot/P01/K2/qwen3-coder-next/r2
+[01:32:32] Agent finished (exit 0)
+[01:32:33] Check: npm ci / build / lint
+[01:34:26] Starting app
+[01:41:11] App did not start, acceptance score set to 0
+Appended run 17: 17,P01,K2,qwen3-coder-next,2,pilot/P01/K2/qwen3-coder-next/r2,2026-11-18T01:31:53+01:00,2026-11-18T01:32:32+01:00,39,1,8750,2570,1,2,1,1,NA,1,0,5,0,app did not start; acceptance score set to 0
+remote: 
+remote: Create a pull request for 'pilot/P01/K2/qwen3-coder-next/r2' on GitHub by visiting:        
+remote:      https://github.com/Julia2964/to-dotchi-bachelor/pull/new/pilot/P01/K2/qwen3-coder-next/r2        
+remote: 
+[01:41:22] Pushed pilot/P01/K2/qwen3-coder-next/r2
+[01:41:23] Run 17 done
+[01:41:24] === Run 18: P03 K2 deepseek-v4-flash-0731 r2 -> pilot/P03/K2/deepseek-v4-flash-0731/r2
+[01:42:29] Agent finished (exit 0)
+[01:42:31] Check: ./mvnw test
+[01:43:32] Check: npm ci / build / lint
+[01:45:25] Starting app
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copying
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copied
+[01:52:12] Acceptance tests
+[01:53:26] SCORE P03: 5/7
+Appended run 18: 18,P03,K2,deepseek-v4-flash-0731,2,pilot/P03/K2/deepseek-v4-flash-0731/r2,2026-11-18T01:41:24+01:00,2026-11-18T01:42:29+01:00,65,1,17105,5482,1,4,1,1,1,1,5,7,0,
+remote: 
+remote: Create a pull request for 'pilot/P03/K2/deepseek-v4-flash-0731/r2' on GitHub by visiting:        
+remote:      https://github.com/Julia2964/to-dotchi-bachelor/pull/new/pilot/P03/K2/deepseek-v4-flash-0731/r2        
+remote: 
+[01:53:38] Pushed pilot/P03/K2/deepseek-v4-flash-0731/r2
+[01:53:42] Run 18 done
+[01:53:42] Batch end

@@ -1,0 +1,151 @@
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/ToDotchiController.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/ToDotchiController.java
+index 4f3afee..7b6bbbb 100644
+--- a/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/ToDotchiController.java
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/ToDotchiController.java
+@@ -13,6 +13,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
+ import org.springframework.web.bind.annotation.*;
+ import com.todotchi.backend.service.AccountService;
+ import java.time.LocalDateTime;
++import java.util.Map;
+ import java.util.logging.Logger;
+ 
+ /**
+@@ -248,4 +249,17 @@ public class ToDotchiController {
+         ToDotchiDto dto = service.toDto(updated);
+         return ResponseEntity.ok(dto);
+     }
++
++    @PutMapping("/{id}/name")
++    public ResponseEntity<?> renameToDotchi(@PathVariable int id, @RequestBody Map<String, String> body) {
++        String mail = SecurityContextHolder.getContext().getAuthentication().getName();
++        String newName = body.get("name");
++        try {
++            ToDotchi updated = service.rename(id, newName, mail);
++            ToDotchiDto dto = service.toDto(updated);
++            return ResponseEntity.ok(dto);
++        } catch (IllegalArgumentException e) {
++            return ResponseEntity.badRequest().body(e.getMessage());
++        }
++    }
+ }
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/service/ToDotchiService.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/service/ToDotchiService.java
+index 43c98a5..10871a2 100644
+--- a/to-dotchi-backend/src/main/java/com/todotchi/backend/service/ToDotchiService.java
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/service/ToDotchiService.java
+@@ -345,5 +345,18 @@ public class ToDotchiService {
+ 
+         return toDotchiRepository.save(todotchi);
+     }
++
++    public ToDotchi rename(int id, String newName, String mail) {
++        ToDotchi toDotchi = getById(id, mail);
++        if (newName == null) {
++            throw new IllegalArgumentException("Name cannot be null");
++        }
++        String trimmed = newName.trim();
++        if (trimmed.isEmpty() || trimmed.length() > 20) {
++            throw new IllegalArgumentException("Name must be between 1 and 20 characters");
++        }
++        toDotchi.setName(trimmed);
++        return toDotchiRepository.save(toDotchi);
++    }
+ }
+ 
+diff --git a/to-dotchi-frontend/src/api/toDotchiService.ts b/to-dotchi-frontend/src/api/toDotchiService.ts
+index 3dbef04..53000da 100644
+--- a/to-dotchi-frontend/src/api/toDotchiService.ts
++++ b/to-dotchi-frontend/src/api/toDotchiService.ts
+@@ -41,3 +41,29 @@ export const fetchToDotchiFromAPI = async () => {
+     }
+ };
+ 
++export const renameToDotchi = async (id: number, name: string) => {
++    const token = localStorage.getItem("token");
++    if (!token) return null;
++    try {
++        const response = await fetch(`${env.VITE_API_BASE_URL}/api/todotchi/${id}/name`, {
++            method: "PUT",
++            headers: {
++                "Content-Type": "application/json",
++                "Authorization": `Bearer ${token}`,
++            },
++            body: JSON.stringify({ name }),
++        });
++        if (response.ok) {
++            const data = await response.json();
++            return data;
++        } else {
++            const errorText = await response.text();
++            console.error("Rename failed:", errorText);
++            return { error: errorText };
++        }
++    } catch (error) {
++        console.error("Network error while renaming:", error);
++        return { error: "Network error" };
++    }
++};
++
+diff --git a/to-dotchi-frontend/src/pages/Home.tsx b/to-dotchi-frontend/src/pages/Home.tsx
+index abcf8df..f5fb87b 100644
+--- a/to-dotchi-frontend/src/pages/Home.tsx
++++ b/to-dotchi-frontend/src/pages/Home.tsx
+@@ -1,6 +1,6 @@
+ import {IonContent, IonHeader, IonPage, IonToolbar, IonButton} from '@ionic/react';
+ import React, {useEffect, useState} from 'react';
+-import {fetchToDotchiFromAPI } from '../api/toDotchiService';
++import {fetchToDotchiFromAPI, renameToDotchi} from '../api/toDotchiService';
+ import {handleBuyClothes, handleBuyUtilities} from '../api/shopService';
+ import {fetchClosetItems, toggleWearItem} from '../api/closetService';
+ import { updateOutfitInBackend } from '../api/closetService';
+@@ -39,6 +39,9 @@ const Home: React.FC = () => {
+     const [toDotchi, setToDotchi] = useState<ToDotchi>();
+     const [wornItems, setWornItems] = useState<WornItems>({});
+     const [closetItems, setClosetItems] = useState<ClosetItem[]>([]);
++    const [isRenaming, setIsRenaming] = useState(false);
++    const [newName, setNewName] = useState("");
++    const [renameError, setRenameError] = useState("");
+     const history = useHistory();
+ 
+ 
+@@ -119,6 +122,18 @@ const Home: React.FC = () => {
+         }
+     };
+ 
++    const handleRename = async () => {
++        if (!toDotchi) return;
++        const result = await renameToDotchi(toDotchi.id, newName);
++        if (result && result.error) {
++            setRenameError(result.error);
++        } else if (result) {
++            setToDotchi(result);
++            setIsRenaming(false);
++            setRenameError("");
++        }
++    };
++
+     useEffect(() => {
+         /**
+          * Fetches ToDotchi data and associated clothing items from the backend.
+@@ -227,6 +242,22 @@ const Home: React.FC = () => {
+                 <div className="container">
+                     <div className="todotchi-name">
+                         {toDotchi?.name ?? 'test'}
++                        {!isRenaming ? (
++                            <button aria-label="Rename ToDotchi" onClick={() => { setIsRenaming(true); setNewName(toDotchi?.name ?? ''); setRenameError(""); }}>
++                                ✏️
++                            </button>
++                        ) : (
++                            <div>
++                                <input
++                                    value={newName}
++                                    onChange={(e) => setNewName(e.target.value)}
++                                    aria-label="New name"
++                                />
++                                <button aria-label="Save name" onClick={handleRename}>Save</button>
++                                <button onClick={() => setIsRenaming(false)}>Cancel</button>
++                                {renameError && <div style={{color:'red'}}>{renameError}</div>}
++                            </div>
++                        )}
+                     </div>
+                         <ToDotchiAnimation>
+                             {(faceState, triggerHappyFace, triggerEatFace, triggerDrinkFace) => (

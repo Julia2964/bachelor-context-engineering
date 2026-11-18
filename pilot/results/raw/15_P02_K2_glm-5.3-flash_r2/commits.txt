@@ -1,0 +1,1 @@
+cfa8373 feat: filter shop items by category query parameter

@@ -1,0 +1,42 @@
+== Acceptance checks P03
+-- HTTP/SQL checks
+     PUT /api/todotchi/1/name -> 200
+  [PASS] C1 valid name returns 200 and is saved
+     PUT /api/todotchi/1/name -> 200
+  [PASS] C2 name is trimmed before saving
+     PUT /api/todotchi/1/name -> 400
+     PUT /api/todotchi/1/name -> 400
+  [PASS] C3 empty / whitespace-only name returns 400, DB unchanged
+     PUT /api/todotchi/1/name -> 400
+  [PASS] C4 name with 21 characters returns 400, DB unchanged
+-- UI checks (Cypress)
+
+
+DevTools listening on ws://127.0.0.1:56095/devtools/browser/8ad8bd9b-b043-4c6b-b207-a25bc1cd5387
+
+
+  P03 acceptance
+    1) C5 rename via UI is visible without reload
+    2) C6 invalid name shows an error and the old name stays visible
+    √ C7 rest of the home screen still works (shop opens) (9265ms)
+
+
+  1 passing (50s)
+  2 failing
+
+  1) P03 acceptance
+       C5 rename via UI is visible without reload:
+     AssertionError: Timed out retrying after 10000ms: Expected to find element: `[aria-label="Rename ToDotchi"]`, but never found it.
+      at Context.eval (webpack://pilot-acceptance/./P03/ui.cy.js:23:7)
+
+  2) P03 acceptance
+       C6 invalid name shows an error and the old name stays visible:
+     AssertionError: Timed out retrying after 10000ms: Expected to find element: `[aria-label="Rename ToDotchi"]`, but never found it.
+      at Context.eval (webpack://pilot-acceptance/./P03/ui.cy.js:32:9)
+
+
+
+  [FAIL] C5 rename via UI is visible without reload
+  [FAIL] C6 invalid name shows an error and the old name stays visible
+  [PASS] C7 rest of the home screen still works (shop opens)
+SCORE P03: 5/7

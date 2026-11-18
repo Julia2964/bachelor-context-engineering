@@ -1,0 +1,6 @@
+{"task":"P02","criterion":1,"passed":false,"check":"http","description":"?category=food returns 200 and only the 3 food items"}
+{"task":"P02","criterion":2,"passed":false,"check":"http","description":"?category=hat returns 200 and only the 2 hats"}
+{"task":"P02","criterion":3,"passed":true,"check":"http","description":"no parameter returns 200 and all 17 items"}
+{"task":"P02","criterion":4,"passed":false,"check":"http","description":"?category=pizza returns 400"}
+{"task":"P02","criterion":5,"passed":false,"check":"http","description":"error response is JSON and names the invalid value"}
+{"task":"P02","criterion":6,"passed":true,"check":"http","description":"item format unchanged (id, category, description, image, price)"}

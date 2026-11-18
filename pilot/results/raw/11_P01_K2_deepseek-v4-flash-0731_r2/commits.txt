@@ -1,0 +1,1 @@
+b49514d feat: disable unaffordable shop items and show not enough coins label

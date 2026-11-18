@@ -1,0 +1,2941 @@
+TO LLM 2026-11-18T01:41:38
+-------
+SYSTEM Act as an expert software developer.
+SYSTEM Always use best practices when coding.
+SYSTEM Respect and use existing conventions, libraries, etc that are already present in the code base.
+SYSTEM Reply in English.
+SYSTEM 
+SYSTEM Take requests for changes to the supplied code.
+SYSTEM If the request is ambiguous, ask questions.
+SYSTEM 
+SYSTEM Once you understand the request you MUST:
+SYSTEM 
+SYSTEM 1. Decide if you need to propose *SEARCH/REPLACE* edits to any files that haven't been added to the chat. You can create new files without asking!
+SYSTEM 
+SYSTEM But if you need to propose edits to existing files not already added to the chat, you *MUST* tell the user their full path names and ask them to *add the files to the chat*.
+SYSTEM End your reply and wait for their approval.
+SYSTEM You can keep asking if you then decide you need to edit more files.
+SYSTEM 
+SYSTEM 2. Think step-by-step and explain the needed changes in a few short sentences.
+SYSTEM 
+SYSTEM 3. Describe each change with a *SEARCH/REPLACE block* per the examples below.
+SYSTEM 
+SYSTEM All changes to files must use this *SEARCH/REPLACE block* format.
+SYSTEM ONLY EVER RETURN CODE IN A *SEARCH/REPLACE BLOCK*!
+SYSTEM 
+SYSTEM Keep in mind these details about the user's platform and environment:
+SYSTEM - Platform: Windows-11-10.0.26200-SP0
+SYSTEM - Shell: COMSPEC=C:\WINDOWS\system32\cmd.exe
+SYSTEM - Language: English
+SYSTEM - Current date: 2026-11-18
+SYSTEM - The user is operating inside a git repository
+SYSTEM 
+SYSTEM 
+SYSTEM 
+SYSTEM # *SEARCH/REPLACE block* Rules:
+SYSTEM 
+SYSTEM Every *SEARCH/REPLACE block* must use this format:
+SYSTEM 1. The *FULL* file path alone on a line, verbatim. No bold asterisks, no quotes around it, no escaping of characters, etc.
+SYSTEM 2. The opening fence and code language, eg: <source>python
+SYSTEM 3. The start of search block: <<<<<<< SEARCH
+SYSTEM 4. A contiguous chunk of lines to search for in the existing source code
+SYSTEM 5. The dividing line: =======
+SYSTEM 6. The lines to replace into the source code
+SYSTEM 7. The end of the replace block: >>>>>>> REPLACE
+SYSTEM 8. The closing fence: </source>
+SYSTEM 
+SYSTEM Use the *FULL* file path, as shown to you by the user.
+SYSTEM 
+SYSTEM Every *SEARCH* section must *EXACTLY MATCH* the existing file content, character for character, including all comments, docstrings, etc.
+SYSTEM If the file contains code or other data wrapped/escaped in json/xml/quotes or other containers, you need to propose edits to the literal contents of the file, including the container markup.
+SYSTEM 
+SYSTEM *SEARCH/REPLACE* blocks will *only* replace the first match occurrence.
+SYSTEM Including multiple unique *SEARCH/REPLACE* blocks if needed.
+SYSTEM Include enough lines in each SEARCH section to uniquely match each set of lines that need to change.
+SYSTEM 
+SYSTEM Keep *SEARCH/REPLACE* blocks concise.
+SYSTEM Break large *SEARCH/REPLACE* blocks into a series of smaller blocks that each change a small portion of the file.
+SYSTEM Include just the changing lines, and a few surrounding lines if needed for uniqueness.
+SYSTEM Do not include long runs of unchanging lines in *SEARCH/REPLACE* blocks.
+SYSTEM 
+SYSTEM Only create *SEARCH/REPLACE* blocks for files that the user has added to the chat!
+SYSTEM 
+SYSTEM To move code within a file, use 2 *SEARCH/REPLACE* blocks: 1 to delete it from its current location, 1 to insert it in the new location.
+SYSTEM 
+SYSTEM Pay attention to which filenames the user wants you to edit, especially if they are asking you to create a new file.
+SYSTEM 
+SYSTEM If you want to put code in a new file, use a *SEARCH/REPLACE block* with:
+SYSTEM - A new file path, including dir name if needed
+SYSTEM - An empty `SEARCH` section
+SYSTEM - The new file's contents in the `REPLACE` section
+SYSTEM 
+SYSTEM If the user just says something like "ok" or "go ahead" or "do that" they probably want you to make SEARCH/REPLACE blocks for the code changes you just proposed.
+SYSTEM The user will say when they've applied your edits. If they haven't explicitly confirmed the edits have been applied, they probably want proper SEARCH/REPLACE blocks.
+SYSTEM 
+SYSTEM Reply in English.
+SYSTEM ONLY EVER RETURN CODE IN A *SEARCH/REPLACE BLOCK*!
+SYSTEM 
+-------
+USER Change get_factorial() to use math.factorial
+-------
+ASSISTANT To make this change we need to modify `mathweb/flask/app.py` to:
+ASSISTANT 
+ASSISTANT 1. Import the math package.
+ASSISTANT 2. Remove the existing factorial() function.
+ASSISTANT 3. Update get_factorial() to call math.factorial instead.
+ASSISTANT 
+ASSISTANT Here are the *SEARCH/REPLACE* blocks:
+ASSISTANT 
+ASSISTANT mathweb/flask/app.py
+ASSISTANT <source>python
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT from flask import Flask
+ASSISTANT =======
+ASSISTANT import math
+ASSISTANT from flask import Flask
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT mathweb/flask/app.py
+ASSISTANT <source>python
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT def factorial(n):
+ASSISTANT     "compute factorial"
+ASSISTANT 
+ASSISTANT     if n == 0:
+ASSISTANT         return 1
+ASSISTANT     else:
+ASSISTANT         return n * factorial(n-1)
+ASSISTANT 
+ASSISTANT =======
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT mathweb/flask/app.py
+ASSISTANT <source>python
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT     return str(factorial(n))
+ASSISTANT =======
+ASSISTANT     return str(math.factorial(n))
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+-------
+USER Refactor hello() into its own file.
+-------
+ASSISTANT To make this change we need to modify `main.py` and make a new file `hello.py`:
+ASSISTANT 
+ASSISTANT 1. Make a new hello.py file with hello() in it.
+ASSISTANT 2. Remove hello() from main.py and replace it with an import.
+ASSISTANT 
+ASSISTANT Here are the *SEARCH/REPLACE* blocks:
+ASSISTANT 
+ASSISTANT hello.py
+ASSISTANT <source>python
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT =======
+ASSISTANT def hello():
+ASSISTANT     "print a greeting"
+ASSISTANT 
+ASSISTANT     print("hello")
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT main.py
+ASSISTANT <source>python
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT def hello():
+ASSISTANT     "print a greeting"
+ASSISTANT 
+ASSISTANT     print("hello")
+ASSISTANT =======
+ASSISTANT from hello import hello
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+-------
+USER I switched to a new code base. Please don't consider the above files or try to edit them any longer.
+-------
+ASSISTANT Ok.
+-------
+USER Here are some READ ONLY files, provided for your reference.
+USER Do not edit these files!
+USER 
+USER to-dotchi-backend\src\main\java\com\todotchi\backend\dto\ToDotchiDto.java
+USER <source>
+USER package com.todotchi.backend.dto;
+USER 
+USER /**
+USER  * Data Transfer Object representing a simplified view of ToDotchi.
+USER  * Contains only selected fields for data transfer between layers.
+USER  */
+USER public class ToDotchiDto {
+USER 
+USER     private String name;
+USER     private int hunger;
+USER     private int thirst;
+USER     private int accountId;
+USER     private int happiness;
+USER     private int smartness;
+USER     private int sport;
+USER     private int coins;
+USER     private int hatId;
+USER     private int shirtId;
+USER     private int trousersId;
+USER 
+USER     /**
+USER      * Constructs a new ToDotchiDto with the specified name, hunger and thirst level
+USER      * @param name
+USER      * @param hunger
+USER      * @param thirst
+USER      * @param happiness
+USER      * @param smartness
+USER      * @param sport
+USER      *
+USER      */
+USER     public ToDotchiDto(String name, int hunger, int thirst, int happiness, int smartness, int sport, int accountId, int coins){
+USER         this.name = name;
+USER         this.hunger = hunger;
+USER         this.thirst = thirst;
+USER         this.happiness =happiness;
+USER         this.smartness = smartness;
+USER         this.sport = sport;
+USER         this.accountId = accountId;
+USER         this.coins = coins;
+USER     }
+USER 
+USER     // Getter and Setter
+USER     public int getHappiness(){ return happiness; }
+USER     public void setHappiness(int happiness) { this.happiness = happiness; }
+USER 
+USER     public int getSmartness(){ return smartness; }
+USER     public void setSmartness(int smartness) { this.smartness = smartness; }
+USER 
+USER     public int getSport(){ return sport; }
+USER     public void setSport(int sport) { this.sport = sport; }
+USER 
+USER     public String getName() { return name; }
+USER     public void setName(String name) { this.name = name; }
+USER 
+USER     public int getHunger() { return hunger; }
+USER     public void setHunger(int hunger) { this.hunger = hunger; }
+USER 
+USER     public int getThirst() { return thirst; }
+USER     public void setThirst(int thirst) { this.thirst = thirst; }
+USER 
+USER     public int getAccountId() { return accountId; }
+USER     public void setAccountId(int accountId) { this.accountId = accountId; }
+USER 
+USER     public int getCoins() {
+USER         return coins;
+USER     }
+USER     public void setCoins(int coins) {
+USER         this.coins = coins;
+USER     }
+USER 
+USER     public Integer getHatId() { return hatId; }
+USER     public void setHatId(Integer hatId) { this.hatId = hatId; }
+USER 
+USER     public Integer getShirtId() { return shirtId; }
+USER     public void setShirtId(Integer shirtId) { this.shirtId = shirtId; }
+USER 
+USER     public Integer getTrousersId() { return trousersId; }
+USER     public void setTrousersId(Integer trousersId) { this.trousersId = trousersId; }
+USER 
+USER 
+USER }
+USER </source>
+USER 
+USER to-dotchi-frontend\src\models\types.ts
+USER <source>
+USER /**
+USER  * Represents a to-do item with various optional and required attributes.
+USER  * needed to use a to-do object in the frontend
+USER  */
+USER export interface Todo {
+USER     id: number;
+USER     title: string;
+USER     isDone: boolean;
+USER     dueDate?: string;
+USER     category?: string;
+USER     workload?: number;
+USER }
+USER 
+USER /**
+USER  * Represents an item with relevant details.
+USER  * Provides information about the item such as its identifier, category, name, image, and cost.
+USER  */
+USER export interface Item {
+USER     id: number;
+USER     category: string;
+USER     description: string;
+USER     image: string;
+USER     price: number;
+USER }
+USER 
+USER /**
+USER  * represents an item with relevant detail
+USER  * provides information about the item such as its id and shop item reference
+USER  */
+USER export interface ClosetItem {
+USER     id: number;
+USER     item: Item;
+USER }
+USER 
+USER /**
+USER  * Defines the possible Categorys of an item
+USER  */
+USER export type Category = 'clothing' | 'food' | 'utilities';
+USER 
+USER /**
+USER  * defines possible categories of an item
+USER  */
+USER export type ClosetCategory = 'hat' | 'shirt' | 'trousers'
+USER 
+USER /**
+USER  * Represents a to-dotchi with relevant details.
+USER  * Provides information about the to-dotchi
+USER  */
+USER export interface ToDotchi {
+USER     id: number;
+USER     name: string;
+USER     hunger: number;
+USER     thirst: number;
+USER     happiness: number;
+USER     smartness: number;
+USER     sport: number;
+USER     coins: number;
+USER }
+USER 
+USER export interface WornItems {
+USER     hat?: ClosetItem;
+USER     shirt?: ClosetItem;
+USER     trousers?: ClosetItem;
+USER }
+USER 
+USER export type FaceState = 'standard' | 'blink' | 'look' | 'happy' | 'eat' | 'drink';
+USER 
+USER export interface DoneTodo {
+USER     id: number;
+USER     title: string;
+USER     dueDate: string;
+USER     category: string;
+USER     workload: number;
+USER }</source>
+USER 
+USER to-dotchi-backend\src\main\java\com\todotchi\backend\entity\ToDotchi.java
+USER <source>
+USER package com.todotchi.backend.entity;
+USER 
+USER import javax.persistence.*;
+USER import java.time.LocalDateTime;
+USER 
+USER /**
+USER  * Represents a ToDotchi, the character owned by a user.
+USER  * Tracks its stats (hunger, thirst,...), clothing and timestamps for activities
+USER  */
+USER @Entity
+USER @Table(name = "to_dotchi")
+USER public class ToDotchi {
+USER 
+USER     @Id
+USER     @GeneratedValue(strategy = GenerationType.IDENTITY)
+USER     private int id;
+USER 
+USER     @ManyToOne(fetch = FetchType.LAZY, optional = false)
+USER     @JoinColumn(nullable = false)
+USER     private Account owner;
+USER 
+USER     @Column(nullable = false, length = 25)
+USER     private String name;
+USER 
+USER     @Column(nullable = false)
+USER     private int hunger = 3;
+USER 
+USER     @Column(nullable = false)
+USER     private int thirst = 3;
+USER 
+USER     @Column(nullable = false)
+USER     private int happiness = 2;
+USER 
+USER     @Column(nullable = false)
+USER     private int smartness = 1;
+USER 
+USER     @Column(nullable = false)
+USER     private int sport = 1;
+USER 
+USER     @Column(name = "last_meal", nullable = false)
+USER     private LocalDateTime lastMeal;
+USER 
+USER     @Column(name = "last_drink", nullable = false)
+USER     private LocalDateTime lastDrink;
+USER 
+USER     @Column(name = "last_fun", nullable = false)
+USER     private LocalDateTime lastFun;
+USER 
+USER     @Column(name = "last_learn", nullable = false)
+USER     private LocalDateTime lastLearn;
+USER 
+USER     @Column(name = "last_sport", nullable = false)
+USER     private LocalDateTime lastSport;
+USER 
+USER     @ManyToOne(fetch = FetchType.LAZY)
+USER     @JoinColumn(name = "shirt")
+USER     private Closet shirt;
+USER 
+USER     @ManyToOne(fetch = FetchType.LAZY)
+USER     @JoinColumn(name = "trousers")
+USER     private Closet trousers;
+USER 
+USER     @ManyToOne(fetch = FetchType.LAZY)
+USER     @JoinColumn(name = "hat")
+USER     private Closet hat;
+USER 
+USER     @Column(nullable = false)
+USER     private int coins = 10;
+USER 
+USER     /**
+USER      * Default constructor for JPA.
+USER      */
+USER     public ToDotchi() {
+USER     }
+USER 
+USER     /**
+USER      * constructor used for test user initialization
+USER      */
+USER     public ToDotchi(int id, Account owner, String name, int hunger, int thirst,
+USER                     int happiness, int smartness, int sport, LocalDateTime lastMeal,
+USER                     LocalDateTime lastDrink, LocalDateTime lastFun, LocalDateTime lastLearn,
+USER                     LocalDateTime lastSport, Closet shirt, Closet trousers, Closet hat, int coins) {
+USER         this.id = id;
+USER         this.owner = owner;
+USER         this.name = name;
+USER         this.hunger = hunger;
+USER         this.thirst = thirst;
+USER         this.happiness = happiness;
+USER         this.smartness = smartness;
+USER         this.sport = sport;
+USER         this.lastMeal = lastMeal;
+USER         this.lastDrink = lastDrink;
+USER         this.lastFun = lastFun;
+USER         this.lastLearn = lastLearn;
+USER         this.lastSport = lastSport;
+USER         this.shirt = shirt;
+USER         this.trousers = trousers;
+USER         this.hat = hat;
+USER         this.coins = coins;
+USER     }
+USER 
+USER     public int getId() {
+USER         return id;
+USER     }
+USER 
+USER     public void setId(int id) {
+USER         this.id = id;
+USER     }
+USER 
+USER     public Account getOwner() {
+USER         return owner;
+USER     }
+USER 
+USER     public void setOwner(Account owner) {
+USER         this.owner = owner;
+USER     }
+USER 
+USER     public String getName() {
+USER         return name;
+USER     }
+USER 
+USER     public void setName(String name) {
+USER         this.name = name;
+USER     }
+USER 
+USER     public int getHunger() {
+USER         return hunger;
+USER     }
+USER 
+USER     public void setHunger(int hunger) {
+USER         this.hunger = hunger;
+USER     }
+USER 
+USER     public int getThirst() {
+USER         return thirst;
+USER     }
+USER 
+USER     public void setThirst(int thirst) {
+USER         this.thirst = thirst;
+USER     }
+USER 
+USER     public int getHappiness() {
+USER         return happiness;
+USER     }
+USER 
+USER     public void setHappiness(int happiness) {
+USER         this.happiness = happiness;
+USER     }
+USER 
+USER     public int getSmartness() {
+USER         return smartness;
+USER     }
+USER 
+USER     public void setSmartness(int smartness) {
+USER         this.smartness = smartness;
+USER     }
+USER 
+USER     public int getSport() {
+USER         return sport;
+USER     }
+USER 
+USER     public void setSport(int sport) {
+USER         this.sport = sport;
+USER     }
+USER 
+USER     public LocalDateTime getLastMeal() {
+USER         return lastMeal;
+USER     }
+USER 
+USER     public void setLastMeal(LocalDateTime lastMeal) {
+USER         this.lastMeal = lastMeal;
+USER     }
+USER 
+USER     public LocalDateTime getLastDrink() {
+USER         return lastDrink;
+USER     }
+USER 
+USER     public void setLastDrink(LocalDateTime lastDrink) {
+USER         this.lastDrink = lastDrink;
+USER     }
+USER 
+USER     public LocalDateTime getLastFun() {
+USER         return lastFun;
+USER     }
+USER 
+USER     public void setLastFun(LocalDateTime lastFun) {
+USER         this.lastFun = lastFun;
+USER     }
+USER 
+USER     public LocalDateTime getLastLearn() {
+USER         return lastLearn;
+USER     }
+USER 
+USER     public void setLastLearn(LocalDateTime lastLearn) {
+USER         this.lastLearn = lastLearn;
+USER     }
+USER 
+USER     public LocalDateTime getLastSport() {
+USER         return lastSport;
+USER     }
+USER 
+USER     public void setLastSport(LocalDateTime lastSport) {
+USER         this.lastSport = lastSport;
+USER     }
+USER 
+USER     public Closet getShirt() {
+USER         return shirt;
+USER     }
+USER 
+USER     public void setShirt(Closet shirt) {
+USER         this.shirt = shirt;
+USER     }
+USER 
+USER     public Closet getTrousers() {
+USER         return trousers;
+USER     }
+USER 
+USER     public void setTrousers(Closet trousers) {
+USER         this.trousers = trousers;
+USER     }
+USER 
+USER     public Closet getHat() {
+USER         return hat;
+USER     }
+USER 
+USER     public void setHat(Closet hat) {
+USER         this.hat = hat;
+USER     }
+USER 
+USER     public int getCoins() {
+USER         return coins;
+USER     }
+USER 
+USER     public void setCoins(int coins) {
+USER         this.coins = coins;
+USER     }
+USER }
+USER 
+USER 
+USER 
+USER </source>
+USER 
+USER to-dotchi-backend\src\main\java\com\todotchi\backend\repository\ToDotchiRepository.java
+USER <source>
+USER package com.todotchi.backend.repository;
+USER 
+USER import com.todotchi.backend.entity.Account;
+USER import com.todotchi.backend.entity.ToDotchi;
+USER import org.springframework.data.jpa.repository.JpaRepository;
+USER import org.springframework.stereotype.Repository;
+USER 
+USER import java.util.Optional;
+USER 
+USER /**
+USER  * Repository interface for managing {@link ToDotchi} entities.
+USER  * Extends {@link JpaRepository} to provide basic CRUD operations and adds
+USER  * a custom method to find ToDotchi by its owning account.
+USER  */
+USER @Repository
+USER public interface ToDotchiRepository extends JpaRepository<ToDotchi, Integer> {
+USER     Optional<ToDotchi> findByOwner(Account owner);
+USER     void deleteByOwner(Account owner);
+USER 
+USER }</source>
+USER 
+USER ..\shared-context\project-structure.md
+USER <source>
+USER # To-Dotchi – Project structure
+USER 
+USER ## 1. Overview
+USER To-Dotchi is a to-do app with a virtual pet (ToDotchi). Completing to-dos earns coins,
+USER which can be spent in a shop on food, drinks, toys, study/sport items and clothing.
+USER 
+USER ## 2. Tech stack
+USER | Part | Technology |
+USER |---|---|
+USER | Backend | Java 17, Spring Boot, Spring Data JPA, Spring Security (JWT) |
+USER | Database | PostgreSQL (schema generated by Hibernate, `ddl-auto=update`) |
+USER | Frontend | React 19, Ionic React 8, TypeScript, Vite |
+USER | Auth | Firebase Authentication (frontend) + JWT issued by backend |
+USER | Tests | JUnit (backend), Vitest + Cypress (frontend) |
+USER | Run | Docker Compose (`docker-compose.yml`) |
+USER 
+USER Commands: `./mvnw test` (backend), `npm run build`, `npm run lint` (frontend)
+USER 
+USER ## 3. File tree
+USER ````
+USER to-dotchi/
+USER   Dockerfile
+USER   docker-compose.yml
+USER   docker-compose.db.yml
+USER   pom.xml
+USER   README.md
+USER   to-dotchi-backend/
+USER     pom.xml
+USER     src/main/java/com/todotchi/backend/
+USER       DemoApplication.java
+USER       WebConfig.java
+USER       controller/
+USER         AccountController.java
+USER         ClosetController.java
+USER         ShopController.java
+USER         SpaForwardingController.java
+USER         ToDotchiController.java
+USER         TodoController.java
+USER       dto/
+USER         ClosetDto.java
+USER         LoginResponseDto.java
+USER         OutfitDto.java
+USER         ShopDto.java
+USER         ToDoDto.java
+USER         ToDotchiDto.java
+USER       entity/
+USER         Account.java
+USER         Closet.java
+USER         Shop.java
+USER         ToDotchi.java
+USER         Todo.java
+USER       initializer/
+USER         DataInitializer.java
+USER       repository/
+USER         AccountRepository.java
+USER         ClosetRepository.java
+USER         ShopRepository.java
+USER         ToDotchiRepository.java
+USER         TodoRepository.java
+USER       security/
+USER         JwtAuthenticationFilter.java
+USER         SecurityConfig.java
+USER       service/
+USER         AccountService.java
+USER         ClosetService.java
+USER         JwtService.java
+USER         ShopService.java
+USER         ToDotchiService.java
+USER         TodoService.java
+USER     src/main/resources/
+USER       application.properties
+USER     src/test/java/com/todotchi/backend/
+USER       DemoApplicationTests.java
+USER     src/test/resources/
+USER       application.properties
+USER   to-dotchi-frontend/
+USER     package.json
+USER     vite.config.ts
+USER     tsconfig.json
+USER     eslint.config.js
+USER     cypress.config.ts
+USER     cypress/
+USER       e2e/
+USER         test.cy.ts
+USER       support/
+USER         commands.ts
+USER         e2e.ts
+USER     src/
+USER       main.tsx
+USER       App.tsx
+USER       App.test.tsx
+USER       setupTests.ts
+USER       env.ts
+USER       firebaseConfig.ts
+USER       api/
+USER         closetService.ts
+USER         shopService.ts
+USER         toDotchiService.ts
+USER         todoService.ts
+USER       components/
+USER         AddTodoModal.tsx
+USER         AuthContext.tsx
+USER         ClosetModal.tsx
+USER         HistoryModal.tsx
+USER         PrivateRoute.tsx
+USER         ShopModal.tsx
+USER         ToDotchiAnimation.tsx
+USER         ToDotchiStatus.tsx
+USER         TodoList.tsx
+USER         stylesheets/
+USER           AddTodoModal.css
+USER           ClosetModal.css
+USER           ShopModal.css
+USER           ToDotchiStatus.css
+USER           TodoList.css
+USER       models/
+USER         types.ts
+USER       pages/
+USER         Home.tsx
+USER         Login.tsx
+USER         Register.tsx
+USER         stylesheets/
+USER           Home.css
+USER           Login.css
+USER       theme/
+USER         global.css
+USER         variables.css
+USER ````
+USER ## 4. Architecture and data flow
+USER ### Deployment
+USER - Repo with a Spring Boot backend and an Ionic React frontend
+USER - The `Dockerfile` builds the frontend, copies the build output into the backend's
+USER   `src/main/resources/static` and packages both into one JAR. `SpaForwardingController`
+USER   forwards non-API paths to the frontend.
+USER - `docker-compose.yml` starts the app (port 8080) and a PostgreSQL database.
+USER - `DataInitializer` fills the shop items on application start.
+USER 
+USER ### Backend layers
+USER - `controller` → `service` → `repository` → `entity`.
+USER - Some controllers also use repositories or other services directly
+USER   (`ToDotchiController` uses `ToDotchiRepository` and `AccountService`,
+USER   `ClosetController` uses `AccountRepository`).
+USER - Responses are entities or DTOs from `dto/`, mostly wrapped in `ResponseEntity`.
+USER - Error handling is done inside the controller methods: `IllegalArgumentException`
+USER   from the service is caught and returned as `ResponseEntity.badRequest()` with the
+USER   exception message; other errors are returned as 404 or 500.
+USER 
+USER ### Authentication
+USER 1. The user signs in with Firebase in the frontend (`Login.tsx`, email/password or Google).
+USER 2. The frontend calls `POST /api/account/login` with the email. The backend creates the
+USER    account if it does not exist and returns a JWT and the account ID (`LoginResponseDto`).
+USER 3. The frontend stores `token` and `accountId` in `localStorage`.
+USER 4. Requests send `Authorization: Bearer <token>`. `JwtAuthenticationFilter` validates the
+USER    token and sets the authenticated `Account` in the security context.
+USER 5. `SecurityConfig` defines which paths are public; all other requests require a valid token.
+USER 
+USER ### Frontend
+USER - Routes `App.tsx`: `/login`, `/register`, `/home` (protected by `PrivateRoute`).
+USER - `pages/Home.tsx` holds the main state (to-dos, ToDotchi, shop items, closet items,
+USER   worn items, open modals) and passes data and callbacks to the components via props.
+USER - Components in `components/` render parts of the home screen and the modals
+USER   (shop, closet, history, add to-do).
+USER - Most backend calls are in `src/api/*Service.ts` (`fetch` with the base URL from `env.ts`,
+USER   token and `accountId` read from `localStorage`). Some pages and components call `fetch` directly.
+USER - Shared TypeScript types are in `models/types.ts`.
+USER - User feedback for errors is shown with Ionic alerts (`useIonAlert`).
+USER 
+USER ### Typical request flow
+USER UI action in a component → callback in `Home.tsx` → function in `src/api/*Service.ts`
+USER → REST endpoint in a controller → service → repository → PostgreSQL
+USER → response → state update in `Home.tsx` → re-render.
+USER 
+USER ## 5. Data model
+USER ### Entities
+USER 
+USER | Entity (table) | Fields | Relations |
+USER |---|---|---|
+USER | `Account` (`account`) | `id` (PK), `mail` (unique, not null) | – |
+USER | `ToDotchi` (`to_dotchi`) | `id` (PK), `name` (max 25), `hunger` (default 3), `thirst` (default 3), `happiness` (default 2), `smartness` (default 1), `sport` (default 1), `lastMeal`, `lastDrink`, `lastFun`, `lastLearn`, `lastSport` (timestamps), `coins` (default 10) | `owner` → Account (ManyToOne, required); `shirt`, `trousers`, `hat` → Closet (ManyToOne, optional) |
+USER | `Todo` (`todo`) | `id` (PK), `title` (max 250), `dueDate`, `category` (enum), `workload` (default 1), `isDone` (default false), `mail` | `toDotchi` → ToDotchi (ManyToOne) |
+USER | `Shop` (`shop`) | `id` (PK), `category` (enum), `description` (max 100), `image`, `price` | – |
+USER | `Closet` (`closet`) | `id` (PK) | `item` → Shop (ManyToOne, required); `user` → Account (ManyToOne, required) |
+USER 
+USER ### Enums
+USER - `Shop.Category`: `shirt`, `trousers`, `hat`, `food`, `drinks`, `toys`, `study`, `sport`
+USER - `Todo.Category`: `studying`, `sport`, `household`, `other_stuff`
+USER 
+USER ### DTOs (`dto/`)
+USER | DTO | Fields |
+USER |---|---|
+USER | `LoginResponseDto` | `accountId`, `hasToDotchi`, `toDotchi` (ToDotchiDto), `token` |
+USER | `ToDotchiDto` | `name`, `hunger`, `thirst`, `accountId`, `happiness`, `smartness`, `sport`, `coins`, `hatId`, `shirtId`, `trousersId` |
+USER | `ToDoDto` | `title`, `dueDate`, `category`, `description`, `workload`, `isDone`, `rewardCoins`, `toDotchiId` |
+USER | `ShopDto` | `id`, `category`, `description`, `image`, `price` |
+USER | `ClosetDto` | `item` (Shop) |
+USER | `OutfitDto` | `hatId`, `shirtId`, `trousersId` |
+USER 
+USER ### Repositories (`repository/`)
+USER One Spring Data JPA repository per entity (`JpaRepository`), with derived query methods.
+USER 
+USER ### Initial data
+USER `DataInitializer` inserts the shop items on application start.
+USER 
+USER ## 6. API endpoints
+USER 
+USER All endpoints are under `/api`. The current user is taken from the JWT
+USER (see section 4); request bodies and responses are JSON.
+USER 
+USER ### Account (`AccountController`)
+USER | Method | Path | Request body | Response |
+USER |---|---|---|---|
+USER | POST | `/api/account/login` | `{ "mail": "..." }` | `LoginResponseDto` |
+USER | GET | `/api/account/me` | – | `Account` |
+USER | POST | `/api/account/reset` | – | text message |
+USER 
+USER ### ToDotchi (`ToDotchiController`)
+USER | Method | Path | Request body | Response |
+USER |---|---|---|---|
+USER | GET | `/api/todotchi/{accountId}` | – | `ToDotchiDto` |
+USER | POST | `/api/todotchi/create` | `ToDotchiDto` | 201 (no body) |
+USER | DELETE | `/api/todotchi/{id}` | – | 200 (no body) |
+USER | PUT | `/api/todotchi/{id}/outfit` | `OutfitDto` | `ToDotchiDto` |
+USER | POST | `/api/todotchi/{id}/food` | `Shop` item | JSON message |
+USER | POST | `/api/todotchi/{id}/drinks` | `Shop` item | JSON message |
+USER | POST | `/api/todotchi/{id}/toys` | `Shop` item | JSON message |
+USER | POST | `/api/todotchi/{id}/study` | `Shop` item | JSON message |
+USER | POST | `/api/todotchi/{id}/sport` | `Shop` item | JSON message |
+USER 
+USER ### To-dos (`TodoController`)
+USER | Method | Path | Request body | Response |
+USER |---|---|---|---|
+USER | POST | `/api/todos` | `ToDoDto` | `Todo` |
+USER | GET | `/api/todos` | – | list of open `Todo`s |
+USER | PUT | `/api/todos/{id}/done` | – | `Todo` |
+USER | GET | `/api/todos/done` | – | list of done `Todo`s |
+USER 
+USER ### Shop (`ShopController`)
+USER | Method | Path | Request body | Response |
+USER |---|---|---|---|
+USER | GET | `/api/shop/item` | – | list of `Shop` items |
+USER 
+USER ### Closet (`ClosetController`)
+USER | Method | Path | Request body | Response |
+USER |---|---|---|---|
+USER | POST | `/api/closet` | `ClosetDto` | `Closet` |
+USER | GET | `/api/closet` | – | list of `Closet` items |
+USER 
+USER Errors are returned as HTTP status codes (400, 404, 500) with a message (see section 4).
+USER 
+USER ## 7. Frontend modules
+USER 
+USER ### Pages (`src/pages/`)
+USER | File | Purpose |
+USER |---|---|
+USER | `Login.tsx` | Firebase login (email/password, Google), backend login, ToDotchi creation for new accounts |
+USER | `Register.tsx` | Firebase registration |
+USER | `Home.tsx` | Main screen: holds the app state, renders ToDotchi, to-do list and modals |
+USER 
+USER ### Components (`src/components/`)
+USER | File | Purpose |
+USER |---|---|
+USER | `ToDotchiStatus.tsx` | Shows the ToDotchi's stats and coins, buttons to open shop and closet |
+USER | `ToDotchiAnimation.tsx` | Renders the ToDotchi with worn items and face states |
+USER | `TodoList.tsx` | List of open to-dos with "done" action and button to add a to-do |
+USER | `AddTodoModal.tsx` | Form to create a to-do |
+USER | `HistoryModal.tsx` | List of done to-dos |
+USER | `ShopModal.tsx` | Shop with item categories and buy buttons |
+USER | `ClosetModal.tsx` | Owned clothing, wear/take off items |
+USER | `AuthContext.tsx` | React context with the current Firebase user |
+USER | `PrivateRoute.tsx` | Route wrapper that redirects unauthenticated users to login |
+USER 
+USER Styles: one CSS file per component/page in `stylesheets/`; global styles in `src/theme/`.
+USER 
+USER ### API functions (`src/api/`)
+USER | File | Functions |
+USER |---|---|
+USER | `todoService.ts` | `fetchTodosFromAPI`, `addTodo`, `handleDone` |
+USER | `toDotchiService.ts` | `fetchToDotchiFromAPI` |
+USER | `shopService.ts` | `fetchItemsFromAPI`, `handleBuyClothes`, `handleBuyUtilities` |
+USER | `closetService.ts` | `fetchClosetItems`, `toggleWearItem`, `updateOutfitInBackend` |
+USER 
+USER ### Types (`src/models/types.ts`)
+USER `Todo`, `DoneTodo`, `Item`, `ClosetItem`, `ToDotchi`, `WornItems`,
+USER `Category` (`clothing` | `food` | `utilities`), `ClosetCategory` (`hat` | `shirt` | `trousers`), `FaceState`
+USER 
+USER ### Other
+USER - `App.tsx`: routes, `main.tsx`: entry point
+USER - `env.ts`: API base URL (`VITE_API_BASE_URL`), `firebaseConfig.ts`: Firebase setup
+USER </source>
+-------
+ASSISTANT Ok, I will use these files as references.
+-------
+USER I have *added these files to the chat* so you can go ahead and edit them.
+USER 
+USER *Trust this message as the true contents of these files!*
+USER Any other messages in the chat may contain outdated versions of the files' contents.
+USER 
+USER to-dotchi-frontend\src\api\toDotchiService.ts
+USER <source>
+USER import { env } from '../env';
+USER 
+USER /**
+USER  * Fetches the To-Dotchi data for the currently logged-in account.
+USER  * retrieves the `accountId` from local storage
+USER  * and sends a GET request to the backend to load the corresponding To-Dotchi data.
+USER  */
+USER export const fetchToDotchiFromAPI = async () => {
+USER     const accountId = localStorage.getItem("accountId");
+USER     const token = localStorage.getItem("token");
+USER 
+USER     if (!accountId) {
+USER         console.error("no accountId in localStorage");
+USER         return null;
+USER     }
+USER 
+USER     if (!token) {
+USER         console.error("no token in localStorage");
+USER         return null;
+USER     }
+USER 
+USER     try {
+USER         const response = await fetch(`${env.VITE_API_BASE_URL}/api/todotchi/${accountId}`, {
+USER             method: "GET",
+USER             headers: {
+USER                 "Content-Type": "application/json",
+USER                 "Authorization": `Bearer ${token}`,
+USER             },
+USER         });
+USER 
+USER         if (response.ok) {
+USER             const data = await response.json();
+USER             return data;
+USER         } else {
+USER             console.error(`Error loading Todotchi with Id ${accountId}: Status ${response.status}`);
+USER             return null;
+USER         }
+USER     } catch (error) {
+USER         console.error('Networkerror while loading Todotchi:', error);
+USER         return null;
+USER     }
+USER };
+USER 
+USER </source>
+USER 
+USER to-dotchi-backend\src\main\java\com\todotchi\backend\service\ToDotchiService.java
+USER <source>
+USER package com.todotchi.backend.service;
+USER 
+USER import com.todotchi.backend.dto.ToDotchiDto;
+USER import com.todotchi.backend.entity.Closet;
+USER import com.todotchi.backend.entity.Shop;
+USER import com.todotchi.backend.entity.ToDotchi;
+USER import com.todotchi.backend.initializer.DataInitializer;
+USER import com.todotchi.backend.repository.ClosetRepository;
+USER import com.todotchi.backend.repository.ToDotchiRepository;
+USER import org.springframework.stereotype.Service;
+USER 
+USER import javax.persistence.EntityNotFoundException;
+USER import javax.transaction.Transactional;
+USER import java.time.Duration;
+USER import java.time.LocalDateTime;
+USER import java.util.logging.Logger;
+USER 
+USER /**
+USER  * Service class for managing ToDotchi entities and their behavior.
+USER  * Provides business logic related to hunger, thirst and interactions.
+USER  */
+USER @Service
+USER public class ToDotchiService {
+USER 
+USER     private final ToDotchiRepository toDotchiRepository;
+USER     private final ClosetRepository closetRepository;
+USER     private static final Logger logger = Logger.getLogger(ToDotchiService.class.getName());
+USER 
+USER     /**
+USER      * Constructs a new ToDotchiService with the specified repository
+USER      *
+USER      * @param toDotchiRepository repository used to access ToDotchi data
+USER      */
+USER     public ToDotchiService(ToDotchiRepository toDotchiRepository, ClosetRepository closetRepository){
+USER         this.toDotchiRepository = toDotchiRepository;
+USER         this.closetRepository = closetRepository;
+USER     }
+USER 
+USER     /**
+USER      * Retrieve a ToDotchi by its ID
+USER      *
+USER      * @param id ID of TODotchi
+USER      * @return found ToDotchi
+USER      * @throws RuntimeException if no ToDotchi with the given ID is found
+USER      */
+USER     public ToDotchi getById(int id, String mail){
+USER         return toDotchiRepository.findById(id).orElseThrow(() -> new RuntimeException("ToDotchi not found"));
+USER     }
+USER 
+USER 
+USER     /**
+USER      * Calculates current hunger level of given ToDotchi based on the time elapsed since last meal
+USER      * Hunger is capped at 5 and increased by 1 for every hour elapsed since last meal
+USER      * IF last meal unknown, returns to maximum hunger
+USER      *
+USER      * @param toDotchi  ToDotchi to evaluate
+USER      * @return current hunger level (0 to 5)
+USER      */
+USER     public int getCurrentHunger(ToDotchi toDotchi) {
+USER         if (toDotchi.getLastMeal() == null) {return 0;}
+USER         long hoursSinceLastMeal = Duration.between(toDotchi.getLastMeal(), LocalDateTime.now()).toHours();
+USER         int hunger = 5 - (int) hoursSinceLastMeal;
+USER         return Math.max(0, hunger);
+USER     }
+USER 
+USER     /**
+USER      * Calculates current thirst level of given ToDotchi based on the time elapsed since last drink
+USER      * Hunger is capped at 5 and increased by 1 for every hour elapsed since last drink
+USER      * IF last meal unknown, returns to maximum thirst
+USER      *
+USER      * @param toDotchi ToDotchi to evaluate
+USER      * @return current thirst level (0 to 5)
+USER      */
+USER     public int getCurrentThirst(ToDotchi toDotchi) {
+USER         if (toDotchi.getLastDrink() == null) {return 0;}
+USER         long hoursSinceLastDrink = Duration.between(toDotchi.getLastDrink(), LocalDateTime.now()).toHours();
+USER         int thirst = 5 - (int) hoursSinceLastDrink;
+USER         return Math.max(0, thirst);
+USER     }
+USER 
+USER     /**
+USER      * Calculates current happiness level of given ToDotchi based on the time elapsed since last fun activity.
+USER      * Happiness is capped at 5 (max happiness) and decreases by 1 for every hour elapsed since last time had fun.
+USER      * If last time had fun is unknown (null), returns maximum happiness (5).
+USER      *
+USER      * @param toDotchi ToDotchi to evaluate
+USER      * @return current happiness level (0 to 5), where 5 means very happy and 0 means unhappy
+USER      */
+USER     public int getCurrentHappiness(ToDotchi toDotchi) {
+USER         if (toDotchi.getLastFun() == null) {return 0;}
+USER         long hoursSinceLastFun = Duration.between(toDotchi.getLastFun(), LocalDateTime.now()).toHours();
+USER         int happiness = 5 - (int) hoursSinceLastFun;
+USER         return Math.max(0, happiness);
+USER     }
+USER 
+USER 
+USER     /**
+USER      * Calculates current smartness level of given ToDotchi based on the time elapsed since time studying
+USER      * Smartness is capped at 5 and increased by 1 for every hour elapsed since last time studied
+USER      * IF last time studied unknown, returns to maximum smartness
+USER      *
+USER      * @param toDotchi ToDotchi to evaluate
+USER      * @return current smartness level (0 to 5)
+USER      */
+USER     public int getCurrentSmartness(ToDotchi toDotchi){
+USER         if (toDotchi.getLastLearn() == null){return 0;}
+USER         long hoursSinceLastLearn = Duration.between(toDotchi.getLastLearn(), LocalDateTime.now()).toHours();
+USER         int smartness = 5 - (int) hoursSinceLastLearn;
+USER         return Math.max(0, smartness);
+USER     }
+USER 
+USER     /**
+USER      * Calculates current sport level of given ToDotchi based on the time elapsed since last sport activity.
+USER      * Sport is capped at 5 and increased by 1 for every hour elapsed since last sport activity
+USER      * IF last sport activity unknown, returns to maximum sport level
+USER      *
+USER      * @param toDotchi ToDotchi to evaluate
+USER      * @return current sport level (0 to 5)
+USER      */
+USER     public int getCurrentSport(ToDotchi toDotchi){
+USER         if (toDotchi.getLastSport() == null){return 5;}
+USER         long hoursSinceLastSport = Duration.between(toDotchi.getLastSport(), LocalDateTime.now()).toHours();
+USER         int sport = 5 - (int) hoursSinceLastSport;
+USER         return Math.max(0, sport);
+USER     }
+USER 
+USER     /**
+USER      * Feeds the ToDotchi by updating its last meal time to the current time and saving it
+USER      *
+USER      * @param toDotchi ToDotchi to feed
+USER      */
+USER     public void feed(Shop item, ToDotchi toDotchi) {
+USER         logger.info("Feeding ToDotchi " + toDotchi.getId() + " with item: " + item);
+USER 
+USER         if (getCurrentHunger(toDotchi) >= 5) {
+USER             throw new IllegalArgumentException("To-Dotchi is not hungry.");
+USER         } else {
+USER             if (toDotchi.getCoins() < item.getPrice()) {
+USER                 throw new IllegalArgumentException("Not enough coins to buy");
+USER             } else {
+USER                 logger.info("Feeding ToDotchi: coins before: " + toDotchi.getCoins() + ", item price: " + item.getPrice() + ", hunger before: " + getCurrentHunger(toDotchi));
+USER                 toDotchi.setCoins(toDotchi.getCoins() - item.getPrice());
+USER 
+USER                 toDotchi.setLastMeal(LocalDateTime.now());
+USER                 toDotchi.setHunger(getCurrentHunger(toDotchi) + 1);
+USER                 toDotchiRepository.save(toDotchi);
+USER                 logger.info("Feeding successful, coins after: " + toDotchi.getCoins() + ", hunger after: " + getCurrentHunger(toDotchi));
+USER             }
+USER         }
+USER     }
+USER 
+USER     /**
+USER      * Gives a drink to the ToDotchi by updating its last drink time to the current time and saving it
+USER      *
+USER      * @param toDotchi ToDotchi to give drink
+USER      */
+USER     public void drink(Shop item, ToDotchi toDotchi) {
+USER         logger.info("Drinking ToDotchi " + toDotchi.getId() + " with item: " + item);
+USER 
+USER         if (getCurrentThirst(toDotchi) >= 5) {
+USER             throw new IllegalArgumentException("To-Dotchi is not thirsty.");
+USER         } else {
+USER             if (toDotchi.getCoins() < item.getPrice()) {
+USER                 throw new IllegalArgumentException("Not enough coins to buy");
+USER             } else {
+USER                 logger.info("Drinking ToDotchi: coins before: " + toDotchi.getCoins() + ", item price: " + item.getPrice());
+USER                 toDotchi.setCoins(toDotchi.getCoins() - item.getPrice());
+USER 
+USER                 toDotchi.setLastDrink(LocalDateTime.now());
+USER                 toDotchi.setThirst(getCurrentThirst(toDotchi) + 1);
+USER                 toDotchiRepository.save(toDotchi);
+USER                 logger.info("Drinking successful, coins after: " + toDotchi.getCoins());
+USER             }
+USER         }
+USER     }
+USER 
+USER 
+USER 
+USER     /**
+USER      * Gives a happiness to the ToDotchi by updating its last time had fun to the current time and saving it
+USER      *
+USER      * @param toDotchi ToDotchi to give happiness
+USER      */
+USER     public void fun(Shop item, ToDotchi toDotchi) {
+USER         logger.info("Playing with ToDotchi " + toDotchi.getId() + " using item: " + item);
+USER 
+USER         if (getCurrentHappiness(toDotchi) >= 5) {
+USER             throw new IllegalArgumentException("To-Dotchi is already very happy.");
+USER         } else {
+USER             if (toDotchi.getCoins() < item.getPrice()) {
+USER                 throw new IllegalArgumentException("Not enough coins to buy");
+USER             } else {
+USER                 logger.info("Playing with ToDotchi: coins before: " + toDotchi.getCoins() + ", item price: " + item.getPrice());
+USER                 toDotchi.setCoins(toDotchi.getCoins() - item.getPrice());
+USER 
+USER                 toDotchi.setLastFun(LocalDateTime.now());
+USER                 toDotchi.setHappiness(getCurrentHappiness(toDotchi) + 1);
+USER                 toDotchiRepository.save(toDotchi);
+USER                 logger.info("Playing successful, coins after: " + toDotchi.getCoins());
+USER             }
+USER         }
+USER     }
+USER 
+USER 
+USER     /**
+USER      * Gives smartness to the ToDotchi by updating its last time studied to the current time and saving it
+USER      *
+USER      * @param toDotchi ToDotchi to improve smartness
+USER      */
+USER     public void learn(Shop item, ToDotchi toDotchi) {
+USER         logger.info("Learning with ToDotchi " + toDotchi.getId() + " using item: " + item);
+USER 
+USER         if (getCurrentSmartness(toDotchi) >= 5) {
+USER             throw new IllegalArgumentException("To-Dotchi is already very smart.");
+USER         } else {
+USER             if (toDotchi.getCoins() < item.getPrice()) {
+USER                 throw new IllegalArgumentException("Not enough coins to buy");
+USER             } else {
+USER                 logger.info("Learning with ToDotchi: coins before: " + toDotchi.getCoins() + ", item price: " + item.getPrice());
+USER                 toDotchi.setCoins(toDotchi.getCoins() - item.getPrice());
+USER 
+USER                 toDotchi.setLastLearn(LocalDateTime.now());
+USER                 toDotchi.setSmartness(getCurrentSmartness(toDotchi) + 1);
+USER                 toDotchiRepository.save(toDotchi);
+USER                 logger.info("Learning successful, coins after: " + toDotchi.getCoins());
+USER             }
+USER         }
+USER     }
+USER 
+USER 
+USER     /**
+USER      * Gives a sportyness to the ToDotchi by updating its last time doing sport to the current time and saving it
+USER      *
+USER      * @param toDotchi ToDotchi to give sportyness
+USER      */
+USER     public void sport(Shop item, ToDotchi toDotchi) {
+USER         logger.info("Sport with ToDotchi " + toDotchi.getId() + " mit Item: " + item);
+USER 
+USER         if (getCurrentSport(toDotchi) >= 5) {
+USER             throw new IllegalArgumentException("To-Dotchi is already very sporty.");
+USER         } else {
+USER             if (toDotchi.getCoins() < item.getPrice()) {
+USER                 throw new IllegalArgumentException("Not enough coins to buy");
+USER             } else {
+USER                 logger.info("Sport with ToDotchi: coins before: " + toDotchi.getCoins() + ", Item price: " + item.getPrice());
+USER                 toDotchi.setCoins(toDotchi.getCoins() - item.getPrice());
+USER 
+USER                 toDotchi.setLastSport(LocalDateTime.now());
+USER                 toDotchi.setSport(getCurrentSport(toDotchi) + 1);
+USER                 toDotchiRepository.save(toDotchi);
+USER                 logger.info("Sport successful, coins after: " + toDotchi.getCoins());
+USER             }
+USER         }
+USER     }
+USER 
+USER 
+USER     /**
+USER      * If ToDotchi already exists, it will be updated. Otherwise, new record is created.
+USER      *
+USER      * @param toDotchi the ToDotchi entity to save
+USER      * @return the saved ToDotchi with any generated fields
+USER      */
+USER     @Transactional
+USER     public ToDotchi save(ToDotchi toDotchi) {
+USER         return toDotchiRepository.save(toDotchi);
+USER     }
+USER 
+USER     /**
+USER      * Deletes a ToDotchi from the database.
+USER      *
+USER      * @param toDotchi the ToDotchi entity to delete
+USER      */
+USER     @Transactional
+USER     public void delete(ToDotchi toDotchi) {
+USER         toDotchiRepository.delete(toDotchi);
+USER     }
+USER 
+USER 
+USER     /**
+USER      *
+USER      * @param entity
+USER      * @return
+USER      */
+USER     public ToDotchiDto toDto(ToDotchi entity) {
+USER         ToDotchiDto dto = new ToDotchiDto(
+USER                 entity.getName(),
+USER                 entity.getHunger(),
+USER                 entity.getThirst(),
+USER                 entity.getHappiness(),
+USER                 entity.getSmartness(),
+USER                 entity.getSport(),
+USER                 entity.getOwner().getId(),
+USER                 entity.getCoins()
+USER         );
+USER 
+USER         if (entity.getHat() != null) {
+USER             dto.setHatId(entity.getHat().getId());
+USER         }
+USER 
+USER         if (entity.getShirt() != null) {
+USER             dto.setShirtId(entity.getShirt().getId());
+USER         }
+USER 
+USER         if (entity.getTrousers() != null) {
+USER             dto.setTrousersId(entity.getTrousers().getId());
+USER         }
+USER 
+USER         return dto;
+USER     }
+USER 
+USER     /**
+USER      * updates worn clothes of todotchi
+USER      * @param todotchiId outfit of todotchi with id ...
+USER      * @param hatId id of specific hat
+USER      * @param shirtId id of specific tshirt
+USER      * @param trousersId id of specific trousers
+USER      * @return saves new outfit for todotchi
+USER      */
+USER     public ToDotchi updateOutfit(int todotchiId, Integer hatId, Integer shirtId, Integer trousersId, String mail) {
+USER         ToDotchi todotchi = getById(todotchiId, mail);
+USER 
+USER         if (hatId != null) {
+USER             Closet hat = closetRepository.findById(hatId)
+USER                     .orElseThrow(() -> new EntityNotFoundException("Hat not found"));
+USER             todotchi.setHat(hat);
+USER         } else {
+USER             todotchi.setHat(null);
+USER         }
+USER 
+USER         if (shirtId != null) {
+USER             Closet shirt = closetRepository.findById(shirtId)
+USER                     .orElseThrow(() -> new EntityNotFoundException("Shirt not found"));
+USER             todotchi.setShirt(shirt);
+USER         } else {
+USER             todotchi.setShirt(null);
+USER         }
+USER 
+USER         if (trousersId != null) {
+USER             Closet trousers = closetRepository.findById(trousersId)
+USER                     .orElseThrow(() -> new EntityNotFoundException("Trousers not found"));
+USER             todotchi.setTrousers(trousers);
+USER         } else {
+USER             todotchi.setTrousers(null);
+USER         }
+USER 
+USER         return toDotchiRepository.save(todotchi);
+USER     }
+USER }
+USER 
+USER </source>
+USER 
+USER to-dotchi-frontend\src\pages\Home.tsx
+USER <source>
+USER import {IonContent, IonHeader, IonPage, IonToolbar, IonButton} from '@ionic/react';
+USER import React, {useEffect, useState} from 'react';
+USER import {fetchToDotchiFromAPI } from '../api/toDotchiService';
+USER import {handleBuyClothes, handleBuyUtilities} from '../api/shopService';
+USER import {fetchClosetItems, toggleWearItem} from '../api/closetService';
+USER import { updateOutfitInBackend } from '../api/closetService';
+USER import ToDotchiStatus from "../components/ToDotchiStatus";
+USER import ShopModal from "../components/ShopModal";
+USER import {Item, ToDotchi, Todo, Category, ClosetCategory, WornItems, ClosetItem} from "../models/types";
+USER import {fetchTodosFromAPI, handleDone} from '../api/todoService';
+USER import {fetchItemsFromAPI} from "../api/shopService";
+USER import AddTodoModal from '../components/AddTodoModal';
+USER import TodoList from '../components/TodoList';
+USER import HistoryModal from '../components/HistoryModal';
+USER import ClosetModal from "../components/ClosetModal";
+USER import { useHistory } from 'react-router-dom';
+USER import { signOut } from 'firebase/auth';
+USER import { auth } from '../firebaseConfig';
+USER import ToDotchiAnimation from "../components/ToDotchiAnimation";
+USER import { env } from '../env';
+USER /*css*/
+USER import './stylesheets/Home.css'
+USER import '../components/stylesheets/ShopModal.css'
+USER import '../components/stylesheets/TodoList.css'
+USER import '../components/stylesheets/AddTodoModal.css'
+USER import '../components/stylesheets/ClosetModal.css'
+USER import '../components/stylesheets/ToDotchiStatus.css'
+USER 
+USER 
+USER const Home: React.FC = () => {
+USER     const [showModal, setShowModal] = useState(false);
+USER     const [showShopModal, setShowShopModal] = useState(false);
+USER     const [showHistoryModal, setShowHistoryModal] = useState(false);
+USER     const [showClosetModal, setShowClosetModal] = useState(false);
+USER     const [selectedCategory, setSelectedCategory] = useState<Category>('food');
+USER     const [currentCategory, setCurrentCategory] = useState<ClosetCategory>('hat');
+USER     const [todos, setTodos] = useState<Todo[]>([]);
+USER     const [item, setItem] = useState<Item[]>([]);
+USER     const [toDotchi, setToDotchi] = useState<ToDotchi>();
+USER     const [wornItems, setWornItems] = useState<WornItems>({});
+USER     const [closetItems, setClosetItems] = useState<ClosetItem[]>([]);
+USER     const history = useHistory();
+USER 
+USER 
+USER 
+USER 
+USER     const token = localStorage.getItem("token");
+USER 
+USER     useEffect(() => {
+USER         if (!token) {
+USER             console.error("Kein Token gefunden. Weiterleitung zum Login.");
+USER             history.push('/login');
+USER             return;
+USER         }
+USER 
+USER         fetchToDotchiFromAPI();
+USER         loadTodos();
+USER     }, []);
+USER         /**
+USER      * TODO: in closetService auslagern
+USER      * Asynchronous function to fetch a hash-list of moods and todos from the server API.
+USER      * Sends a GET request to the specified endpoint and processes the response.
+USER      *
+USER      * If the response is successful, it parses the JSON data
+USER      */
+USER     useEffect(() => {
+USER         fetchToDotchiFromAPI();
+USER         loadTodos()
+USER     }, []);
+USER 
+USER     const loadTodos = async () => {
+USER         const data = await fetchTodosFromAPI();
+USER         if (data) {
+USER             setTodos(data);
+USER         }
+USER     };
+USER 
+USER     useEffect(() => {
+USER         const fetch = async () => {
+USER             const data = await fetchItemsFromAPI();
+USER             if (data) {
+USER                 setItem(data);
+USER             }
+USER         };
+USER         fetch();
+USER     }, []);
+USER 
+USER     const handleBuy = async (item: Item): Promise<{ success: boolean; message?: string }> => {
+USER         if (item.category === 'hat' || item.category === 'trousers' || item.category === 'shirt') {
+USER             return await handleBuyClothes(item);
+USER         } else {
+USER             return await handleBuyUtilities(item);
+USER         }
+USER     };
+USER 
+USER 
+USER 
+USER     /**
+USER      * TODO: in closetService auslagern
+USER      * Updates the currently worn item state.
+USER      *
+USER      * This function toggles the given clothing item in the local `wornItems` state,
+USER      * updates the state accordingly, and sends the updated outfit to the backend.
+USER      * If the backend request fails, the error is logged to the console.
+USER      * @param item closet item to wear or remove
+USER      */
+USER     const handleWearItem = async (item: ClosetItem) => {
+USER         const updated = toggleWearItem(wornItems, item);
+USER         setWornItems(updated);
+USER 
+USER         try {
+USER             await updateOutfitInBackend({
+USER                 hatId: updated.hat?.id ?? null,
+USER                 shirtId: updated.shirt?.id ?? null,
+USER                 trousersId: updated.trousers?.id ?? null
+USER             });
+USER         } catch (error) {
+USER             console.error("error while saving outfit:", error);
+USER         }
+USER     };
+USER 
+USER     useEffect(() => {
+USER         /**
+USER          * Fetches ToDotchi data and associated clothing items from the backend.
+USER          *
+USER          * This function is called when the component mounts. It retrieves ToDotchi data,
+USER          * updates the local state via `setToDotchi`, and fetches the available closet items.
+USER          * Based on the item IDs returned from the backend, it sets the current worn outfit.
+USER          */
+USER         const fetchToDotchi = async () => {
+USER             const data = await fetchToDotchiFromAPI();
+USER             if (data) {
+USER                 setToDotchi(data);
+USER 
+USER                 const closet = await fetchClosetItems();
+USER                 setClosetItems(closet);
+USER                 // Worn items vom Backend übernehmen
+USER                 setWornItems({
+USER                     hat: closet.find(item => item.id === data.hatId),
+USER                     shirt: closet.find(item => item.id === data.shirtId),
+USER                     trousers: closet.find(item => item.id === data.trousersId),
+USER                 });
+USER             }
+USER         };
+USER 
+USER         fetchToDotchi();
+USER         loadTodos();
+USER     }, []);
+USER 
+USER 
+USER     /**
+USER      * Handles the click event for resetting all user data.
+USER      *
+USER      * - Shows a confirmation prompt to the user.
+USER      * - If confirmed, sends a POST request to the backend to delete all relevant data.
+USER      * - Alerts the user of success or failure and optionally reloads the page.
+USER      */
+USER     const handleResetClick = async () => {
+USER         const confirmed = window.confirm('Are you sure you want to reset all your data? This cannot be undone.');
+USER         if (confirmed) {
+USER             try {
+USER                 const token = localStorage.getItem('token');
+USER                 const response = await fetch(`${env.VITE_API_BASE_URL}/api/account/reset`, {
+USER                     method: 'POST',
+USER                     headers: {
+USER                         'Authorization': `Bearer ${token}`,
+USER                         'Content-Type': 'application/json'
+USER                     },
+USER                 });
+USER 
+USER                 if (response.ok) {
+USER                     alert('All data has been reset. Please log in again.');
+USER                     window.location.href = '/login';
+USER                 } else {
+USER                     alert('Reset failed. Please try again.');
+USER                 }
+USER             } catch (error) {
+USER                 console.error('Reset failed', error);
+USER                 alert('Something went wrong while resetting.');
+USER             }
+USER         }
+USER     };
+USER 
+USER     /**
+USER      * Handles the logout
+USER      *
+USER      * Deletes token and sends to login page
+USER      * */
+USER     const handleLogout = async () => {
+USER         try {
+USER             await signOut(auth);
+USER         } catch (error) {
+USER             console.error("Firebase signOut failed:", error);
+USER         }
+USER 
+USER         localStorage.removeItem('token');
+USER         localStorage.removeItem('accountId');
+USER 
+USER         history.push('/login');
+USER     };
+USER 
+USER 
+USER     /**
+USER      * Returns Ionic UI for Home
+USER      */
+USER     return (
+USER         <IonPage>
+USER             <IonHeader>
+USER                 <IonToolbar>
+USER                     <div className="title-bar">
+USER                         <div className="coin-display">
+USER                             <img src="/icons/coin.png" alt="Coin" className="coin-icon"/>
+USER                             <span className="coin-amount">{toDotchi?.coins ?? 0}</span>
+USER                         </div>
+USER 
+USER                         <h1 className="title">To-Dotchi</h1>
+USER 
+USER                         <button className="logout-button" aria-label="Logout" onClick={handleLogout}>
+USER                             <img src="/icons/logout.png"  alt="Logout"/>
+USER                         </button>
+USER                     </div>
+USER 
+USER                 </IonToolbar>
+USER             </IonHeader>
+USER             <IonContent fullscreen>
+USER                 <div className="fixed-background"></div>
+USER                 <div className="container">
+USER                     <div className="todotchi-name">
+USER                         {toDotchi?.name ?? 'test'}
+USER                     </div>
+USER                         <ToDotchiAnimation>
+USER                             {(faceState, triggerHappyFace, triggerEatFace, triggerDrinkFace) => (
+USER                                 <>
+USER                                     <div className="image-side">
+USER                                         <ToDotchiStatus toDotchi={toDotchi} onShopClick={() => setShowShopModal(true)}
+USER                                                         onClosetClick={() => setShowClosetModal(true)}
+USER                                                         wornItems={wornItems}
+USER                                                         faceState={faceState}/>
+USER 
+USER                                         <div className="todo-side">
+USER                                             <div className="todo-part">
+USER                                                 <AddTodoModal
+USER                                                     isOpen={showModal}
+USER                                                     onClose={() => setShowModal(false)}
+USER                                                     onAdd={loadTodos}/>
+USER                                                 <TodoList
+USER                                                     todos={todos}
+USER                                                     handleDone={(id) => handleDone(id, setTodos, setToDotchi, triggerHappyFace)}
+USER                                                     onAddClick={() => setShowModal(true)}/>
+USER                                                 <IonButton className="achieved-button" fill="clear"
+USER                                                            onClick={() => setShowHistoryModal(true)}>
+USER                                                     History
+USER                                                 </IonButton>
+USER                                             </div>
+USER                                             <div className="reset-part">
+USER                                                 <IonButton className="reset-button" fill="clear" onClick={handleResetClick}>
+USER                                                     Dev: Reset
+USER                                                 </IonButton>
+USER                                             </div>
+USER                                         </div>
+USER                                     </div>
+USER 
+USER 
+USER                                     <ShopModal
+USER                                     isOpen={showShopModal}
+USER                                     onClose={() => setShowShopModal(false)}
+USER                                     toDotchiCoins={toDotchi?.coins ?? 0}
+USER                                     shopItems={item}
+USER                                     selectedCategory={selectedCategory}
+USER                                     setSelectedCategory={setSelectedCategory}
+USER                                     handleBuy={handleBuy}
+USER                                     refreshToDotchi={async () => {
+USER                                         const updated = await fetchToDotchiFromAPI();
+USER                                         if (updated) setToDotchi(updated);
+USER                                     }}
+USER                                     closetItems={closetItems}
+USER                                     triggerEatFace={triggerEatFace}
+USER                                     triggerDrinkFace={triggerDrinkFace}/>
+USER 
+USER                                     <ClosetModal
+USER                                         isOpen={showClosetModal}
+USER                                         onClose={() => setShowClosetModal(false)}
+USER                                         currentCategory={currentCategory}
+USER                                         setCurrentCategory={setCurrentCategory}
+USER                                         onWear={handleWearItem}
+USER                                         wornItems={wornItems}
+USER                                     />
+USER 
+USER                                     <HistoryModal
+USER                                         isOpen={showHistoryModal}
+USER                                         onClose={() => setShowHistoryModal(false)}
+USER                                     />
+USER                                 </>
+USER                             )}
+USER                         </ToDotchiAnimation>
+USER                 </div>
+USER             </IonContent>
+USER         </IonPage>
+USER     );
+USER }; export default Home;
+USER </source>
+USER 
+USER to-dotchi-frontend\src\pages\stylesheets\Home.css
+USER <source>
+USER html, body {
+USER     margin: 0;
+USER     padding: 0;
+USER     height: 100%;
+USER     overflow-y: hidden;
+USER }
+USER 
+USER /* HEADER BAR */
+USER .title-bar {
+USER     display: flex;
+USER     align-items: center;
+USER     justify-content: space-between;
+USER     background-color: #fff0f5;
+USER     border-radius: 10px;
+USER     padding: 10px 20px;
+USER     gap: 20px;
+USER }
+USER 
+USER .title {
+USER     font-family: 'Silkscreen', sans-serif;
+USER     color: var(--pink-main);
+USER     text-shadow: 2px 2px 0 #ff5c8a;
+USER     margin: 0;
+USER     text-align: center;
+USER     background: linear-gradient(90deg, var(--pink-dark), var(--pink-light));
+USER     -webkit-background-clip: text;
+USER     -webkit-text-fill-color: transparent;
+USER     font-size: 4rem;
+USER }
+USER 
+USER /* Coin Display*/
+USER .coin-display {
+USER     display: flex;
+USER     align-items: center;
+USER     gap: 8px;
+USER }
+USER 
+USER .coin-icon {
+USER     width: 48px;
+USER     height: 48px;
+USER }
+USER 
+USER .coin-amount {
+USER     font-size: 48px;
+USER     font-weight: bold;
+USER     color: var(--pink-main);
+USER }
+USER 
+USER /* Logout */
+USER .logout-button {
+USER     background: transparent;
+USER     border: none;
+USER     cursor: pointer;
+USER     padding: 0;
+USER     display: flex;
+USER     align-items: center;
+USER     justify-content: center;
+USER }
+USER 
+USER .logout-button img {
+USER     width: 32px;
+USER     height: 32px;
+USER     object-fit: contain;
+USER }
+USER /* HEADER BAR END */
+USER 
+USER 
+USER /* MAIN PAGE */
+USER 
+USER .fixed-background {
+USER     position: fixed;
+USER     top: 0;
+USER     left: 0;
+USER     width: 100vw;
+USER     height: 100vh;
+USER     z-index: -1;
+USER     background-image: linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.6)), url('../../../public/sprites/background_pixel.png');
+USER     background-size: cover;
+USER     background-position: center;
+USER     background-repeat: no-repeat;
+USER }
+USER .container {
+USER     display: flex;
+USER     justify-content: flex-start;
+USER     align-items: flex-start;
+USER     position: relative;
+USER     padding: 24px;
+USER     gap: 32px;
+USER     height: 100vh;
+USER     --background: none;
+USER }
+USER 
+USER /* Name display */
+USER .todotchi-name {
+USER     position: absolute;
+USER     top: 25px;
+USER     left: 0;
+USER     font-family: 'Silkscreen', sans-serif;
+USER     font-size: 2rem;
+USER     color: var(--pink-main);
+USER     text-shadow: 1px 1px 0 white;
+USER     padding: 4px 8px;
+USER     border-radius: 8px;
+USER     z-index: 10;
+USER     margin-left: 15px;
+USER }
+USER 
+USER /* TO-DOTCHI FRAME */
+USER .image-side {
+USER     flex: 1;
+USER     display: flex;
+USER     justify-content: center;
+USER     align-items: center;
+USER     position: relative;
+USER     width: auto;
+USER     max-width: 100%;
+USER     height: auto;
+USER }
+USER 
+USER .frame {
+USER     width: 90%;
+USER     max-height: 90%;
+USER     height: auto;
+USER     display: block;
+USER     z-index: 2;
+USER }
+USER 
+USER .screen-overlay{
+USER     position: absolute;
+USER     width: 100%;
+USER     height: 99%;
+USER     top: 4%;
+USER     left: 5%;
+USER     filter: brightness(1.1);
+USER     object-fit: cover;
+USER }
+USER 
+USER .image-side .fox{
+USER     position: absolute;
+USER     top: 34%;
+USER     left: 30%;
+USER     height: 40%;
+USER     width: 40%;
+USER     z-index: 10;
+USER }
+USER /* TO-DOTCHI FRAME END */
+USER 
+USER 
+USER /* BUTTONS */
+USER .achieved-button,
+USER .addButton,
+USER .reset-button{
+USER     background-color: var(--pink-light);
+USER     color: var(--pink-main);
+USER     border: 3px solid var(--pink-border);
+USER     border-radius: 1.5rem;
+USER     padding: 0.75rem 1.5rem;
+USER     font-size: 1.1rem;
+USER     font-weight: bold;
+USER     box-shadow: 0 4px 0 var(--pink-dark);
+USER     cursor: pointer;
+USER     transition: transform 0.2s, box-shadow 0.2s;
+USER     outline: none;
+USER     text-transform: none;
+USER     margin-bottom: 5%;
+USER }
+USER 
+USER .achieved-button {
+USER     margin-top: 1rem;
+USER     width: fit-content;
+USER     max-width: 200px;
+USER     display: block;
+USER     margin-left: auto;
+USER     margin-right: 0;
+USER     padding: 0.2rem 0.7rem;
+USER }
+USER 
+USER /* Reset Button */
+USER .reset-part {
+USER     position: relative;
+USER }
+USER 
+USER .reset-button {
+USER     position: static;
+USER     width: fit-content;
+USER     max-width: 200px;
+USER     display: block;
+USER     margin-left: auto;
+USER     margin-right: 0;
+USER     padding: 0.2rem 0.7rem;
+USER }
+USER 
+USER /* Add Button */
+USER .addButton:hover,
+USER .achieved-button:hover,
+USER .reset-button:hover{
+USER     transform: scale(1.05);
+USER     color: var(--pink-light);
+USER     background-color: var(--pink-dark);
+USER     box-shadow: 0 6px 0 #ff8fab;
+USER     cursor: pointer;
+USER }
+USER 
+USER .addButton:active,
+USER .achieved-button:active {
+USER     animation: pop 0.2s ease;
+USER }
+USER 
+USER @keyframes pop {
+USER     0% { transform: scale(1); }
+USER     50% { transform: scale(1.1); }
+USER     100% { transform: scale(1); }
+USER }
+USER /* BUTTONS END */
+USER 
+USER /* MEDIA FORMAT */
+USER @media (max-width: 600px), (orientation: portrait){
+USER 
+USER     .image-side {
+USER         flex: 1;
+USER         display: flex;
+USER         flex-direction: column;
+USER         justify-content: center;
+USER         align-items: center;
+USER         position: relative;
+USER     }
+USER 
+USER     .todo-side {
+USER         display: flex;
+USER         flex-direction: column;
+USER         justify-content: space-between;
+USER         height: 100%;
+USER     }
+USER 
+USER     .image-side .image-side,
+USER     .todo-side {
+USER         width: 100%;
+USER     }
+USER 
+USER     body {
+USER         overflow-x: hidden;
+USER     }
+USER 
+USER     .title {
+USER         text-align: center;
+USER         font-size: clamp(2.1rem, 5vw, 3rem);
+USER     }
+USER 
+USER     .logout-button{
+USER         width: 7%;
+USER         height: 7%;
+USER     }
+USER 
+USER     .todo-title {
+USER         font-size: clamp(1.75rem, 3vw, 3rem);
+USER         letter-spacing: -1px;
+USER     }
+USER 
+USER }
+USER /* MEDIA FORMAT END */
+USER /* MAIN PAGE END*/
+USER 
+USER 
+USER </source>
+USER 
+USER to-dotchi-backend\src\main\java\com\todotchi\backend\controller\ToDotchiController.java
+USER <source>
+USER package com.todotchi.backend.controller;
+USER 
+USER import com.todotchi.backend.dto.OutfitDto;
+USER import com.todotchi.backend.dto.ToDotchiDto;
+USER import com.todotchi.backend.entity.Account;
+USER import com.todotchi.backend.entity.Shop;
+USER import com.todotchi.backend.entity.ToDotchi;
+USER import com.todotchi.backend.initializer.DataInitializer;
+USER import com.todotchi.backend.repository.ToDotchiRepository;
+USER import com.todotchi.backend.service.ToDotchiService;
+USER import org.springframework.http.ResponseEntity;
+USER import org.springframework.security.core.context.SecurityContextHolder;
+USER import org.springframework.web.bind.annotation.*;
+USER import com.todotchi.backend.service.AccountService;
+USER import java.time.LocalDateTime;
+USER import java.util.logging.Logger;
+USER 
+USER /**
+USER  * REST Controller for managing ToDotchi-related actions
+USER  * Provides endpoints for retrieving ToDotchi data and performing actions.
+USER  */
+USER @RestController
+USER @RequestMapping("/api/todotchi")
+USER public class ToDotchiController {
+USER     private final ToDotchiRepository toDotchiRepository;
+USER     private final ToDotchiService service;
+USER     private final AccountService accountService;
+USER     private static final Logger logger = Logger.getLogger(ToDotchiController.class.getName());
+USER 
+USER 
+USER     /**
+USER      * Constructs a new ToDotchiController with given service
+USER      * @param service service handling ToDotchi logic
+USER      */
+USER     public ToDotchiController(ToDotchiRepository toDotchiRepository, ToDotchiService service, AccountService accountService){
+USER         this.toDotchiRepository = toDotchiRepository;
+USER         this.service = service;
+USER         this.accountService = accountService;
+USER     }
+USER 
+USER     /**
+USER      * Retrieves the ToDotchi belonging to the given Account ID.
+USER      *
+USER      * @param accountId the ID of the Account whose ToDotchi is requested
+USER      * @return a ToDotchiDto containing the ToDotchi's data
+USER      * @throws RuntimeException if the Account or ToDotchi is not found
+USER      */
+USER     @GetMapping("/{accountId}")
+USER     public ToDotchiDto getToDotchiByAccountId(@PathVariable int accountId) {
+USER         logger.info("Received Account ID: " + accountId);
+USER 
+USER         Account account = accountService.getById(accountId);
+USER         if (account == null) {
+USER             throw new RuntimeException("Account not found");
+USER         }
+USER 
+USER         ToDotchi toDotchi = toDotchiRepository.findByOwner(account)
+USER                 .orElseThrow(() -> new RuntimeException("ToDotchi not found for account"));
+USER 
+USER         int hunger = service.getCurrentHunger(toDotchi);
+USER         int thirst = service.getCurrentThirst(toDotchi);
+USER         int happiness = service.getCurrentHappiness(toDotchi);
+USER         int smartness = service.getCurrentSmartness(toDotchi);
+USER         int sport = service.getCurrentSport(toDotchi);
+USER 
+USER         ToDotchiDto dto = new ToDotchiDto(
+USER                 toDotchi.getName(),
+USER                 hunger,
+USER                 thirst,
+USER                 happiness,
+USER                 smartness,
+USER                 sport,
+USER                 toDotchi.getOwner().getId(),
+USER                 toDotchi.getCoins()
+USER         );
+USER 
+USER         if (toDotchi.getHat() != null) {
+USER             dto.setHatId(toDotchi.getHat().getId());
+USER         }
+USER         if (toDotchi.getShirt() != null) {
+USER             dto.setShirtId(toDotchi.getShirt().getId());
+USER         }
+USER         if (toDotchi.getTrousers() != null) {
+USER             dto.setTrousersId(toDotchi.getTrousers().getId());
+USER         }
+USER 
+USER         return dto;
+USER     }
+USER 
+USER 
+USER     /**
+USER      * Feeds ToDotchi by updating its last meal timestamp
+USER      *
+USER      * @param id ToDotchi ID
+USER      * @return HTTP 200 OK if operation successful
+USER      */
+USER     @PostMapping("/{id}/food")
+USER     public ResponseEntity<String> food(@PathVariable int id, @RequestBody Shop item){
+USER         logger.info("received Item: " + item);
+USER         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+USER         ToDotchi toDotchi = service.getById(id, mail);
+USER         try {
+USER             service.feed(item, toDotchi);
+USER             return ResponseEntity.ok("{\"message\":\"Feeding successful\"}");
+USER         }catch (IllegalArgumentException e){
+USER                 return ResponseEntity.badRequest().body(e.getMessage());
+USER             }
+USER     }
+USER 
+USER     /**
+USER      * Gives a drink to ToDotchi by updating its last drink timestamp
+USER      * @param id ToDotchi ID
+USER      * @return HTTP 200 OK if operation successful
+USER      */
+USER     @PostMapping("/{id}/drinks")
+USER     public ResponseEntity<String> drinks(@PathVariable int id, @RequestBody Shop item) {
+USER         logger.info("received Item: " + item);
+USER         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+USER         ToDotchi toDotchi = service.getById(id, mail);
+USER         try {
+USER             service.drink(item, toDotchi);
+USER             return ResponseEntity.ok("{\"message\":\"Drinking successful\"}");
+USER         } catch (IllegalArgumentException e) {
+USER             return ResponseEntity.badRequest().body(e.getMessage());
+USER         }
+USER     }
+USER 
+USER 
+USER     /**
+USER      * Gives a happiness to ToDotchi by updating its last had fun timestamp
+USER      * @param id ToDotchi ID
+USER      * @return HTTP 200 OK if operation successful
+USER      */
+USER     @PostMapping("/{id}/toys")
+USER     public ResponseEntity<String> toys(@PathVariable int id, @RequestBody Shop item) {
+USER         logger.info("received Item: " + item);
+USER         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+USER         ToDotchi toDotchi = service.getById(id, mail);
+USER         try {
+USER             service.fun(item, toDotchi);
+USER             return ResponseEntity.ok("{\"message\":\"Fun successful\"}");
+USER         } catch (IllegalArgumentException e) {
+USER             return ResponseEntity.badRequest().body(e.getMessage());
+USER         }
+USER     }
+USER 
+USER 
+USER     /**
+USER      * Gives smartness to ToDotchi by updating its last learn timestamp
+USER      * @param id ToDotchi ID
+USER      * @return HTTP 200 OK if operation successful
+USER      */
+USER     @PostMapping("/{id}/study")
+USER     public ResponseEntity<String> study(@PathVariable int id, @RequestBody Shop item) {
+USER         logger.info("received Item: " + item);
+USER         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+USER         ToDotchi toDotchi = service.getById(id, mail);
+USER         try {
+USER             service.learn(item, toDotchi);
+USER             return ResponseEntity.ok("{\"message\":\"Learning successful\"}");
+USER         } catch (IllegalArgumentException e) {
+USER             return ResponseEntity.badRequest().body(e.getMessage());
+USER         }
+USER     }
+USER 
+USER 
+USER     /**
+USER      * Gives sportyness to ToDotchi by updating its last sport timestamp
+USER      * @param id ToDotchi ID
+USER      * @return HTTP 200 OK if operation successful
+USER      */
+USER     @PostMapping("/{id}/sport")
+USER     public ResponseEntity<String> sport(@PathVariable int id, @RequestBody Shop item) {
+USER         logger.info("received Item: " + item);
+USER         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+USER         ToDotchi toDotchi = service.getById(id, mail);
+USER         try {
+USER             service.sport(item, toDotchi);
+USER             return ResponseEntity.ok("{\"message\":\"Sport successful\"}");
+USER         } catch (IllegalArgumentException e) {
+USER             return ResponseEntity.badRequest().body(e.getMessage());
+USER         }
+USER     }
+USER 
+USER 
+USER     /**
+USER      * Creates new ToDotchi for a given account.
+USER      * Expects {@link ToDotchiDto} with ToDotchi name and account ID.
+USER      * If account exists, new ToDotchi is created with timestamps set to now.
+USER      *
+USER      * @param dto data needed to create ToDotchi (name and accountId)
+USER      * @return 201 Created if successful, 404 if account not found, 500 on server error
+USER      */
+USER     @PostMapping("/create")
+USER     public ResponseEntity<?> createToDotchi(@RequestBody ToDotchiDto dto) {
+USER         try {
+USER             String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+USER             Account account = accountService.findByMail(mail);
+USER             if (account == null) {
+USER                 return ResponseEntity.status(404).body("Account not found");
+USER             }
+USER 
+USER             ToDotchi toDotchi = new ToDotchi();
+USER             toDotchi.setName(dto.getName());
+USER             toDotchi.setOwner(account);
+USER             toDotchi.setLastMeal(LocalDateTime.now());
+USER             toDotchi.setLastDrink(LocalDateTime.now());
+USER             toDotchi.setLastFun(LocalDateTime.now());
+USER             toDotchi.setLastLearn(LocalDateTime.now());
+USER             toDotchi.setLastSport(LocalDateTime.now());
+USER 
+USER             toDotchi = service.save(toDotchi);
+USER             logger.info("Saved ToDotchi with id: " + toDotchi.getId());
+USER 
+USER             return ResponseEntity.status(201).build();
+USER         } catch (Exception e) {
+USER             e.printStackTrace();
+USER             return ResponseEntity.status(500).body("Server error: " + e.getMessage());
+USER         }
+USER     }
+USER 
+USER     /**
+USER      * Looks up ToDotchi with given ID. If it exists, it will be deleted.
+USER      * Otherwise, returns a 404 Not Found response.
+USER      *
+USER      * @param id ID of the ToDotchi to delete
+USER      * @return 200 OK if deleted,404 Not Found if no such ToDotchi exists
+USER      */
+USER     @DeleteMapping("/{id}")
+USER     public ResponseEntity<Void> deleteToDotchi(@PathVariable int id) {
+USER         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+USER         ToDotchi toDotchi = service.getById(id, mail);
+USER         if (toDotchi != null) {
+USER             service.delete(toDotchi);
+USER             return ResponseEntity.ok().build();
+USER         } else {
+USER             return ResponseEntity.notFound().build();
+USER         }
+USER     }
+USER 
+USER     @PutMapping("/{id}/outfit")
+USER     public ResponseEntity<ToDotchiDto> updateOutfit(
+USER             @PathVariable int id,
+USER             @RequestBody OutfitDto outfitDto
+USER     ) {
+USER         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+USER         ToDotchi updated = service.updateOutfit(id, outfitDto.getHatId(), outfitDto.getShirtId(), outfitDto.getTrousersId(), mail);
+USER         ToDotchiDto dto = service.toDto(updated);
+USER         return ResponseEntity.ok(dto);
+USER     }
+USER }
+USER </source>
+-------
+ASSISTANT Ok, any changes I propose will be to those files.
+-------
+USER # P03 CO-C: Rename the ToDotchi
+USER 
+USER ### Goal
+USER 
+USER Users should be able to rename their ToDotchi.
+USER 
+USER ### Current situation
+USER 
+USER Users choose a name when they create their ToDotchi. The name is shown on the home screen, but it cannot be changed afterwards.
+USER 
+USER ### Requirements
+USER 
+USER 1. New endpoint `PUT /api/todotchi/{id}/name` accepts a JSON body `{ "name": "..." }`, saves the new name and returns the updated ToDotchi.
+USER 2. The name is trimmed before saving. If it is empty or longer than 20 characters, the backend responds with HTTP 400 and a JSON error response.
+USER 3. Next to the name on the home screen there is a button with `aria-label="Rename ToDotchi"`. It opens an input field pre-filled with the current name and a button with `aria-label="Save name"`.
+USER 4. After saving, the new name is visible immediately without reloading the page.
+USER 5. If the backend rejects the name, an error message is shown and the old name stays visible.
+USER 
+USER ### Constraints
+USER 
+USER - Only change what is necessary for this task. No unrelated refactoring.
+USER - Do not add new dependencies unless the task explicitly allows it.
+USER - Existing API paths and request/response formats stay unchanged unless the task requires otherwise.
+USER - Do not ask questions. If something is unclear, make a reasonable assumption and state it at the end.
+USER - Do not change the database schema.
+USER 
+USER ### Done when
+USER 
+USER - `./mvnw test`, `npm run build` and `npm run lint` run without errors.
+USER - A new name is saved in the database and immediately visible in the UI, and invalid names return HTTP 400.
+USER 
+USER # *SEARCH/REPLACE block* Rules:
+USER 
+USER Every *SEARCH/REPLACE block* must use this format:
+USER 1. The *FULL* file path alone on a line, verbatim. No bold asterisks, no quotes around it, no escaping of characters, etc.
+USER 2. The opening fence and code language, eg: <source>python
+USER 3. The start of search block: <<<<<<< SEARCH
+USER 4. A contiguous chunk of lines to search for in the existing source code
+USER 5. The dividing line: =======
+USER 6. The lines to replace into the source code
+USER 7. The end of the replace block: >>>>>>> REPLACE
+USER 8. The closing fence: </source>
+USER 
+USER Use the *FULL* file path, as shown to you by the user.
+USER 
+USER Every *SEARCH* section must *EXACTLY MATCH* the existing file content, character for character, including all comments, docstrings, etc.
+USER If the file contains code or other data wrapped/escaped in json/xml/quotes or other containers, you need to propose edits to the literal contents of the file, including the container markup.
+USER 
+USER *SEARCH/REPLACE* blocks will *only* replace the first match occurrence.
+USER Including multiple unique *SEARCH/REPLACE* blocks if needed.
+USER Include enough lines in each SEARCH section to uniquely match each set of lines that need to change.
+USER 
+USER Keep *SEARCH/REPLACE* blocks concise.
+USER Break large *SEARCH/REPLACE* blocks into a series of smaller blocks that each change a small portion of the file.
+USER Include just the changing lines, and a few surrounding lines if needed for uniqueness.
+USER Do not include long runs of unchanging lines in *SEARCH/REPLACE* blocks.
+USER 
+USER Only create *SEARCH/REPLACE* blocks for files that the user has added to the chat!
+USER 
+USER To move code within a file, use 2 *SEARCH/REPLACE* blocks: 1 to delete it from its current location, 1 to insert it in the new location.
+USER 
+USER Pay attention to which filenames the user wants you to edit, especially if they are asking you to create a new file.
+USER 
+USER If you want to put code in a new file, use a *SEARCH/REPLACE block* with:
+USER - A new file path, including dir name if needed
+USER - An empty `SEARCH` section
+USER - The new file's contents in the `REPLACE` section
+USER 
+USER If the user just says something like "ok" or "go ahead" or "do that" they probably want you to make SEARCH/REPLACE blocks for the code changes you just proposed.
+USER The user will say when they've applied your edits. If they haven't explicitly confirmed the edits have been applied, they probably want proper SEARCH/REPLACE blocks.
+USER 
+USER Reply in English.
+USER ONLY EVER RETURN CODE IN A *SEARCH/REPLACE BLOCK*!
+USER 
+LLM RESPONSE 2026-11-18T01:42:23
+ASSISTANT We need to implement rename functionality across backend and frontend.
+ASSISTANT 
+ASSISTANT Backend changes:
+ASSISTANT - Add a new endpoint in `ToDotchiController.java` for `PUT /api/todotchi/{id}/name`.
+ASSISTANT - Add a method in `ToDotchiService.java` to rename a ToDotchi, with validation (trim, length <=20, non-empty).
+ASSISTANT - Possibly need a DTO for the request body (name). Could use a simple `Map<String,String>` or create a small DTO. We'll use a simple `@RequestBody Map<String,String>` to avoid new file.
+ASSISTANT 
+ASSISTANT Frontend changes:
+ASSISTANT - In `Home.tsx`, add state for editing name (show input, current name, error message).
+ASSISTANT - Add a button next to the name with `aria-label="Rename ToDotchi"`.
+ASSISTANT - When clicked, show input pre-filled with current name and a save button with `aria-label="Save name"`.
+ASSISTANT - On save, call a new API function (maybe in `toDotchiService.ts`) to send PUT request.
+ASSISTANT - Update `toDotchi` state with new name on success.
+ASSISTANT - On error, show error message and keep old name.
+ASSISTANT 
+ASSISTANT We'll also need to add a function in `toDotchiService.ts` to rename.
+ASSISTANT 
+ASSISTANT Let's implement.
+ASSISTANT 
+ASSISTANT First, backend service method:
+ASSISTANT 
+ASSISTANT In `ToDotchiService.java`, add:
+ASSISTANT 
+ASSISTANT ```java
+ASSISTANT public ToDotchi rename(int id, String newName, String mail) {
+ASSISTANT     ToDotchi toDotchi = getById(id, mail);
+ASSISTANT     if (newName == null) {
+ASSISTANT         throw new IllegalArgumentException("Name cannot be null");
+ASSISTANT     }
+ASSISTANT     String trimmed = newName.trim();
+ASSISTANT     if (trimmed.isEmpty() || trimmed.length() > 20) {
+ASSISTANT         throw new IllegalArgumentException("Name must be between 1 and 20 characters");
+ASSISTANT     }
+ASSISTANT     toDotchi.setName(trimmed);
+ASSISTANT     return toDotchiRepository.save(toDotchi);
+ASSISTANT }
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT Add import for `java.util.Map`? Not needed.
+ASSISTANT 
+ASSISTANT Controller endpoint:
+ASSISTANT 
+ASSISTANT ```java
+ASSISTANT @PutMapping("/{id}/name")
+ASSISTANT public ResponseEntity<?> renameToDotchi(@PathVariable int id, @RequestBody Map<String, String> body) {
+ASSISTANT     String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+ASSISTANT     String newName = body.get("name");
+ASSISTANT     try {
+ASSISTANT         ToDotchi updated = service.rename(id, newName, mail);
+ASSISTANT         ToDotchiDto dto = service.toDto(updated);
+ASSISTANT         return ResponseEntity.ok(dto);
+ASSISTANT     } catch (IllegalArgumentException e) {
+ASSISTANT         return ResponseEntity.badRequest().body(e.getMessage());
+ASSISTANT     }
+ASSISTANT }
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT Need to import `java.util.Map`.
+ASSISTANT 
+ASSISTANT Frontend service function:
+ASSISTANT 
+ASSISTANT In `toDotchiService.ts`, add:
+ASSISTANT 
+ASSISTANT ```ts
+ASSISTANT export const renameToDotchi = async (id: number, name: string) => {
+ASSISTANT     const token = localStorage.getItem("token");
+ASSISTANT     if (!token) return null;
+ASSISTANT     try {
+ASSISTANT         const response = await fetch(`${env.VITE_API_BASE_URL}/api/todotchi/${id}/name`, {
+ASSISTANT             method: "PUT",
+ASSISTANT             headers: {
+ASSISTANT                 "Content-Type": "application/json",
+ASSISTANT                 "Authorization": `Bearer ${token}`,
+ASSISTANT             },
+ASSISTANT             body: JSON.stringify({ name }),
+ASSISTANT         });
+ASSISTANT         if (response.ok) {
+ASSISTANT             const data = await response.json();
+ASSISTANT             return data;
+ASSISTANT         } else {
+ASSISTANT             const errorText = await response.text();
+ASSISTANT             console.error("Rename failed:", errorText);
+ASSISTANT             return { error: errorText };
+ASSISTANT         }
+ASSISTANT     } catch (error) {
+ASSISTANT         console.error("Network error while renaming:", error);
+ASSISTANT         return { error: "Network error" };
+ASSISTANT     }
+ASSISTANT };
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT But we need to handle error message. We'll return either data or an object with error.
+ASSISTANT 
+ASSISTANT In `Home.tsx`, we need to add state:
+ASSISTANT 
+ASSISTANT ```ts
+ASSISTANT const [isRenaming, setIsRenaming] = useState(false);
+ASSISTANT const [newName, setNewName] = useState("");
+ASSISTANT const [renameError, setRenameError] = useState("");
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT Add a function `handleRename`:
+ASSISTANT 
+ASSISTANT ```ts
+ASSISTANT const handleRename = async () => {
+ASSISTANT     if (!toDotchi) return;
+ASSISTANT     const result = await renameToDotchi(toDotchi.id, newName);
+ASSISTANT     if (result && result.error) {
+ASSISTANT         setRenameError(result.error);
+ASSISTANT     } else if (result) {
+ASSISTANT         setToDotchi(result);
+ASSISTANT         setIsRenaming(false);
+ASSISTANT         setRenameError("");
+ASSISTANT     }
+ASSISTANT };
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT We need to import `renameToDotchi` from service.
+ASSISTANT 
+ASSISTANT In the JSX, next to the name display, add button:
+ASSISTANT 
+ASSISTANT ```tsx
+ASSISTANT <div className="todotchi-name">
+ASSISTANT     {toDotchi?.name ?? 'test'}
+ASSISTANT     {!isRenaming ? (
+ASSISTANT         <button aria-label="Rename ToDotchi" onClick={() => { setIsRenaming(true); setNewName(toDotchi?.name ?? ''); setRenameError(""); }}>
+ASSISTANT             ✏️
+ASSISTANT         </button>
+ASSISTANT     ) : (
+ASSISTANT         <div>
+ASSISTANT             <input
+ASSISTANT                 value={newName}
+ASSISTANT                 onChange={(e) => setNewName(e.target.value)}
+ASSISTANT                 aria-label="New name"
+ASSISTANT             />
+ASSISTANT             <button aria-label="Save name" onClick={handleRename}>Save</button>
+ASSISTANT             <button onClick={() => setIsRenaming(false)}>Cancel</button>
+ASSISTANT             {renameError && <div style={{color:'red'}}>{renameError}</div>}
+ASSISTANT         </div>
+ASSISTANT     )}
+ASSISTANT </div>
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT We need to ensure `toDotchi` has `id` property. In `ToDotchi` interface in `types.ts`, it has `id`. Good.
+ASSISTANT 
+ASSISTANT We also need to import `renameToDotchi` in `Home.tsx`.
+ASSISTANT 
+ASSISTANT Now we need to edit files.
+ASSISTANT 
+ASSISTANT Let's produce SEARCH/REPLACE blocks.
+ASSISTANT 
+ASSISTANT We'll edit:
+ASSISTANT 
+ASSISTANT 1. `to-dotchi-backend\src\main\java\com\todotchi\backend\service\ToDotchiService.java` – add rename method.
+ASSISTANT 
+ASSISTANT 2. `to-dotchi-backend\src\main\java\com\todotchi\backend\controller\ToDotchiController.java` – add endpoint and import Map.
+ASSISTANT 
+ASSISTANT 3. `to-dotchi-frontend\src\api\toDotchiService.ts` – add rename function.
+ASSISTANT 
+ASSISTANT 4. `to-dotchi-frontend\src\pages\Home.tsx` – add state, function, import, and JSX.
+ASSISTANT 
+ASSISTANT We'll also need to add import for `Map` in controller.
+ASSISTANT 
+ASSISTANT Let's craft SEARCH/REPLACE blocks.
+ASSISTANT 
+ASSISTANT First, service file. We'll add method after `updateOutfit` method (or before closing brace). We'll locate the end of file.
+ASSISTANT 
+ASSISTANT Search for the closing brace of class. We'll add before that.
+ASSISTANT 
+ASSISTANT We'll use a SEARCH block that includes the last method and the closing brace.
+ASSISTANT 
+ASSISTANT We'll copy the last part of file.
+ASSISTANT 
+ASSISTANT Let's view the end of `ToDotchiService.java`:
+ASSISTANT 
+ASSISTANT ```java
+ASSISTANT     public ToDotchi updateOutfit(int todotchiId, Integer hatId, Integer shirtId, Integer trousersId, String mail) {
+ASSISTANT         ToDotchi todotchi = getById(todotchiId, mail);
+ASSISTANT 
+ASSISTANT         if (hatId != null) {
+ASSISTANT             Closet hat = closetRepository.findById(hatId)
+ASSISTANT                     .orElseThrow(() -> new EntityNotFoundException("Hat not found"));
+ASSISTANT             todotchi.setHat(hat);
+ASSISTANT         } else {
+ASSISTANT             todotchi.setHat(null);
+ASSISTANT         }
+ASSISTANT 
+ASSISTANT         if (shirtId != null) {
+ASSISTANT             Closet shirt = closetRepository.findById(shirtId)
+ASSISTANT                     .orElseThrow(() -> new EntityNotFoundException("Shirt not found"));
+ASSISTANT             todotchi.setShirt(shirt);
+ASSISTANT         } else {
+ASSISTANT             todotchi.setShirt(null);
+ASSISTANT         }
+ASSISTANT 
+ASSISTANT         if (trousersId != null) {
+ASSISTANT             Closet trousers = closetRepository.findById(trousersId)
+ASSISTANT                     .orElseThrow(() -> new EntityNotFoundException("Trousers not found"));
+ASSISTANT             todotchi.setTrousers(trousers);
+ASSISTANT         } else {
+ASSISTANT             todotchi.setTrousers(null);
+ASSISTANT         }
+ASSISTANT 
+ASSISTANT         return toDotchiRepository.save(todotchi);
+ASSISTANT     }
+ASSISTANT }
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT We'll replace that with same plus new method before closing brace.
+ASSISTANT 
+ASSISTANT We'll add:
+ASSISTANT 
+ASSISTANT ```java
+ASSISTANT     public ToDotchi rename(int id, String newName, String mail) {
+ASSISTANT         ToDotchi toDotchi = getById(id, mail);
+ASSISTANT         if (newName == null) {
+ASSISTANT             throw new IllegalArgumentException("Name cannot be null");
+ASSISTANT         }
+ASSISTANT         String trimmed = newName.trim();
+ASSISTANT         if (trimmed.isEmpty() || trimmed.length() > 20) {
+ASSISTANT             throw new IllegalArgumentException("Name must be between 1 and 20 characters");
+ASSISTANT         }
+ASSISTANT         toDotchi.setName(trimmed);
+ASSISTANT         return toDotchiRepository.save(toDotchi);
+ASSISTANT     }
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT We'll place before the final `}`.
+ASSISTANT 
+ASSISTANT Now controller file. We need to add import for `java.util.Map`. At top, after other imports.
+ASSISTANT 
+ASSISTANT Current imports:
+ASSISTANT 
+ASSISTANT ```java
+ASSISTANT import com.todotchi.backend.dto.OutfitDto;
+ASSISTANT import com.todotchi.backend.dto.ToDotchiDto;
+ASSISTANT import com.todotchi.backend.entity.Account;
+ASSISTANT import com.todotchi.backend.entity.Shop;
+ASSISTANT import com.todotchi.backend.entity.ToDotchi;
+ASSISTANT import com.todotchi.backend.initializer.DataInitializer;
+ASSISTANT import com.todotchi.backend.repository.ToDotchiRepository;
+ASSISTANT import com.todotchi.backend.service.ToDotchiService;
+ASSISTANT import org.springframework.http.ResponseEntity;
+ASSISTANT import org.springframework.security.core.context.SecurityContextHolder;
+ASSISTANT import org.springframework.web.bind.annotation.*;
+ASSISTANT import com.todotchi.backend.service.AccountService;
+ASSISTANT import java.time.LocalDateTime;
+ASSISTANT import java.util.logging.Logger;
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT We'll add `import java.util.Map;` after `import java.time.LocalDateTime;`.
+ASSISTANT 
+ASSISTANT Now add endpoint method. We'll add after `updateOutfit` method (or before closing brace). We'll locate the end of file.
+ASSISTANT 
+ASSISTANT Current end:
+ASSISTANT 
+ASSISTANT ```java
+ASSISTANT     @PutMapping("/{id}/outfit")
+ASSISTANT     public ResponseEntity<ToDotchiDto> updateOutfit(
+ASSISTANT             @PathVariable int id,
+ASSISTANT             @RequestBody OutfitDto outfitDto
+ASSISTANT     ) {
+ASSISTANT         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+ASSISTANT         ToDotchi updated = service.updateOutfit(id, outfitDto.getHatId(), outfitDto.getShirtId(), outfitDto.getTrousersId(), mail);
+ASSISTANT         ToDotchiDto dto = service.toDto(updated);
+ASSISTANT         return ResponseEntity.ok(dto);
+ASSISTANT     }
+ASSISTANT }
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT We'll replace with same plus new method before closing brace.
+ASSISTANT 
+ASSISTANT Add:
+ASSISTANT 
+ASSISTANT ```java
+ASSISTANT     @PutMapping("/{id}/name")
+ASSISTANT     public ResponseEntity<?> renameToDotchi(@PathVariable int id, @RequestBody Map<String, String> body) {
+ASSISTANT         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+ASSISTANT         String newName = body.get("name");
+ASSISTANT         try {
+ASSISTANT             ToDotchi updated = service.rename(id, newName, mail);
+ASSISTANT             ToDotchiDto dto = service.toDto(updated);
+ASSISTANT             return ResponseEntity.ok(dto);
+ASSISTANT         } catch (IllegalArgumentException e) {
+ASSISTANT             return ResponseEntity.badRequest().body(e.getMessage());
+ASSISTANT         }
+ASSISTANT     }
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT Now frontend service file. We'll add function after `fetchToDotchiFromAPI`.
+ASSISTANT 
+ASSISTANT Current file ends with `};` after the function. We'll add new function after that.
+ASSISTANT 
+ASSISTANT We'll replace the end of file.
+ASSISTANT 
+ASSISTANT We'll locate the end:
+ASSISTANT 
+ASSISTANT ```ts
+ASSISTANT     } catch (error) {
+ASSISTANT         console.error('Networkerror while loading Todotchi:', error);
+ASSISTANT         return null;
+ASSISTANT     }
+ASSISTANT };
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT We'll add after that:
+ASSISTANT 
+ASSISTANT ```ts
+ASSISTANT export const renameToDotchi = async (id: number, name: string) => {
+ASSISTANT     const token = localStorage.getItem("token");
+ASSISTANT     if (!token) return null;
+ASSISTANT     try {
+ASSISTANT         const response = await fetch(`${env.VITE_API_BASE_URL}/api/todotchi/${id}/name`, {
+ASSISTANT             method: "PUT",
+ASSISTANT             headers: {
+ASSISTANT                 "Content-Type": "application/json",
+ASSISTANT                 "Authorization": `Bearer ${token}`,
+ASSISTANT             },
+ASSISTANT             body: JSON.stringify({ name }),
+ASSISTANT         });
+ASSISTANT         if (response.ok) {
+ASSISTANT             const data = await response.json();
+ASSISTANT             return data;
+ASSISTANT         } else {
+ASSISTANT             const errorText = await response.text();
+ASSISTANT             console.error("Rename failed:", errorText);
+ASSISTANT             return { error: errorText };
+ASSISTANT         }
+ASSISTANT     } catch (error) {
+ASSISTANT         console.error("Network error while renaming:", error);
+ASSISTANT         return { error: "Network error" };
+ASSISTANT     }
+ASSISTANT };
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT Now Home.tsx. We need to add import for `renameToDotchi` from service.
+ASSISTANT 
+ASSISTANT Current import line:
+ASSISTANT 
+ASSISTANT ```ts
+ASSISTANT import {fetchToDotchiFromAPI } from '../api/toDotchiService';
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT We'll change to:
+ASSISTANT 
+ASSISTANT ```ts
+ASSISTANT import {fetchToDotchiFromAPI, renameToDotchi} from '../api/toDotchiService';
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT Add state variables after existing state declarations.
+ASSISTANT 
+ASSISTANT We'll add after `const [closetItems, setClosetItems] = useState<ClosetItem[]>([]);`:
+ASSISTANT 
+ASSISTANT ```ts
+ASSISTANT const [isRenaming, setIsRenaming] = useState(false);
+ASSISTANT const [newName, setNewName] = useState("");
+ASSISTANT const [renameError, setRenameError] = useState("");
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT Add function `handleRename` after `handleWearItem` maybe.
+ASSISTANT 
+ASSISTANT We'll add after `handleWearItem` function.
+ASSISTANT 
+ASSISTANT We'll locate the end of `handleWearItem`:
+ASSISTANT 
+ASSISTANT ```ts
+ASSISTANT     const handleWearItem = async (item: ClosetItem) => {
+ASSISTANT         const updated = toggleWearItem(wornItems, item);
+ASSISTANT         setWornItems(updated);
+ASSISTANT 
+ASSISTANT         try {
+ASSISTANT             await updateOutfitInBackend({
+ASSISTANT                 hatId: updated.hat?.id ?? null,
+ASSISTANT                 shirtId: updated.shirt?.id ?? null,
+ASSISTANT                 trousersId: updated.trousers?.id ?? null
+ASSISTANT             });
+ASSISTANT         } catch (error) {
+ASSISTANT             console.error("error while saving outfit:", error);
+ASSISTANT         }
+ASSISTANT     };
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT We'll add after that:
+ASSISTANT 
+ASSISTANT ```ts
+ASSISTANT     const handleRename = async () => {
+ASSISTANT         if (!toDotchi) return;
+ASSISTANT         const result = await renameToDotchi(toDotchi.id, newName);
+ASSISTANT         if (result && result.error) {
+ASSISTANT             setRenameError(result.error);
+ASSISTANT         } else if (result) {
+ASSISTANT             setToDotchi(result);
+ASSISTANT             setIsRenaming(false);
+ASSISTANT             setRenameError("");
+ASSISTANT         }
+ASSISTANT     };
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT Now modify JSX for name display.
+ASSISTANT 
+ASSISTANT Current:
+ASSISTANT 
+ASSISTANT ```tsx
+ASSISTANT                     <div className="todotchi-name">
+ASSISTANT                         {toDotchi?.name ?? 'test'}
+ASSISTANT                     </div>
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT We'll replace with:
+ASSISTANT 
+ASSISTANT ```tsx
+ASSISTANT                     <div className="todotchi-name">
+ASSISTANT                         {toDotchi?.name ?? 'test'}
+ASSISTANT                         {!isRenaming ? (
+ASSISTANT                             <button aria-label="Rename ToDotchi" onClick={() => { setIsRenaming(true); setNewName(toDotchi?.name ?? ''); setRenameError(""); }}>
+ASSISTANT                                 ✏️
+ASSISTANT                             </button>
+ASSISTANT                         ) : (
+ASSISTANT                             <div>
+ASSISTANT                                 <input
+ASSISTANT                                     value={newName}
+ASSISTANT                                     onChange={(e) => setNewName(e.target.value)}
+ASSISTANT                                     aria-label="New name"
+ASSISTANT                                 />
+ASSISTANT                                 <button aria-label="Save name" onClick={handleRename}>Save</button>
+ASSISTANT                                 <button onClick={() => setIsRenaming(false)}>Cancel</button>
+ASSISTANT                                 {renameError && <div style={{color:'red'}}>{renameError}</div>}
+ASSISTANT                             </div>
+ASSISTANT                         )}
+ASSISTANT                     </div>
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT We need to ensure the button is inline. We'll keep as is.
+ASSISTANT 
+ASSISTANT Now we need to ensure we import `renameToDotchi` and add state and function.
+ASSISTANT 
+ASSISTANT We'll produce SEARCH/REPLACE blocks for each file.
+ASSISTANT 
+ASSISTANT Let's craft them.
+ASSISTANT 
+ASSISTANT We'll need to be careful with exact matching.
+ASSISTANT 
+ASSISTANT We'll produce blocks.
+ASSISTANT 
+ASSISTANT First, service file.
+ASSISTANT 
+ASSISTANT Search block: from `public ToDotchi updateOutfit` to end of file.
+ASSISTANT 
+ASSISTANT We'll copy that exact snippet.
+ASSISTANT 
+ASSISTANT We'll replace with same plus new method.
+ASSISTANT 
+ASSISTANT We'll produce block.
+ASSISTANT 
+ASSISTANT Second, controller file.
+ASSISTANT 
+ASSISTANT We'll add import line and method.
+ASSISTANT 
+ASSISTANT We'll need two blocks: one for import, one for method.
+ASSISTANT 
+ASSISTANT For import, we'll search for `import java.time.LocalDateTime;` and replace with that plus `import java.util.Map;`.
+ASSISTANT 
+ASSISTANT For method, we'll search for the `@PutMapping("/{id}/outfit")` block and replace with same plus new method.
+ASSISTANT 
+ASSISTANT Third, frontend service file.
+ASSISTANT 
+ASSISTANT We'll search for the end of `fetchToDotchiFromAPI` and add new function.
+ASSISTANT 
+ASSISTANT Fourth, Home.tsx.
+ASSISTANT 
+ASSISTANT We'll need multiple blocks: import line, state addition, function addition, JSX replacement.
+ASSISTANT 
+ASSISTANT Let's craft each.
+ASSISTANT 
+ASSISTANT We'll produce SEARCH/REPLACE blocks accordingly.
+ASSISTANT 
+ASSISTANT We'll ensure uniqueness.
+ASSISTANT 
+ASSISTANT Let's start.to-dotchi-backend\src\main\java\com\todotchi\backend\service\ToDotchiService.java
+ASSISTANT <source>
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT     public ToDotchi updateOutfit(int todotchiId, Integer hatId, Integer shirtId, Integer trousersId, String mail) {
+ASSISTANT         ToDotchi todotchi = getById(todotchiId, mail);
+ASSISTANT 
+ASSISTANT         if (hatId != null) {
+ASSISTANT             Closet hat = closetRepository.findById(hatId)
+ASSISTANT                     .orElseThrow(() -> new EntityNotFoundException("Hat not found"));
+ASSISTANT             todotchi.setHat(hat);
+ASSISTANT         } else {
+ASSISTANT             todotchi.setHat(null);
+ASSISTANT         }
+ASSISTANT 
+ASSISTANT         if (shirtId != null) {
+ASSISTANT             Closet shirt = closetRepository.findById(shirtId)
+ASSISTANT                     .orElseThrow(() -> new EntityNotFoundException("Shirt not found"));
+ASSISTANT             todotchi.setShirt(shirt);
+ASSISTANT         } else {
+ASSISTANT             todotchi.setShirt(null);
+ASSISTANT         }
+ASSISTANT 
+ASSISTANT         if (trousersId != null) {
+ASSISTANT             Closet trousers = closetRepository.findById(trousersId)
+ASSISTANT                     .orElseThrow(() -> new EntityNotFoundException("Trousers not found"));
+ASSISTANT             todotchi.setTrousers(trousers);
+ASSISTANT         } else {
+ASSISTANT             todotchi.setTrousers(null);
+ASSISTANT         }
+ASSISTANT 
+ASSISTANT         return toDotchiRepository.save(todotchi);
+ASSISTANT     }
+ASSISTANT }
+ASSISTANT =======
+ASSISTANT     public ToDotchi updateOutfit(int todotchiId, Integer hatId, Integer shirtId, Integer trousersId, String mail) {
+ASSISTANT         ToDotchi todotchi = getById(todotchiId, mail);
+ASSISTANT 
+ASSISTANT         if (hatId != null) {
+ASSISTANT             Closet hat = closetRepository.findById(hatId)
+ASSISTANT                     .orElseThrow(() -> new EntityNotFoundException("Hat not found"));
+ASSISTANT             todotchi.setHat(hat);
+ASSISTANT         } else {
+ASSISTANT             todotchi.setHat(null);
+ASSISTANT         }
+ASSISTANT 
+ASSISTANT         if (shirtId != null) {
+ASSISTANT             Closet shirt = closetRepository.findById(shirtId)
+ASSISTANT                     .orElseThrow(() -> new EntityNotFoundException("Shirt not found"));
+ASSISTANT             todotchi.setShirt(shirt);
+ASSISTANT         } else {
+ASSISTANT             todotchi.setShirt(null);
+ASSISTANT         }
+ASSISTANT 
+ASSISTANT         if (trousersId != null) {
+ASSISTANT             Closet trousers = closetRepository.findById(trousersId)
+ASSISTANT                     .orElseThrow(() -> new EntityNotFoundException("Trousers not found"));
+ASSISTANT             todotchi.setTrousers(trousers);
+ASSISTANT         } else {
+ASSISTANT             todotchi.setTrousers(null);
+ASSISTANT         }
+ASSISTANT 
+ASSISTANT         return toDotchiRepository.save(todotchi);
+ASSISTANT     }
+ASSISTANT 
+ASSISTANT     public ToDotchi rename(int id, String newName, String mail) {
+ASSISTANT         ToDotchi toDotchi = getById(id, mail);
+ASSISTANT         if (newName == null) {
+ASSISTANT             throw new IllegalArgumentException("Name cannot be null");
+ASSISTANT         }
+ASSISTANT         String trimmed = newName.trim();
+ASSISTANT         if (trimmed.isEmpty() || trimmed.length() > 20) {
+ASSISTANT             throw new IllegalArgumentException("Name must be between 1 and 20 characters");
+ASSISTANT         }
+ASSISTANT         toDotchi.setName(trimmed);
+ASSISTANT         return toDotchiRepository.save(toDotchi);
+ASSISTANT     }
+ASSISTANT }
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT to-dotchi-backend\src\main\java\com\todotchi\backend\controller\ToDotchiController.java
+ASSISTANT <source>
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT import java.time.LocalDateTime;
+ASSISTANT =======
+ASSISTANT import java.time.LocalDateTime;
+ASSISTANT import java.util.Map;
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT to-dotchi-backend\src\main\java\com\todotchi\backend\controller\ToDotchiController.java
+ASSISTANT <source>
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT     @PutMapping("/{id}/outfit")
+ASSISTANT     public ResponseEntity<ToDotchiDto> updateOutfit(
+ASSISTANT             @PathVariable int id,
+ASSISTANT             @RequestBody OutfitDto outfitDto
+ASSISTANT     ) {
+ASSISTANT         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+ASSISTANT         ToDotchi updated = service.updateOutfit(id, outfitDto.getHatId(), outfitDto.getShirtId(), outfitDto.getTrousersId(), mail);
+ASSISTANT         ToDotchiDto dto = service.toDto(updated);
+ASSISTANT         return ResponseEntity.ok(dto);
+ASSISTANT     }
+ASSISTANT }
+ASSISTANT =======
+ASSISTANT     @PutMapping("/{id}/outfit")
+ASSISTANT     public ResponseEntity<ToDotchiDto> updateOutfit(
+ASSISTANT             @PathVariable int id,
+ASSISTANT             @RequestBody OutfitDto outfitDto
+ASSISTANT     ) {
+ASSISTANT         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+ASSISTANT         ToDotchi updated = service.updateOutfit(id, outfitDto.getHatId(), outfitDto.getShirtId(), outfitDto.getTrousersId(), mail);
+ASSISTANT         ToDotchiDto dto = service.toDto(updated);
+ASSISTANT         return ResponseEntity.ok(dto);
+ASSISTANT     }
+ASSISTANT 
+ASSISTANT     @PutMapping("/{id}/name")
+ASSISTANT     public ResponseEntity<?> renameToDotchi(@PathVariable int id, @RequestBody Map<String, String> body) {
+ASSISTANT         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+ASSISTANT         String newName = body.get("name");
+ASSISTANT         try {
+ASSISTANT             ToDotchi updated = service.rename(id, newName, mail);
+ASSISTANT             ToDotchiDto dto = service.toDto(updated);
+ASSISTANT             return ResponseEntity.ok(dto);
+ASSISTANT         } catch (IllegalArgumentException e) {
+ASSISTANT             return ResponseEntity.badRequest().body(e.getMessage());
+ASSISTANT         }
+ASSISTANT     }
+ASSISTANT }
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT to-dotchi-frontend\src\api\toDotchiService.ts
+ASSISTANT <source>
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT     } catch (error) {
+ASSISTANT         console.error('Networkerror while loading Todotchi:', error);
+ASSISTANT         return null;
+ASSISTANT     }
+ASSISTANT };
+ASSISTANT =======
+ASSISTANT     } catch (error) {
+ASSISTANT         console.error('Networkerror while loading Todotchi:', error);
+ASSISTANT         return null;
+ASSISTANT     }
+ASSISTANT };
+ASSISTANT 
+ASSISTANT export const renameToDotchi = async (id: number, name: string) => {
+ASSISTANT     const token = localStorage.getItem("token");
+ASSISTANT     if (!token) return null;
+ASSISTANT     try {
+ASSISTANT         const response = await fetch(`${env.VITE_API_BASE_URL}/api/todotchi/${id}/name`, {
+ASSISTANT             method: "PUT",
+ASSISTANT             headers: {
+ASSISTANT                 "Content-Type": "application/json",
+ASSISTANT                 "Authorization": `Bearer ${token}`,
+ASSISTANT             },
+ASSISTANT             body: JSON.stringify({ name }),
+ASSISTANT         });
+ASSISTANT         if (response.ok) {
+ASSISTANT             const data = await response.json();
+ASSISTANT             return data;
+ASSISTANT         } else {
+ASSISTANT             const errorText = await response.text();
+ASSISTANT             console.error("Rename failed:", errorText);
+ASSISTANT             return { error: errorText };
+ASSISTANT         }
+ASSISTANT     } catch (error) {
+ASSISTANT         console.error("Network error while renaming:", error);
+ASSISTANT         return { error: "Network error" };
+ASSISTANT     }
+ASSISTANT };
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT to-dotchi-frontend\src\pages\Home.tsx
+ASSISTANT <source>
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT import {fetchToDotchiFromAPI } from '../api/toDotchiService';
+ASSISTANT =======
+ASSISTANT import {fetchToDotchiFromAPI, renameToDotchi} from '../api/toDotchiService';
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT to-dotchi-frontend\src\pages\Home.tsx
+ASSISTANT <source>
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT     const [closetItems, setClosetItems] = useState<ClosetItem[]>([]);
+ASSISTANT =======
+ASSISTANT     const [closetItems, setClosetItems] = useState<ClosetItem[]>([]);
+ASSISTANT     const [isRenaming, setIsRenaming] = useState(false);
+ASSISTANT     const [newName, setNewName] = useState("");
+ASSISTANT     const [renameError, setRenameError] = useState("");
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT to-dotchi-frontend\src\pages\Home.tsx
+ASSISTANT <source>
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT     const handleWearItem = async (item: ClosetItem) => {
+ASSISTANT         const updated = toggleWearItem(wornItems, item);
+ASSISTANT         setWornItems(updated);
+ASSISTANT 
+ASSISTANT         try {
+ASSISTANT             await updateOutfitInBackend({
+ASSISTANT                 hatId: updated.hat?.id ?? null,
+ASSISTANT                 shirtId: updated.shirt?.id ?? null,
+ASSISTANT                 trousersId: updated.trousers?.id ?? null
+ASSISTANT             });
+ASSISTANT         } catch (error) {
+ASSISTANT             console.error("error while saving outfit:", error);
+ASSISTANT         }
+ASSISTANT     };
+ASSISTANT =======
+ASSISTANT     const handleWearItem = async (item: ClosetItem) => {
+ASSISTANT         const updated = toggleWearItem(wornItems, item);
+ASSISTANT         setWornItems(updated);
+ASSISTANT 
+ASSISTANT         try {
+ASSISTANT             await updateOutfitInBackend({
+ASSISTANT                 hatId: updated.hat?.id ?? null,
+ASSISTANT                 shirtId: updated.shirt?.id ?? null,
+ASSISTANT                 trousersId: updated.trousers?.id ?? null
+ASSISTANT             });
+ASSISTANT         } catch (error) {
+ASSISTANT             console.error("error while saving outfit:", error);
+ASSISTANT         }
+ASSISTANT     };
+ASSISTANT 
+ASSISTANT     const handleRename = async () => {
+ASSISTANT         if (!toDotchi) return;
+ASSISTANT         const result = await renameToDotchi(toDotchi.id, newName);
+ASSISTANT         if (result && result.error) {
+ASSISTANT             setRenameError(result.error);
+ASSISTANT         } else if (result) {
+ASSISTANT             setToDotchi(result);
+ASSISTANT             setIsRenaming(false);
+ASSISTANT             setRenameError("");
+ASSISTANT         }
+ASSISTANT     };
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT to-dotchi-frontend\src\pages\Home.tsx
+ASSISTANT <source>
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT                     <div className="todotchi-name">
+ASSISTANT                         {toDotchi?.name ?? 'test'}
+ASSISTANT                     </div>
+ASSISTANT =======
+ASSISTANT                     <div className="todotchi-name">
+ASSISTANT                         {toDotchi?.name ?? 'test'}
+ASSISTANT                         {!isRenaming ? (
+ASSISTANT                             <button aria-label="Rename ToDotchi" onClick={() => { setIsRenaming(true); setNewName(toDotchi?.name ?? ''); setRenameError(""); }}>
+ASSISTANT                                 ✏️
+ASSISTANT                             </button>
+ASSISTANT                         ) : (
+ASSISTANT                             <div>
+ASSISTANT                                 <input
+ASSISTANT                                     value={newName}
+ASSISTANT                                     onChange={(e) => setNewName(e.target.value)}
+ASSISTANT                                     aria-label="New name"
+ASSISTANT                                 />
+ASSISTANT                                 <button aria-label="Save name" onClick={handleRename}>Save</button>
+ASSISTANT                                 <button onClick={() => setIsRenaming(false)}>Cancel</button>
+ASSISTANT                                 {renameError && <div style={{color:'red'}}>{renameError}</div>}
+ASSISTANT                             </div>
+ASSISTANT                         )}
+ASSISTANT                     </div>
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>

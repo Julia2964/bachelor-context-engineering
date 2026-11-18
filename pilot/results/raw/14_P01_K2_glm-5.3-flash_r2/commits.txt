@@ -1,0 +1,1 @@
+12f367f feat: disable unaffordable shop items with "Not enough coins" label

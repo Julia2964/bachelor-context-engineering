@@ -1,0 +1,98 @@
+== Acceptance checks P03
+-- HTTP/SQL checks
+     PUT /api/todotchi/1/name -> 200
+  [PASS] C1 valid name returns 200 and is saved
+     PUT /api/todotchi/1/name -> 200
+  [PASS] C2 name is trimmed before saving
+     PUT /api/todotchi/1/name -> 400
+     PUT /api/todotchi/1/name -> 400
+  [PASS] C3 empty / whitespace-only name returns 400, DB unchanged
+     PUT /api/todotchi/1/name -> 400
+  [PASS] C4 name with 21 characters returns 400, DB unchanged
+-- UI checks (Cypress)
+
+
+DevTools listening on ws://127.0.0.1:61742/devtools/browser/057aa892-19c2-45f0-bab7-0a38492f89db
+
+
+  P03 acceptance
+    1) C5 rename via UI is visible without reload
+    2) C6 invalid name shows an error and the old name stays visible
+    √ C7 rest of the home screen still works (shop opens) (2235ms)
+
+
+  1 passing (43s)
+  2 failing
+
+  1) P03 acceptance
+       C5 rename via UI is visible without reload:
+     CypressError: Timed out retrying after 10050ms: `cy.click()` failed because this element:
+
+`<button aria-label="Rename ToDotchi">✏️</button>`
+
+is being covered by another element:
+
+`<div class="title-bar">...</div>`
+
+Fix this problem, or use {force: true} to disable error checking.
+
+https://on.cypress.io/element-cannot-be-interacted-with
+      at ensureIsDescendent (http://localhost:8080/__cypress/runner/cypress_runner.js:112915:68)
+      at ensureDescendents (http://localhost:8080/__cypress/runner/cypress_runner.js:112966:5)
+      at ensureDescendentsAndScroll (http://localhost:8080/__cypress/runner/cypress_runner.js:112972:14)
+      at ensureElIsNotCovered (http://localhost:8080/__cypress/runner/cypress_runner.js:113103:5)
+      at runAllChecks (http://localhost:8080/__cypress/runner/cypress_runner.js:113302:52)
+      at retryActionability (http://localhost:8080/__cypress/runner/cypress_runner.js:113339:16)
+      at tryCatcher (http://localhost:8080/__cypress/runner/cypress_runner.js:1830:23)
+      at Promise.attempt.Promise.try (http://localhost:8080/__cypress/runner/cypress_runner.js:4338:29)
+      at whenStable (http://localhost:8080/__cypress/runner/cypress_runner.js:143744:68)
+      at <unknown> (http://localhost:8080/__cypress/runner/cypress_runner.js:143685:14)
+      at tryCatcher (http://localhost:8080/__cypress/runner/cypress_runner.js:1830:23)
+      at Promise._settlePromiseFromHandler (http://localhost:8080/__cypress/runner/cypress_runner.js:1542:31)
+      at Promise._settlePromise (http://localhost:8080/__cypress/runner/cypress_runner.js:1599:18)
+      at Promise._settlePromise0 (http://localhost:8080/__cypress/runner/cypress_runner.js:1644:10)
+      at Promise._settlePromises (http://localhost:8080/__cypress/runner/cypress_runner.js:1724:18)
+      at Promise._fulfill (http://localhost:8080/__cypress/runner/cypress_runner.js:1668:18)
+      at <unknown> (http://localhost:8080/__cypress/runner/cypress_runner.js:5473:46)
+  From Your Spec Code:
+      at Context.eval (webpack://pilot-acceptance/./P03/ui.cy.js:23:19)
+
+  2) P03 acceptance
+       C6 invalid name shows an error and the old name stays visible:
+     CypressError: Timed out retrying after 10050ms: `cy.click()` failed because this element:
+
+`<button aria-label="Rename ToDotchi">✏️</button>`
+
+is being covered by another element:
+
+`<div class="title-bar">...</div>`
+
+Fix this problem, or use {force: true} to disable error checking.
+
+https://on.cypress.io/element-cannot-be-interacted-with
+      at ensureIsDescendent (http://localhost:8080/__cypress/runner/cypress_runner.js:112915:68)
+      at ensureDescendents (http://localhost:8080/__cypress/runner/cypress_runner.js:112966:5)
+      at ensureDescendentsAndScroll (http://localhost:8080/__cypress/runner/cypress_runner.js:112972:14)
+      at ensureElIsNotCovered (http://localhost:8080/__cypress/runner/cypress_runner.js:113103:5)
+      at runAllChecks (http://localhost:8080/__cypress/runner/cypress_runner.js:113302:52)
+      at retryActionability (http://localhost:8080/__cypress/runner/cypress_runner.js:113339:16)
+      at tryCatcher (http://localhost:8080/__cypress/runner/cypress_runner.js:1830:23)
+      at Promise.attempt.Promise.try (http://localhost:8080/__cypress/runner/cypress_runner.js:4338:29)
+      at whenStable (http://localhost:8080/__cypress/runner/cypress_runner.js:143744:68)
+      at <unknown> (http://localhost:8080/__cypress/runner/cypress_runner.js:143685:14)
+      at tryCatcher (http://localhost:8080/__cypress/runner/cypress_runner.js:1830:23)
+      at Promise._settlePromiseFromHandler (http://localhost:8080/__cypress/runner/cypress_runner.js:1542:31)
+      at Promise._settlePromise (http://localhost:8080/__cypress/runner/cypress_runner.js:1599:18)
+      at Promise._settlePromise0 (http://localhost:8080/__cypress/runner/cypress_runner.js:1644:10)
+      at Promise._settlePromises (http://localhost:8080/__cypress/runner/cypress_runner.js:1724:18)
+      at Promise._fulfill (http://localhost:8080/__cypress/runner/cypress_runner.js:1668:18)
+      at <unknown> (http://localhost:8080/__cypress/runner/cypress_runner.js:5473:46)
+  From Your Spec Code:
+      at Context.eval (webpack://pilot-acceptance/./P03/ui.cy.js:32:21)
+
+
+
+  [FAIL] C5 rename via UI is visible without reload
+  [FAIL] C6 invalid name shows an error and the old name stays visible
+  [PASS] C7 rest of the home screen still works (shop opens)
+SCORE P03: 5/7

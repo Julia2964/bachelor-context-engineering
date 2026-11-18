@@ -1,0 +1,75 @@
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/ShopController.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/ShopController.java
+index f19cd97..0f4cef7 100644
+--- a/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/ShopController.java
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/ShopController.java
+@@ -2,11 +2,12 @@ package com.todotchi.backend.controller;
+ 
+ import com.todotchi.backend.entity.Shop;
+ import com.todotchi.backend.service.ShopService;
++import org.springframework.http.HttpStatus;
++import org.springframework.http.ResponseEntity;
+ import org.springframework.web.bind.annotation.GetMapping;
+ import org.springframework.web.bind.annotation.RequestMapping;
++import org.springframework.web.bind.annotation.RequestParam;
+ import org.springframework.web.bind.annotation.RestController;
+-import java.util.HashMap;
+-import java.util.Map;
+ 
+ import java.util.List;
+ 
+@@ -20,11 +21,23 @@ public class ShopController {
+ 
+     /**
+      * Retrieves a list of all items available in the shop.
++     * Optionally filters by category if provided.
+      *
++     * @param category optional category filter
+      * @return a list of Shop objects representing the items in the shop
+      */
+     @GetMapping("/item")
+-    public List<Shop> getItems() {
+-        return service.findAll();
++    public ResponseEntity<List<Shop>> getItems(@RequestParam(required = false) String category) {
++        if (category == null) {
++            return ResponseEntity.ok(service.findAll());
++        }
++        
++        try {
++            Shop.Category categoryEnum = Shop.Category.valueOf(category);
++            return ResponseEntity.ok(service.findByCategory(categoryEnum));
++        } catch (IllegalArgumentException e) {
++            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
++                    .body(null);
++        }
+     }
+ }
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/repository/ShopRepository.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/repository/ShopRepository.java
+index 0762375..a8cc515 100644
+--- a/to-dotchi-backend/src/main/java/com/todotchi/backend/repository/ShopRepository.java
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/repository/ShopRepository.java
+@@ -10,4 +10,6 @@ import java.util.List;
+  */
+ public interface ShopRepository extends JpaRepository<Shop, Integer> {
+     List<Shop> findAll();
++    
++    List<Shop> findByCategory(Shop.Category category);
+ }
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/service/ShopService.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/service/ShopService.java
+index 93cf316..d63d1bd 100644
+--- a/to-dotchi-backend/src/main/java/com/todotchi/backend/service/ShopService.java
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/service/ShopService.java
+@@ -20,4 +20,14 @@ public class ShopService {
+     public List<Shop> findAll() {
+         return repo.findAll();
+     }
++    
++    /**
++     * Retrieves shop items filtered by category.
++     *
++     * @param category the category to filter by
++     * @return a list of shop items in the specified category
++     */
++    public List<Shop> findByCategory(Shop.Category category) {
++        return repo.findByCategory(category);
++    }
+ }

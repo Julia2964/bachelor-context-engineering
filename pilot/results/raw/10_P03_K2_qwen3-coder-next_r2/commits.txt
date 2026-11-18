@@ -1,0 +1,1 @@
+1095449 feat: add PUT /api/todotchi/{id}/name endpoint for renaming ToDotchi

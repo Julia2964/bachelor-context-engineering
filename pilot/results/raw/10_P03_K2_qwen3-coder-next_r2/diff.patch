@@ -1,0 +1,57 @@
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/ToDotchiController.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/ToDotchiController.java
+index 4f3afee..7ba8f70 100644
+--- a/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/ToDotchiController.java
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/ToDotchiController.java
+@@ -248,4 +248,52 @@ public class ToDotchiController {
+         ToDotchiDto dto = service.toDto(updated);
+         return ResponseEntity.ok(dto);
+     }
++
++    /**
++     * Request body for renaming ToDotchi
++     */
++    public static class RenameRequest {
++        private String name;
++
++        public RenameRequest() {
++        }
++
++        public String getName() {
++            return name;
++        }
++
++        public void setName(String name) {
++            this.name = name;
++        }
++    }
++
++    /**
++     * Renames the ToDotchi
++     * @param id ToDotchi ID
++     * @param request contains the new name
++     * @return updated ToDotchiDto
++     */
++    @PutMapping("/{id}/name")
++    public ResponseEntity<ToDotchiDto> rename(
++            @PathVariable int id,
++            @RequestBody RenameRequest request
++    ) {
++        String mail = SecurityContextHolder.getContext().getAuthentication().getName();
++        ToDotchi toDotchi = service.getById(id, mail);
++
++        // Trim and validate name
++        String newName = request.getName() != null ? request.getName().trim() : "";
++        if (newName.isEmpty()) {
++            return ResponseEntity.badRequest().body(null);
++        }
++        if (newName.length() > 20) {
++            return ResponseEntity.badRequest().body(null);
++        }
++
++        toDotchi.setName(newName);
++        ToDotchi saved = service.save(toDotchi);
++
++        ToDotchiDto dto = service.toDto(saved);
++        return ResponseEntity.ok(dto);
++    }
+ }
