@@ -1,1 +1,1 @@
-526581c feat: disable unaffordable shop items with visual styling and "Not enough coins" label
+9508d32 feat: disable unaffordable shop items with visual styling

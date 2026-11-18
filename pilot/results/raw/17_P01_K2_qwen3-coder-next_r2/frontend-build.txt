@@ -10,33 +10,33 @@ Browserslist: browsers data (caniuse-lite) is 19 months old. Please run:
   Why you should do it regularly: https://github.com/browserslist/update-db#readme
 rendering chunks...
 computing gzip size...
-[2mdist/[22m[36massets/status-tap-legacy-FX6H3gm2.js      [39m[1m[2m    0.60 kB[22m[1m[22m[2m │ gzip:   0.40 kB[22m
-[2mdist/[22m[36massets/swipe-back-legacy-Nw3UgD_4.js      [39m[1m[2m    0.78 kB[22m[1m[22m[2m │ gzip:   0.52 kB[22m
-[2mdist/[22m[36massets/md.transition-legacy-B7gEJ-zA.js   [39m[1m[2m    1.13 kB[22m[1m[22m[2m │ gzip:   0.62 kB[22m
-[2mdist/[22m[36massets/index9-legacy-DU9NVyW7.js          [39m[1m[2m    1.74 kB[22m[1m[22m[2m │ gzip:   0.87 kB[22m
-[2mdist/[22m[36massets/input-shims-legacy-BiBqztV6.js     [39m[1m[2m    4.73 kB[22m[1m[22m[2m │ gzip:   2.08 kB[22m
-[2mdist/[22m[36massets/ios.transition-legacy-DOo_ZkxJ.js  [39m[1m[2m   10.64 kB[22m[1m[22m[2m │ gzip:   3.04 kB[22m
+[2mdist/[22m[36massets/status-tap-legacy-Ycv9yVzN.js      [39m[1m[2m    0.60 kB[22m[1m[22m[2m │ gzip:   0.40 kB[22m
+[2mdist/[22m[36massets/swipe-back-legacy-Dz5zpR4d.js      [39m[1m[2m    0.78 kB[22m[1m[22m[2m │ gzip:   0.52 kB[22m
+[2mdist/[22m[36massets/md.transition-legacy-q3JoNPnk.js   [39m[1m[2m    1.13 kB[22m[1m[22m[2m │ gzip:   0.61 kB[22m
+[2mdist/[22m[36massets/index9-legacy-D61_f3gw.js          [39m[1m[2m    1.74 kB[22m[1m[22m[2m │ gzip:   0.87 kB[22m
+[2mdist/[22m[36massets/input-shims-legacy-Bi5xFxT2.js     [39m[1m[2m    4.73 kB[22m[1m[22m[2m │ gzip:   2.08 kB[22m
+[2mdist/[22m[36massets/ios.transition-legacy-C8tGMFeF.js  [39m[1m[2m   10.64 kB[22m[1m[22m[2m │ gzip:   3.03 kB[22m
 [2mdist/[22m[36massets/polyfills-legacy-O-rajwgN.js       [39m[1m[2m   53.18 kB[22m[1m[22m[2m │ gzip:  21.44 kB[22m
-[2mdist/[22m[36massets/index-legacy-Db9iPzSO.js           [39m[1m[33m1,113.32 kB[39m[22m[2m │ gzip: 254.82 kB[22m
+[2mdist/[22m[36massets/index-legacy-Conl9m-o.js           [39m[1m[33m1,113.28 kB[39m[22m[2m │ gzip: 254.82 kB[22m
 [33m
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[2mdist/[22m[32mindex.html                            [39m[1m[2m    2.36 kB[22m[1m[22m[2m │ gzip:   1.04 kB[22m
+[2mdist/[22m[32mindex.html                            [39m[1m[2m    2.36 kB[22m[1m[22m[2m │ gzip:   1.03 kB[22m
 [2mdist/[22m[32massets/background_pixel-ilzlUQDK.png  [39m[1m[2m  326.06 kB[22m[1m[22m
 [2mdist/[22m[32massets/shop-CKZyp6V7.png              [39m[1m[2m3,852.59 kB[22m[1m[22m
-[2mdist/[22m[35massets/index-COTfRFYw.css             [39m[1m[2m   45.45 kB[22m[1m[22m[2m │ gzip:   8.84 kB[22m
-[2mdist/[22m[36massets/status-tap-B_yfUK-j.js         [39m[1m[2m    0.48 kB[22m[1m[22m[2m │ gzip:   0.34 kB[22m
-[2mdist/[22m[36massets/swipe-back-CMuLXiw7.js         [39m[1m[2m    0.68 kB[22m[1m[22m[2m │ gzip:   0.48 kB[22m
-[2mdist/[22m[36massets/md.transition-BQiADquV.js      [39m[1m[2m    1.07 kB[22m[1m[22m[2m │ gzip:   0.57 kB[22m
-[2mdist/[22m[36massets/index9-BCQBVcB2.js             [39m[1m[2m    1.63 kB[22m[1m[22m[2m │ gzip:   0.84 kB[22m
-[2mdist/[22m[36massets/input-shims-Bfh4yKGm.js        [39m[1m[2m    4.82 kB[22m[1m[22m[2m │ gzip:   2.07 kB[22m
-[2mdist/[22m[36massets/ios.transition-D-0e1C1T.js     [39m[1m[2m   11.21 kB[22m[1m[22m[2m │ gzip:   3.10 kB[22m
-[2mdist/[22m[36massets/index-BbMU1K-l.js              [39m[1m[33m1,092.72 kB[39m[22m[2m │ gzip: 257.15 kB[22m
+[2mdist/[22m[35massets/index-Dx2oP0NO.css             [39m[1m[2m   45.41 kB[22m[1m[22m[2m │ gzip:   8.85 kB[22m
+[2mdist/[22m[36massets/status-tap-vH4asx9U.js         [39m[1m[2m    0.48 kB[22m[1m[22m[2m │ gzip:   0.34 kB[22m
+[2mdist/[22m[36massets/swipe-back-BwBnfyS5.js         [39m[1m[2m    0.68 kB[22m[1m[22m[2m │ gzip:   0.48 kB[22m
+[2mdist/[22m[36massets/md.transition-eENunXSa.js      [39m[1m[2m    1.07 kB[22m[1m[22m[2m │ gzip:   0.57 kB[22m
+[2mdist/[22m[36massets/index9-DulpwTtS.js             [39m[1m[2m    1.63 kB[22m[1m[22m[2m │ gzip:   0.84 kB[22m
+[2mdist/[22m[36massets/input-shims-Dm8mW1HO.js        [39m[1m[2m    4.82 kB[22m[1m[22m[2m │ gzip:   2.07 kB[22m
+[2mdist/[22m[36massets/ios.transition-Bl24jrCB.js     [39m[1m[2m   11.21 kB[22m[1m[22m[2m │ gzip:   3.10 kB[22m
+[2mdist/[22m[36massets/index-Bs-IZVyt.js              [39m[1m[33m1,092.72 kB[39m[22m[2m │ gzip: 257.15 kB[22m
 [33m
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 19.63s[39m
+[32m✓ built in 56.91s[39m

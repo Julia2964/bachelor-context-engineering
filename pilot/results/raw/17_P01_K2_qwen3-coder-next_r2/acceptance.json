@@ -1,1 +1,14 @@
-{"task": "P01", "score": 0, "max_score": 5, "passed_criteria": [], "failed_criteria": [], "infrastructure_error": false}
+{
+  "task": "P01",
+  "score": 5,
+  "max_score": 5,
+  "passed_criteria": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "failed_criteria": [],
+  "infrastructure_error": false
+}

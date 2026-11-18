@@ -13,6 +13,7 @@ for the main experiment. Decisions that apply to all runs are documented in
 | `results/results.csv` | One row per run with all metrics                                         |
 | `results/raw/<run>/` | Raw data per run (diff, commits, Aider logs, test output)                |
 | `acceptance/` | Automated acceptance tests for P01–P03 (see `acceptance/README.md`) |
+
 ## Pilot tasks
 
 The pilot tasks P01–P03 (`task.md` and `notes.md`) and their acceptance tests (`acceptance/`) were created entirely by an AI assistant
@@ -69,6 +70,8 @@ _To be completed after the pilot: model selection, problems, changes for the mai
 - Input tokens are identical for all models per task: Aider counts them with one uniform tokenizer (approximation).
 - Baseline already passes some criteria (P02: 2/6, P03: 1/7); main metric: task fully solved (score = max).
 - Changes before block 2: timeout 15 min, score 0 if the app does not start, detection of edited read-only files, notes column filled automatically, CSV bug for empty files fixed.
+- Run 17 (qwen, P01 r2) failed because of a Docker BuildKit cache error ("failed to prepare extraction snapshot"), not because of the model, but was scored 0/5. Fix: `run_batch.sh` now retries `docker compose up` once if no build step of the code failed, otherwise marks the run as `infra_error=1` (score NA). 
+Run 17 was repeated on 2026-11-19; raw data of the failed attempt kept in `raw/17_..._infra-error`.
 
 ### Changes for the main experiment
 - Move main tasks into `main/` (same structure as `pilot/`).

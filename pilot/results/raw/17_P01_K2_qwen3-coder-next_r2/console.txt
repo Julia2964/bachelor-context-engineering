@@ -10,8 +10,8 @@ Git repo: ..\.git\modules\to-dotchi-bachelor with 147 files
 Repo-map: disabled
 Added to-dotchi-frontend\src\components\ShopModal.tsx to the chat.
 Added to-dotchi-frontend\src\components\stylesheets\ShopModal.css to the chat.
-Added ..\shared-context\project-structure.md to the chat (read-only).
 Added to-dotchi-frontend\src\models\types.ts to the chat (read-only).
+Added ..\shared-context\project-structure.md to the chat (read-only).
 
 I'll implement the changes to disable unaffordable shop items. This involves updating the ShopModal component to check if the user can afford each item and applying the appropriate styling and labels.
 
@@ -376,6 +376,11 @@ to-dotchi-frontend\src\components\stylesheets\ShopModal.css
     font-size: 1rem;
 }
 
+.shop-item.unaffordable {
+    opacity: 0.6;
+    filter: grayscale(0.5);
+}
+
 .buy-button {
     --background: var(--blue-dark);
     --color: var(--yellow);
@@ -392,23 +397,14 @@ to-dotchi-frontend\src\components\stylesheets\ShopModal.css
     --color: var(--pink-main);
 }
 
-.shop-item.unaffordable {
-    opacity: 0.6;
-    filter: grayscale(0.5);
-}
-
-.shop-item.unaffordable .buy-button {
+.buy-button:disabled {
     --background: #ccc;
     --color: #666;
-}
-
-.shop-item.unaffordable:hover {
-    transform: none;
+    cursor: not-allowed;
 }
 >>>>>>> REPLACE
 </source>
 Tokens: 8.8k sent, 2.6k received.
-Applied edit to to-dotchi-frontend\src\components\ShopModal.tsx
 Applied edit to to-dotchi-frontend\src\components\stylesheets\ShopModal.css
-Commit 526581c feat: disable unaffordable shop items with visual styling and 
-"Not enough coins" label
+Applied edit to to-dotchi-frontend\src\components\ShopModal.tsx
+Commit 9508d32 feat: disable unaffordable shop items with visual styling

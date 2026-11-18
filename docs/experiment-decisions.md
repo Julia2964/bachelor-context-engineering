@@ -26,6 +26,7 @@ Wall-clock time of the agent run (start of Aider until Aider exits). Build, chec
 | Setting | Value                      | Reason |
 |---|----------------------------|---|
 | Agent | Aider (version:0.86.2)     | fixed for all runs |
+| Model | `glm-5.3-flash` via SAIA (GWDG/KISSKI) | selected in the pilot, see "Preliminary study" |
 | Edit format | `diff`                     | same for all models; edit-format errors are part of the comparison |
 | Repo map | disabled (`map-tokens: 0`) | context is controlled only via the context levels |
 | Auto commits | enabled                    | every agent step is traceable as a commit |
@@ -34,6 +35,7 @@ Wall-clock time of the agent run (start of Aider until Aider exits). Build, chec
 | Config file | `config/.aider.conf.yml` | all settings in one place |
 | Lint / test by Aider | built-in syntax check only (`auto-lint`), no `lint-cmd` / `test-cmd`, `auto-test: false` | the result should reflect what the model achieves with the given context, without feedback from project checks; build, lint and tests are run after the agent run |
 | Shell commands | disabled | agent must not change the environment |
+
 ## Context levels
 
 The context levels are cumulative: each level contains everything from the level below.
@@ -85,6 +87,9 @@ It is the same for all tasks and is not changed after it was committed
 - Run order is randomised within blocks (one block = one repetition), seed 42. See `pilot/run-order.csv`.
 - Results per run: `<study>/results/raw/<run_id>_<task>_<context>_<model>_r<repetition>/`
 - Timeout per agent run: 15 min. Runs that exceed it are stopped and counted as failed (note in `results.csv`).
+- Runs in which the environment fails (e.g. `docker compose up` fails) are marked `infra_error=1`, not scored, and repeated with `--run <id>`.
+- The configuration is frozen before the first run of the main experiment; no changes to settings or scoring between blocks.
+
 ## Preliminary study (pilot)
 
 - 3 tasks (P01 FE-S, P02 BE-S, P03 CO-C) × 3 models × 2 repetitions = 18 runs
@@ -92,5 +97,26 @@ It is the same for all tasks and is not changed after it was committed
 - Models: glm-5.3-flash, qwen3-coder-next, deepseek-v4-flash-0731
 - Goal: validate the experiment pipeline and select the model for the main experiment
 
+
+### Result: model selection
+
+**Selected model for the main experiment: `glm-5.3-flash`.**
+
+Criteria, applied in this order (a model that fails a criterion is excluded):
+1. Pipeline reliability: no timeouts, no edit-format errors, no scope violations
+2. Success rate: runs fully solved (acceptance score = max)
+3. Consistency between repetition 1 and 2
+4. Efficiency: duration, iterations, tokens
+
+| Model | Fully solved | Problems |
+|---|---|---|
+| glm-5.3-flash | 4/6 | none |
+| qwen3-coder-next | 1/6 | edit-format errors, compile error, read-only file edited (run 03) |
+| deepseek-v4-flash-0731 | 2/6 | 3/6 runs timed out due to repetition loops (runs 05, 07, 12) |
+
+- glm-5.3-flash was the only model without technical failures, had the highest success rate and identical scores in both repetitions.
+- Run 17 (qwen, P01 r2) failed because of a Docker build error, not because of the model. This does not change the selection.
+- Flash / mid-size models were chosen on purpose: a top model would solve many tasks with minimal context, so differences between K1–K3 would not be visible (ceiling effect). Shorter response times also allow all 90 runs within the available time.
+- P03 criteria 5 and 6 failed for all models because the rename button was covered by `.title-bar` in the Cypress viewport (test issue, not a model issue). Consequence: acceptance tests of the main experiment are validated against `baseline` **and** a reference solution.
 
 

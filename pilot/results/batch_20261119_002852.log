@@ -1,0 +1,17 @@
+[00:28:52] Batch start: study=pilot block=all run=17 dry_run=0
+[00:28:53] === Run 17: P01 K2 qwen3-coder-next r2 -> pilot/P01/K2/qwen3-coder-next/r2
+[00:29:55] Agent finished (exit 0)
+[00:29:56] Check: npm ci / build / lint
+[00:32:57] Starting app
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copying
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copied
+[00:40:47] Acceptance tests
+[00:42:58] SCORE P01: 5/5
+scripts/utils/append_result.sh: line 126: unexpected EOF while looking for matching `"'
+remote: 
+remote: Create a pull request for 'pilot/P01/K2/qwen3-coder-next/r2' on GitHub by visiting:        
+remote:      https://github.com/Julia2964/to-dotchi-bachelor/pull/new/pilot/P01/K2/qwen3-coder-next/r2        
+remote: 
+[00:43:13] Pushed pilot/P01/K2/qwen3-coder-next/r2
+[00:43:18] Run 17 done
+[00:43:18] Batch end
