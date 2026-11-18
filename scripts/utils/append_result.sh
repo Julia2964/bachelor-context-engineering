@@ -103,7 +103,7 @@ fi
 # --- Acceptance ---
 ACC_SCORE=NA ACC_MAX=NA INFRA=NA
 if [[ -f $OUT/acceptance.json ]]; then
-  ACC_SCORE=$(jq -r '.score' "$OUT/acceptance.json" | clean)
+  ACC_SCORE=$(jq -r '.score // "NA"' "$OUT/acceptance.json" | clean)
   ACC_MAX=$(jq -r '.max_score' "$OUT/acceptance.json" | clean)
   INFRA=$(jq -r 'if .infrastructure_error then 1 else 0 end' "$OUT/acceptance.json" | clean)
 fi

@@ -233,9 +233,26 @@ for row in "${ROWS[@]}"; do
 
   # --- 4. App + seed -------------------------------------------------------
   log "Starting app"
+  INFRA_ERROR=0
   "${COMPOSE[@]}" down -v > /dev/null 2>&1
-  "${COMPOSE[@]}" up --build -d > "$OUT/docker-up.txt" 2>&1
-  if wait_for_app; then
+  if ! "${COMPOSE[@]}" up --build -d > "$OUT/docker-up.txt" 2>&1 \
+     && ! grep -q "did not complete successfully" "$OUT/docker-up.txt"; then
+    # Docker failed, but not in a build step of the code -> environment problem, retry once
+    log "Docker error not caused by the code, retrying once"
+    mv "$OUT/docker-up.txt" "$OUT/docker-up-attempt1.txt"
+    "${COMPOSE[@]}" down -v > /dev/null 2>&1
+    if ! "${COMPOSE[@]}" up --build -d > "$OUT/docker-up.txt" 2>&1 \
+       && ! grep -q "did not complete successfully" "$OUT/docker-up.txt"; then
+      INFRA_ERROR=1
+    fi
+  fi
+
+  if (( INFRA_ERROR )); then
+    echo "infrastructure error: docker compose up failed twice (see docker-up.txt), run must be repeated" >> "$OUT/notes.txt"
+    printf '{"task": "%s", "score": null, "max_score": %s, "passed_criteria": [], "failed_criteria": [], "infrastructure_error": true}\n' \
+      "$TASK" "${MAX_SCORE[$TASK]:-0}" > "$OUT/acceptance.json"
+    log "Infrastructure error, run not scored"
+  elif wait_for_app; then
     "${COMPOSE[@]}" cp seed-data/seed.sql db:/tmp/seed.sql > /dev/null
     MSYS_NO_PATHCONV=1 "${COMPOSE[@]}" exec -T db psql -U postgres -d postgres -f /tmp/seed.sql > "$OUT/seed.txt" 2>&1
 
