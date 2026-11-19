@@ -39,6 +39,7 @@ APP_START_TIMEOUT=${APP_START_TIMEOUT:-300}
 TODOTCHI=to-dotchi-bachelor
 COMPOSE=(docker compose -f "$TODOTCHI/docker-compose.yml")
 STRUCTURE_DOC=shared-context/project-structure.md
+K3_LIST=shared-context/k3-files.txt
 
 # Which checks belong to which task ("Done when" in task.md)
 #   backend  -> ./mvnw test
@@ -126,6 +127,7 @@ cleanup_run() {
 # ---------------------------------------------------------------------------
 # Preconditions
 # ---------------------------------------------------------------------------
+[[ -f $K3_LIST ]] || fail_precondition "$K3_LIST not found"
 [[ -f $RUN_ORDER ]]         || fail_precondition "$RUN_ORDER not found (run from the repository root)"
 [[ -f .env ]]               || fail_precondition ".env with the SAIA key not found"
 [[ -f config/.aider.conf.yml ]] || fail_precondition "config/.aider.conf.yml not found"
@@ -164,16 +166,22 @@ for row in "${ROWS[@]}"; do
 
   TASK_DIR=$(ls -d "$TASKS_DIR/$TASK"-*/ 2>/dev/null | head -1)
   TASK_DIR=${TASK_DIR%/}
-  CONTEXT_FILE=$TASK_DIR/context-$CONTEXT.txt
+  CONTEXT_FILE=$TASK_DIR/context-K1.txt
   OUT=$ROOT/$RAW_DIR/${RUN_ID}_${TASK}_${CONTEXT}_${MODEL}_r${REP}
 
   if [[ -z $TASK_DIR || ! -f $TASK_DIR/task.md || ! -f $CONTEXT_FILE ]]; then
     log "Run $RUN_ID: task.md or $CONTEXT_FILE missing, skipped"; continue
   fi
 
-  read_context_file "$CONTEXT_FILE"
+  read_context_file "$CONTEXT_FILE"            # K1: relevant files
   case $CONTEXT in
     K2) AIDER_FILES+=(--read "../$STRUCTURE_DOC") ;;
+    K3) AIDER_FILES+=(--read "../$STRUCTURE_DOC")
+        while IFS= read -r f || [[ -n $f ]]; do
+          f=${f%$'\r'}; [[ -z $f ]] && continue
+          tr -d '\r' < "$CONTEXT_FILE" | grep -qxF -- "$f" && continue   # already in K1
+          AIDER_FILES+=(--read "$f"); READ_ONLY_FILES+=("$f")
+        done < "$K3_LIST" ;;
   esac
 
   AIDER_CMD=(aider --config ../config/.aider.conf.yml --env-file ../.env
