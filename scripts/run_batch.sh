@@ -127,8 +127,8 @@ cleanup_run() {
 # ---------------------------------------------------------------------------
 # Preconditions
 # ---------------------------------------------------------------------------
-[[ -f $K3_LIST ]] || fail_precondition "$K3_LIST not found"
 [[ -f $RUN_ORDER ]]         || fail_precondition "$RUN_ORDER not found (run from the repository root)"
+[[ -f $K3_LIST ]] || fail_precondition "$K3_LIST not found"
 [[ -f .env ]]               || fail_precondition ".env with the SAIA key not found"
 [[ -f config/.aider.conf.yml ]] || fail_precondition "config/.aider.conf.yml not found"
 [[ -f $STRUCTURE_DOC ]]     || fail_precondition "$STRUCTURE_DOC not found"
@@ -174,14 +174,19 @@ for row in "${ROWS[@]}"; do
   fi
 
   read_context_file "$CONTEXT_FILE"            # K1: relevant files
-  case $CONTEXT in
-    K2) AIDER_FILES+=(--read "../$STRUCTURE_DOC") ;;
-    K3) AIDER_FILES+=(--read "../$STRUCTURE_DOC")
+    if [[ " ${AIDER_FILES[*]} " != *" --file "* ]]; then
+      log "Run $RUN_ID: no --file entries in $CONTEXT_FILE, skipped"; continue
+    fi
+    case $CONTEXT in
+      K1) ;;
+      K2) AIDER_FILES+=(--read "../$STRUCTURE_DOC") ;;
+      K3) AIDER_FILES+=(--read "../$STRUCTURE_DOC")
         while IFS= read -r f || [[ -n $f ]]; do
           f=${f%$'\r'}; [[ -z $f ]] && continue
           tr -d '\r' < "$CONTEXT_FILE" | grep -qxF -- "$f" && continue   # already in K1
           AIDER_FILES+=(--read "$f"); READ_ONLY_FILES+=("$f")
         done < "$K3_LIST" ;;
+      *)  log "Run $RUN_ID: unknown context '$CONTEXT', skipped"; continue ;;
   esac
 
   AIDER_CMD=(aider --config ../config/.aider.conf.yml --env-file ../.env

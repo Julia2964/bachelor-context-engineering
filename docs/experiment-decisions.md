@@ -44,7 +44,7 @@ The context levels are cumulative: each level contains everything from the level
 |---|---|---|
 | K1 | Task-relevant files | `--file` (editable) and `--read` (read-only) |
 | K2 | K1 + project structure document `shared-context/project-structure.md` | additionally `--read` |
-| K3 | Entire repository | _to be defined before the main experiment_ |
+| K3 | K2 + full content of the repository | K1 files as before; structure document and all files of shared-context/k3-files.txt not already in K1 additionally as --read |
 
 The pilot uses K2 only.
 
@@ -57,7 +57,7 @@ The pilot uses K2 only.
   frontend type definitions). Only one level of dependencies is included; other
   imports of the changed files are not added.
 - New files that a solution may create are not part of the context; the agent has to create them itself.
-- The file list of each task is stored in `<task folder>/context-K2.txt` and stays the same for all runs of that task.
+- The file list of each task is stored in `<task folder>/context-K1.txt` and stays the same for all runs of that task.used for all context levels; K2/K3 are added by the script
 
 Main experiment: the editable files are taken from the diff of my own reference solution
 (`git diff --name-only baseline..<reference branch>`), the read-only files follow the same rule as above.
@@ -71,6 +71,14 @@ It is the same for all tasks and is not changed after it was committed
 - The file tree in the structure document contains all source, test, build and run configuration files; project metadata, editor/platform configuration and static placeholder files are omitted.
 - Size: 3,109 tokens (approximation via Aider `/tokens`, default tokenizer; actual token counts per model are taken from the run logs).
 
+### Entire repository (K3)
+- K3 contains the full content of all files listed in the file tree of the structure document
+  (same selection rule: source, test, build and run configuration files).
+- Excluded: binary files (images, PDF, JAR), `package-lock.json` (generated, ~120k tokens),
+  Maven wrapper scripts, project metadata and editor/platform configuration.
+- File list: `shared-context/k3-files.txt` (82 files, generated from tag `baseline`, commit: …).
+- Size: … tokens (Aider `/tokens`).
+- 
 ### Excluded from the context
 
 - `notes.md` of a task is never part of the context, because it contains the expected solution
