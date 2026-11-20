@@ -27,7 +27,7 @@ Notes:
 - To repeat a run: delete its row in `results.csv` and its branch in `to-dotchi-bachelor`.
 - Requirements: Docker running, `.env` with the SAIA key, To-Dotchi clean on `main`.
 - Each batch writes a log to `<study>/results/batch_<date>.log`.
-- Currently only `pilot` is supported (context level K2, tasks P01–P03).
+- Studies: pilot (K2, P01–P03) and main (K1–K3, T01–T10)
 
 ## `utils/append_result.sh`
 

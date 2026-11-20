@@ -174,19 +174,19 @@ for row in "${ROWS[@]}"; do
   fi
 
   read_context_file "$CONTEXT_FILE"            # K1: relevant files
-    if [[ " ${AIDER_FILES[*]} " != *" --file "* ]]; then
-      log "Run $RUN_ID: no --file entries in $CONTEXT_FILE, skipped"; continue
-    fi
-    case $CONTEXT in
-      K1) ;;
-      K2) AIDER_FILES+=(--read "../$STRUCTURE_DOC") ;;
-      K3) AIDER_FILES+=(--read "../$STRUCTURE_DOC")
+  if [[ " ${AIDER_FILES[*]} " != *" --file "* ]]; then
+    log "Run $RUN_ID: no --file entries in $CONTEXT_FILE, skipped"; continue
+  fi
+  case $CONTEXT in
+    K1) ;;
+    K2) AIDER_FILES+=(--read "../$STRUCTURE_DOC") ;;
+    K3) AIDER_FILES+=(--read "../$STRUCTURE_DOC")
         while IFS= read -r f || [[ -n $f ]]; do
           f=${f%$'\r'}; [[ -z $f ]] && continue
           tr -d '\r' < "$CONTEXT_FILE" | grep -qxF -- "$f" && continue   # already in K1
           AIDER_FILES+=(--read "$f"); READ_ONLY_FILES+=("$f")
         done < "$K3_LIST" ;;
-      *)  log "Run $RUN_ID: unknown context '$CONTEXT', skipped"; continue ;;
+    *)  log "Run $RUN_ID: unknown context '$CONTEXT', skipped"; continue ;;
   esac
 
   AIDER_CMD=(aider --config ../config/.aider.conf.yml --env-file ../.env
