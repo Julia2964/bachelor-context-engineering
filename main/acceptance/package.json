@@ -1,0 +1,11 @@
+{
+  "name": "pilot-acceptance",
+  "private": true,
+  "description": "Acceptance tests for the pilot tasks P01-P03",
+  "scripts": {
+    "cy:open": "cypress open"
+  },
+  "devDependencies": {
+    "cypress": "^13.17.0"
+  }
+}

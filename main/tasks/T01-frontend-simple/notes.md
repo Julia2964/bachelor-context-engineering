@@ -24,12 +24,12 @@
 - Notes on reference solution: sort a copy of the array (do not mutate props), compare with `new Date()`.
 
 ## Acceptance criteria (scoring)
-| # | Criteria                                       | How it is checked |
-|---|------------------------------------------------|---|
-| 1 | List is sorted ascending by due date           | Cypress: order of rendered titles |
-| 2 | Overdue to-dos are marked red                  | Cypress: the 2 overdue items have the marking |
-| 3 | Non-overdue to-dos are not marked              | Cypress: the 4 future items have no marking |
-| 4 | Label "Überfällig" is visible on overdue items | Cypress: text present exactly 2 times |
+| # | Criteria                                    | How it is checked |
+|---|---------------------------------------------|---|
+| 1 | List is sorted ascending by due date        | Cypress: order of rendered titles |
+| 2 | Overdue to-dos are marked red               | Cypress: the 2 overdue items have the marking |
+| 3 | Non-overdue to-dos are not marked           | Cypress: the 4 future items have no marking |
+| 4 | Label "Overdue" is visible on overdue items | Cypress: text present exactly 2 times |
 Total: 4
 
 K.-o. additionally: `npm run build` succeeds, no new lint problems compared to baseline (0 errors, 4 warnings).

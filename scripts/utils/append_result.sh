@@ -66,10 +66,36 @@ COMMITS=$(count_lines "$OUT/commits.txt")
 FILES_CHANGED=$(count_lines "$OUT/files-changed.txt")
 
 # --- Scope: changed files must be in the allowed area of the task ---
+
+# Left from pilot test
+#case $TASK in
+#  P01) ALLOWED='^to-dotchi-frontend/src/' ; FORBIDDEN='^$' ;;
+#  P02) ALLOWED='^to-dotchi-backend/src/main/' ; FORBIDDEN='DataInitializer' ;;
+#  P03) ALLOWED='^to-dotchi-(frontend/src|backend/src/main)/' ; FORBIDDEN='DataInitializer|/entity/' ;;
+#  *)   ALLOWED='.' ; FORBIDDEN='^$' ;;
+#esac
+
+#For main test
+BE=to-dotchi-backend/src/main/java/com/todotchi/backend
 case $TASK in
+  # --- pilot ---
   P01) ALLOWED='^to-dotchi-frontend/src/' ; FORBIDDEN='^$' ;;
   P02) ALLOWED='^to-dotchi-backend/src/main/' ; FORBIDDEN='DataInitializer' ;;
   P03) ALLOWED='^to-dotchi-(frontend/src|backend/src/main)/' ; FORBIDDEN='DataInitializer|/entity/' ;;
+  # --- main experiment (scope rules from main/tasks/<task>/notes.md) ---
+  # frontend only
+  T01|T02) ALLOWED='^to-dotchi-frontend/src/' ; FORBIDDEN='^$' ;;
+  # backend source, T03 also backend pom.xml
+  T03) ALLOWED='^to-dotchi-backend/(src/main/|pom\.xml$)' ; FORBIDDEN='DataInitializer' ;;
+  T04) ALLOWED='^to-dotchi-backend/src/main/' ; FORBIDDEN='DataInitializer' ;;
+  # entity, service, repository; T06 also the migration script
+  T05) ALLOWED="^$BE/(entity|service|repository)/" ; FORBIDDEN='^$' ;;
+  T06) ALLOWED="^($BE/(entity|service|repository)/|to-dotchi-backend/src/main/resources/db/migrate-todo-account\.sql$)" ; FORBIDDEN='^$' ;;
+  # frontend + backend source
+  T07|T08) ALLOWED='^to-dotchi-(frontend/src|backend/src/main)/' ; FORBIDDEN='DataInitializer' ;;
+  # tests only, T10 also backend pom.xml
+  T09) ALLOWED='^to-dotchi-backend/src/test/' ; FORBIDDEN='^$' ;;
+  T10) ALLOWED='^to-dotchi-backend/(src/test/|pom\.xml$)' ; FORBIDDEN='^$' ;;
   *)   ALLOWED='.' ; FORBIDDEN='^$' ;;
 esac
 if [[ -f $OUT/files-changed.txt ]]; then
