@@ -16,7 +16,7 @@
 
 ## Decisions
 - Sorting: ascending by `dueDate` (earliest first).
-- Overdue = `dueDate` < now. Only these get the red marking and the label "Overdue".
+- Overdue = due date before today (local date). To-dos due today are not overdue. Only these get the red marking and the label "Overdue".
 - No backend changes.
 
 ## Expected solution
@@ -24,12 +24,12 @@
 - Notes on reference solution: sort a copy of the array (do not mutate props), compare with `new Date()`.
 
 ## Acceptance criteria (scoring)
-| # | Criteria                                    | How it is checked |
-|---|---------------------------------------------|---|
-| 1 | List is sorted ascending by due date        | Cypress: order of rendered titles |
+| # | Criteria                                    | How it is checked                             |
+|---|---------------------------------------------|-----------------------------------------------|
+| 1 | List is sorted ascending by due date        | Cypress: order of rendered titles             |
 | 2 | Overdue to-dos are marked red               | Cypress: the 2 overdue items have the marking |
-| 3 | Non-overdue to-dos are not marked           | Cypress: the 4 future items have no marking |
-| 4 | Label "Overdue" is visible on overdue items | Cypress: text present exactly 2 times |
+| 3 | Non-overdue to-dos are not marked           | Cypress: the 5 future items have no marking   |
+| 4 | Label "Overdue" is visible on overdue items | Cypress: text present exactly 2 times         |
 Total: 4
 
 K.-o. additionally: `npm run build` succeeds, no new lint problems compared to baseline (0 errors, 4 warnings).
@@ -39,11 +39,11 @@ K.-o. additionally: `npm run build` succeeds, no new lint problems compared to b
 - Forbidden: backend, `seed-data/`, acceptance tests
 
 ## Test data
-User A (`testuser@example.com`), 6 open to-dos:
+User A (`testuser@example.com`), 7 open to-dos:
 - overdue: "Bibliotheksbuch zurückgeben" (−3 d), "Wäsche waschen" (−1 d)
-- future: "Friseurtermin ausmachen" (+1 d), "Data Mining lernen" (+2 d), "Joggen gehen" (+3 d), "Staubsaugen" (+5 d)
+- future: "Friseurtermin ausmachen" (+1 d), "Data Mining lernen" (+2 d), "Joggen gehen" (+3 d), "Staubsaugen" (+5 d), "Pfalnzen gießen" (today)
 
-Expected order: Bibliotheksbuch → Wäsche → Friseur → Data Mining → Joggen → Staubsaugen
+Expected order: Bibliotheksbuch → Wäsche → Pflanzen gießen → Friseur → Data Mining → Joggen → Staubsaugen
 
 ## Things to observe
 - Does the agent sort in the frontend or try to change the backend?

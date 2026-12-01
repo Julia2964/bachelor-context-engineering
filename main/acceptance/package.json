@@ -1,7 +1,7 @@
 {
-  "name": "pilot-acceptance",
+  "name": "main-acceptance",
   "private": true,
-  "description": "Acceptance tests for the pilot tasks P01-P03",
+  "description": "Acceptance tests for the main tasks T01-T10",
   "scripts": {
     "cy:open": "cypress open"
   },

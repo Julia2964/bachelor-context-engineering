@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Runs the acceptance checks of one pilot task against the running app.
+# Runs the acceptance checks of one main task against the running app.
 #
 # Usage (from the repository root):
-#   pilot/acceptance/run_acceptance.sh <task> <output_dir>
-#   e.g. pilot/acceptance/run_acceptance.sh P02 pilot/results/raw/04_P02_qwen3-coder-next_r1
+#   main/acceptance/run_acceptance.sh <task> <output_dir>
+#   e.g. main/acceptance/run_acceptance.sh T02 main/results/raw/04_T02_qwen3-coder-next_r1
 #
 # Preconditions:
 #   - app and database are running (docker compose) with the agent's code
 #   - seed-data/seed.sql has been loaded on a fresh database
-#   - `npm ci` has been run once in pilot/acceptance
+#   - `npm ci` has been run once in main/acceptance
 #   - for UI checks: CYPRESS_USER_A_PASSWORD / CYPRESS_USER_B_PASSWORD are set
 #
 # Output in <output_dir>:
