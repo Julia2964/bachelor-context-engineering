@@ -3,7 +3,7 @@
 #
 # Usage (from the repository root):
 #   main/acceptance/run_acceptance.sh <task> <output_dir>
-#   e.g. main/acceptance/run_acceptance.sh T02 main/results/raw/04_T02_qwen3-coder-next_r1
+#   e.g. main/acceptance/run_acceptance.sh T02 main/results/raw/04_T02_glm-5.3-flash_r1
 #
 # Preconditions:
 #   - app and database are running (docker compose) with the agent's code
@@ -25,7 +25,7 @@ if [[ -z $TASK || -z $OUT_DIR ]]; then
   echo "Usage: $0 <T01..T10> <output_dir>" >&2; exit 1
 fi
 
-declare -A MAX_SCORE=()
+declare -A MAX_SCORE=( [T01]=4 )
 if [[ -z ${MAX_SCORE[$TASK]:-} ]]; then
   echo "Unknown task: $TASK" >&2; exit 1
 fi

@@ -1,2 +1,5 @@
 # --file
+to-dotchi-frontend/src/components/TodoList.tsx
+to-dotchi-frontend/src/components/stylesheets/TodoList.css
 # --read
+to-dotchi-frontend/src/models/types.ts
