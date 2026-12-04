@@ -59,8 +59,9 @@ The pilot uses K2 only.
 - New files that a solution may create are not part of the context; the agent has to create them itself.
 - The file list of each task is stored in `<task folder>/context-K1.txt` and stays the same for all runs of that task. It is used for all context levels; K2/K3 are added by the script.
 
-Main experiment: the editable files are taken from the diff of my own reference solution
-(`git diff --name-only baseline..<reference branch>`), the read-only files follow the same rule as above.
+Main experiment: the editable files are the files changed by the reference solution of the task
+(`git diff --name-only --diff-filter=M baseline..reference/<task>`, i.e. without new files);
+the read-only files follow the same rule as above.v
 
 ### Project structure document (K2)
 
@@ -96,7 +97,41 @@ It is the same for all tasks and is not changed after it was committed
 - Results per run: `<study>/results/raw/<run_id>_<task>_<context>_<model>_r<repetition>/`
 - Timeout per agent run: 15 min. Runs that exceed it are stopped and counted as failed (note in `results.csv`).
 - Runs in which the environment fails (e.g. `docker compose up` fails) are marked `infra_error=1`, not scored, and repeated with `--run <id>`.
-- The configuration is frozen before the first run of the main experiment; no changes to settings or scoring between blocks.
+- The agent configuration (Aider settings, model, context levels, task texts) is frozen before the first run
+  of the main experiment and is not changed between blocks.
+- Reference solutions, acceptance tests and task-specific pipeline steps are added per task area before the
+  first run of that area (see "Reference solutions and acceptance tests"). Once the tests of a task have
+  been validated, they are not changed. Changes to shared scripts must not change the results of task areas
+  that have already been run.
+
+## Reference solutions and acceptance tests
+
+### Reference solutions
+- One reference solution per task, as branch `reference/<task>` in `to-dotchi-bachelor`, created from tag `baseline`.
+- Purpose: (1) show that the task can be solved and the acceptance tests can be passed,
+  (2) define the K1 file list of the task. The reference solutions are not part of the evaluation
+  and are not compared with the agent runs.
+- They are kept minimal: only the changes required by `task.md`, no refactoring.
+- The reference solutions were created with the help of an AI assistant (Claude, Anthropic).
+  I reviewed every solution, kept it minimal and validated it against the acceptance tests.
+
+### Acceptance tests
+- Location: `main/acceptance/<task>/` (`setup.sql`, `http.sh`, `ui.cy.js` as needed), infrastructure taken
+  from the pilot. Details: `main/acceptance/README.md`.
+- Criteria and their numbers are defined in the scoring table of `main/tasks/<task>/notes.md`;
+  assumptions of the tests are documented there as well.
+- Score of a run = number of passed criteria. Criteria without a result count as failed.
+- Task-specific test data is added by `setup.sql` after `seed-data/seed.sql`.
+- UI tests run in a browser with time zone Europe/Berlin.
+
+### Validation
+Consequence of the pilot (P03 criteria 5 and 6 failed for all models because of a test issue):
+every test is validated before the first run of its task.
+1. Against `baseline`: the new behaviour must fail; only criteria that check existing behaviour may pass.
+2. Against `reference/<task>`: all criteria must pass.
+
+Results: `main/results/baseline-check/<task>/` and `main/results/reference-check/<task>/`,
+summary in `main/acceptance/README.md`.
 
 ## Preliminary study (pilot)
 

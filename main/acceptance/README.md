@@ -91,17 +91,17 @@ If more criteria pass on `baseline` than expected, the test does not check what 
 If a criterion fails on the reference solution, either the test or the reference solution is wrong.
 
 | Task | Expected on `baseline` | Passing on `baseline` | Expected on reference |
-|---|---|---|---|
-| T01 | …/4 | … | 4/4 |
-| T02 | …/7 | … | 7/7 |
-| T03 | …/6 | … | 6/6 |
-| T04 | …/12 | … | 12/12 |
-| T05 | …/4 | … | 4/4 |
-| T06 | …/9 | … | 9/9 |
-| T07 | …/3 | … | 3/3 |
-| T08 | …/9 | … | 9/9 |
-| T09 | …/4 | … | 4/4 |
-| T10 | …/5 | … | 5/5 |
+|---|------------------------|-----------------------|---|
+| T01 | 1/4                    | C3                    | 4/4 |
+| T02 | …/7                    | …                     | 7/7 |
+| T03 | …/6                    | …                     | 6/6 |
+| T04 | …/12                   | …                     | 12/12 |
+| T05 | …/4                    | …                     | 4/4 |
+| T06 | …/9                    | …                     | 9/9 |
+| T07 | …/3                    | …                     | 3/3 |
+| T08 | …/9                    | …                     | 9/9 |
+| T09 | …/4                    | …                     | 4/4 |
+| T10 | …/5                    | …                     | 5/5 |
 
 Results of the validation are stored in `main/results/baseline-check/<task>/` and
 `main/results/reference-check/<task>/`.
