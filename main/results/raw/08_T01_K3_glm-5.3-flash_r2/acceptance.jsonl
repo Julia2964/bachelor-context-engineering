@@ -1,0 +1,4 @@
+{"task":"T01","criterion":1,"passed":true,"check":"cypress","description":"C1 list is sorted ascending by due date"}
+{"task":"T01","criterion":2,"passed":true,"check":"cypress","description":"C2 overdue to-dos are marked (class \"overdue\")"}
+{"task":"T01","criterion":3,"passed":true,"check":"cypress","description":"C3 non-overdue to-dos are not marked (incl. to-do due today)"}
+{"task":"T01","criterion":4,"passed":true,"check":"cypress","description":"C4 label \"Overdue\" is shown exactly on the 2 overdue to-dos"}

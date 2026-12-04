@@ -1,0 +1,10 @@
+run_id,task,context,model,repetition,branch,start,end,duration_s,iterations,tokens_sent,tokens_received,commits,files_changed,scope_ok,build_ok,tests_ok,lint_ok,acceptance_score,acceptance_max,infra_error,notes
+01,T01,K2,glm-5.3-flash,1,main-exp/T01/K2/glm-5.3-flash/r1,2026-12-04T21:41:31+01:00,2026-12-04T21:46:01+01:00,270,1,6734,896,1,2,1,1,NA,1,4,4,0,
+02,T02,K1,glm-5.3-flash,1,main-exp/T02/K1/glm-5.3-flash/r1,2026-12-04T21:54:26+01:00,2026-12-04T22:09:27+01:00,901,0,NA,NA,0,0,1,1,NA,1,1,7,0,aider timeout after 900s
+03,T01,K3,glm-5.3-flash,1,main-exp/T01/K3/glm-5.3-flash/r1,2026-12-04T22:16:01+01:00,2026-12-04T22:20:17+01:00,256,1,49882,882,1,2,1,1,NA,1,4,4,0,
+04,T02,K2,glm-5.3-flash,1,main-exp/T02/K2/glm-5.3-flash/r1,2026-12-04T22:28:03+01:00,2026-12-04T22:39:00+01:00,657,1,9124,2518,1,4,1,1,NA,1,1,7,0,
+05,T01,K1,glm-5.3-flash,1,main-exp/T01/K1/glm-5.3-flash/r1,2026-12-04T22:48:28+01:00,2026-12-04T22:53:30+01:00,302,1,3607,820,1,2,1,1,NA,1,4,4,0,
+06,T02,K3,glm-5.3-flash,1,main-exp/T02/K3/glm-5.3-flash/r1,2026-12-04T23:02:49+01:00,2026-12-04T23:10:24+01:00,455,1,49993,2435,1,4,1,1,NA,1,1,7,0,
+07,T01,K2,glm-5.3-flash,2,main-exp/T01/K2/glm-5.3-flash/r2,2026-12-04T23:19:10+01:00,2026-12-04T23:22:09+01:00,179,1,6734,815,1,2,1,1,NA,1,4,4,0,
+08,T01,K3,glm-5.3-flash,2,main-exp/T01/K3/glm-5.3-flash/r2,2026-12-04T23:31:12+01:00,2026-12-04T23:35:51+01:00,279,1,49882,950,1,2,1,1,NA,1,4,4,0,
+09,T02,K1,glm-5.3-flash,2,main-exp/T02/K1/glm-5.3-flash/r2,2026-12-04T23:44:37+01:00,2026-12-04T23:57:22+01:00,765,1,5996,2642,1,4,1,1,NA,1,1,7,0,

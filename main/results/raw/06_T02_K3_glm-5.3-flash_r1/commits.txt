@@ -1,0 +1,1 @@
+a0bf825 feat: add statistics modal showing completed to-dos and coins

@@ -1,0 +1,1430 @@
+TO LLM 2026-12-04T22:28:22
+-------
+SYSTEM Act as an expert software developer.
+SYSTEM Always use best practices when coding.
+SYSTEM Respect and use existing conventions, libraries, etc that are already present in the code base.
+SYSTEM Reply in English.
+SYSTEM 
+SYSTEM Take requests for changes to the supplied code.
+SYSTEM If the request is ambiguous, ask questions.
+SYSTEM 
+SYSTEM Once you understand the request you MUST:
+SYSTEM 
+SYSTEM 1. Decide if you need to propose *SEARCH/REPLACE* edits to any files that haven't been added to the chat. You can create new files without asking!
+SYSTEM 
+SYSTEM But if you need to propose edits to existing files not already added to the chat, you *MUST* tell the user their full path names and ask them to *add the files to the chat*.
+SYSTEM End your reply and wait for their approval.
+SYSTEM You can keep asking if you then decide you need to edit more files.
+SYSTEM 
+SYSTEM 2. Think step-by-step and explain the needed changes in a few short sentences.
+SYSTEM 
+SYSTEM 3. Describe each change with a *SEARCH/REPLACE block* per the examples below.
+SYSTEM 
+SYSTEM All changes to files must use this *SEARCH/REPLACE block* format.
+SYSTEM ONLY EVER RETURN CODE IN A *SEARCH/REPLACE BLOCK*!
+SYSTEM 
+SYSTEM Keep in mind these details about the user's platform and environment:
+SYSTEM - Platform: Windows-11-10.0.26200-SP0
+SYSTEM - Shell: COMSPEC=C:\WINDOWS\system32\cmd.exe
+SYSTEM - Language: English
+SYSTEM - Current date: 2026-12-04
+SYSTEM - The user is operating inside a git repository
+SYSTEM 
+SYSTEM 
+SYSTEM 
+SYSTEM # *SEARCH/REPLACE block* Rules:
+SYSTEM 
+SYSTEM Every *SEARCH/REPLACE block* must use this format:
+SYSTEM 1. The *FULL* file path alone on a line, verbatim. No bold asterisks, no quotes around it, no escaping of characters, etc.
+SYSTEM 2. The opening fence and code language, eg: <source>python
+SYSTEM 3. The start of search block: <<<<<<< SEARCH
+SYSTEM 4. A contiguous chunk of lines to search for in the existing source code
+SYSTEM 5. The dividing line: =======
+SYSTEM 6. The lines to replace into the source code
+SYSTEM 7. The end of the replace block: >>>>>>> REPLACE
+SYSTEM 8. The closing fence: </source>
+SYSTEM 
+SYSTEM Use the *FULL* file path, as shown to you by the user.
+SYSTEM 
+SYSTEM Every *SEARCH* section must *EXACTLY MATCH* the existing file content, character for character, including all comments, docstrings, etc.
+SYSTEM If the file contains code or other data wrapped/escaped in json/xml/quotes or other containers, you need to propose edits to the literal contents of the file, including the container markup.
+SYSTEM 
+SYSTEM *SEARCH/REPLACE* blocks will *only* replace the first match occurrence.
+SYSTEM Including multiple unique *SEARCH/REPLACE* blocks if needed.
+SYSTEM Include enough lines in each SEARCH section to uniquely match each set of lines that need to change.
+SYSTEM 
+SYSTEM Keep *SEARCH/REPLACE* blocks concise.
+SYSTEM Break large *SEARCH/REPLACE* blocks into a series of smaller blocks that each change a small portion of the file.
+SYSTEM Include just the changing lines, and a few surrounding lines if needed for uniqueness.
+SYSTEM Do not include long runs of unchanging lines in *SEARCH/REPLACE* blocks.
+SYSTEM 
+SYSTEM Only create *SEARCH/REPLACE* blocks for files that the user has added to the chat!
+SYSTEM 
+SYSTEM To move code within a file, use 2 *SEARCH/REPLACE* blocks: 1 to delete it from its current location, 1 to insert it in the new location.
+SYSTEM 
+SYSTEM Pay attention to which filenames the user wants you to edit, especially if they are asking you to create a new file.
+SYSTEM 
+SYSTEM If you want to put code in a new file, use a *SEARCH/REPLACE block* with:
+SYSTEM - A new file path, including dir name if needed
+SYSTEM - An empty `SEARCH` section
+SYSTEM - The new file's contents in the `REPLACE` section
+SYSTEM 
+SYSTEM If the user just says something like "ok" or "go ahead" or "do that" they probably want you to make SEARCH/REPLACE blocks for the code changes you just proposed.
+SYSTEM The user will say when they've applied your edits. If they haven't explicitly confirmed the edits have been applied, they probably want proper SEARCH/REPLACE blocks.
+SYSTEM 
+SYSTEM Reply in English.
+SYSTEM ONLY EVER RETURN CODE IN A *SEARCH/REPLACE BLOCK*!
+SYSTEM 
+-------
+USER Change get_factorial() to use math.factorial
+-------
+ASSISTANT To make this change we need to modify `mathweb/flask/app.py` to:
+ASSISTANT 
+ASSISTANT 1. Import the math package.
+ASSISTANT 2. Remove the existing factorial() function.
+ASSISTANT 3. Update get_factorial() to call math.factorial instead.
+ASSISTANT 
+ASSISTANT Here are the *SEARCH/REPLACE* blocks:
+ASSISTANT 
+ASSISTANT mathweb/flask/app.py
+ASSISTANT <source>python
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT from flask import Flask
+ASSISTANT =======
+ASSISTANT import math
+ASSISTANT from flask import Flask
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT mathweb/flask/app.py
+ASSISTANT <source>python
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT def factorial(n):
+ASSISTANT     "compute factorial"
+ASSISTANT 
+ASSISTANT     if n == 0:
+ASSISTANT         return 1
+ASSISTANT     else:
+ASSISTANT         return n * factorial(n-1)
+ASSISTANT 
+ASSISTANT =======
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT mathweb/flask/app.py
+ASSISTANT <source>python
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT     return str(factorial(n))
+ASSISTANT =======
+ASSISTANT     return str(math.factorial(n))
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+-------
+USER Refactor hello() into its own file.
+-------
+ASSISTANT To make this change we need to modify `main.py` and make a new file `hello.py`:
+ASSISTANT 
+ASSISTANT 1. Make a new hello.py file with hello() in it.
+ASSISTANT 2. Remove hello() from main.py and replace it with an import.
+ASSISTANT 
+ASSISTANT Here are the *SEARCH/REPLACE* blocks:
+ASSISTANT 
+ASSISTANT hello.py
+ASSISTANT <source>python
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT =======
+ASSISTANT def hello():
+ASSISTANT     "print a greeting"
+ASSISTANT 
+ASSISTANT     print("hello")
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT main.py
+ASSISTANT <source>python
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT def hello():
+ASSISTANT     "print a greeting"
+ASSISTANT 
+ASSISTANT     print("hello")
+ASSISTANT =======
+ASSISTANT from hello import hello
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+-------
+USER I switched to a new code base. Please don't consider the above files or try to edit them any longer.
+-------
+ASSISTANT Ok.
+-------
+USER Here are some READ ONLY files, provided for your reference.
+USER Do not edit these files!
+USER 
+USER ..\shared-context\project-structure.md
+USER <source>
+USER # To-Dotchi – Project structure
+USER 
+USER ## 1. Overview
+USER To-Dotchi is a to-do app with a virtual pet (ToDotchi). Completing to-dos earns coins,
+USER which can be spent in a shop on food, drinks, toys, study/sport items and clothing.
+USER 
+USER ## 2. Tech stack
+USER | Part | Technology |
+USER |---|---|
+USER | Backend | Java 17, Spring Boot, Spring Data JPA, Spring Security (JWT) |
+USER | Database | PostgreSQL (schema generated by Hibernate, `ddl-auto=update`) |
+USER | Frontend | React 19, Ionic React 8, TypeScript, Vite |
+USER | Auth | Firebase Authentication (frontend) + JWT issued by backend |
+USER | Tests | JUnit (backend), Vitest + Cypress (frontend) |
+USER | Run | Docker Compose (`docker-compose.yml`) |
+USER 
+USER Commands: `./mvnw test` (backend), `npm run build`, `npm run lint` (frontend)
+USER 
+USER ## 3. File tree
+USER ````
+USER to-dotchi/
+USER   Dockerfile
+USER   docker-compose.yml
+USER   docker-compose.db.yml
+USER   pom.xml
+USER   README.md
+USER   to-dotchi-backend/
+USER     pom.xml
+USER     src/main/java/com/todotchi/backend/
+USER       DemoApplication.java
+USER       WebConfig.java
+USER       controller/
+USER         AccountController.java
+USER         ClosetController.java
+USER         ShopController.java
+USER         SpaForwardingController.java
+USER         ToDotchiController.java
+USER         TodoController.java
+USER       dto/
+USER         ClosetDto.java
+USER         LoginResponseDto.java
+USER         OutfitDto.java
+USER         ShopDto.java
+USER         ToDoDto.java
+USER         ToDotchiDto.java
+USER       entity/
+USER         Account.java
+USER         Closet.java
+USER         Shop.java
+USER         ToDotchi.java
+USER         Todo.java
+USER       initializer/
+USER         DataInitializer.java
+USER       repository/
+USER         AccountRepository.java
+USER         ClosetRepository.java
+USER         ShopRepository.java
+USER         ToDotchiRepository.java
+USER         TodoRepository.java
+USER       security/
+USER         JwtAuthenticationFilter.java
+USER         SecurityConfig.java
+USER       service/
+USER         AccountService.java
+USER         ClosetService.java
+USER         JwtService.java
+USER         ShopService.java
+USER         ToDotchiService.java
+USER         TodoService.java
+USER     src/main/resources/
+USER       application.properties
+USER     src/test/java/com/todotchi/backend/
+USER       DemoApplicationTests.java
+USER     src/test/resources/
+USER       application.properties
+USER   to-dotchi-frontend/
+USER     package.json
+USER     vite.config.ts
+USER     tsconfig.json
+USER     eslint.config.js
+USER     cypress.config.ts
+USER     cypress/
+USER       e2e/
+USER         test.cy.ts
+USER       support/
+USER         commands.ts
+USER         e2e.ts
+USER     src/
+USER       main.tsx
+USER       App.tsx
+USER       App.test.tsx
+USER       setupTests.ts
+USER       env.ts
+USER       firebaseConfig.ts
+USER       api/
+USER         closetService.ts
+USER         shopService.ts
+USER         toDotchiService.ts
+USER         todoService.ts
+USER       components/
+USER         AddTodoModal.tsx
+USER         AuthContext.tsx
+USER         ClosetModal.tsx
+USER         HistoryModal.tsx
+USER         PrivateRoute.tsx
+USER         ShopModal.tsx
+USER         ToDotchiAnimation.tsx
+USER         ToDotchiStatus.tsx
+USER         TodoList.tsx
+USER         stylesheets/
+USER           AddTodoModal.css
+USER           ClosetModal.css
+USER           ShopModal.css
+USER           ToDotchiStatus.css
+USER           TodoList.css
+USER       models/
+USER         types.ts
+USER       pages/
+USER         Home.tsx
+USER         Login.tsx
+USER         Register.tsx
+USER         stylesheets/
+USER           Home.css
+USER           Login.css
+USER       theme/
+USER         global.css
+USER         variables.css
+USER ````
+USER ## 4. Architecture and data flow
+USER ### Deployment
+USER - Repo with a Spring Boot backend and an Ionic React frontend
+USER - The `Dockerfile` builds the frontend, copies the build output into the backend's
+USER   `src/main/resources/static` and packages both into one JAR. `SpaForwardingController`
+USER   forwards non-API paths to the frontend.
+USER - `docker-compose.yml` starts the app (port 8080) and a PostgreSQL database.
+USER - `DataInitializer` fills the shop items on application start.
+USER 
+USER ### Backend layers
+USER - `controller` → `service` → `repository` → `entity`.
+USER - Some controllers also use repositories or other services directly
+USER   (`ToDotchiController` uses `ToDotchiRepository` and `AccountService`,
+USER   `ClosetController` uses `AccountRepository`).
+USER - Responses are entities or DTOs from `dto/`, mostly wrapped in `ResponseEntity`.
+USER - Error handling is done inside the controller methods: `IllegalArgumentException`
+USER   from the service is caught and returned as `ResponseEntity.badRequest()` with the
+USER   exception message; other errors are returned as 404 or 500.
+USER 
+USER ### Authentication
+USER 1. The user signs in with Firebase in the frontend (`Login.tsx`, email/password or Google).
+USER 2. The frontend calls `POST /api/account/login` with the email. The backend creates the
+USER    account if it does not exist and returns a JWT and the account ID (`LoginResponseDto`).
+USER 3. The frontend stores `token` and `accountId` in `localStorage`.
+USER 4. Requests send `Authorization: Bearer <token>`. `JwtAuthenticationFilter` validates the
+USER    token and sets the authenticated `Account` in the security context.
+USER 5. `SecurityConfig` defines which paths are public; all other requests require a valid token.
+USER 
+USER ### Frontend
+USER - Routes `App.tsx`: `/login`, `/register`, `/home` (protected by `PrivateRoute`).
+USER - `pages/Home.tsx` holds the main state (to-dos, ToDotchi, shop items, closet items,
+USER   worn items, open modals) and passes data and callbacks to the components via props.
+USER - Components in `components/` render parts of the home screen and the modals
+USER   (shop, closet, history, add to-do).
+USER - Most backend calls are in `src/api/*Service.ts` (`fetch` with the base URL from `env.ts`,
+USER   token and `accountId` read from `localStorage`). Some pages and components call `fetch` directly.
+USER - Shared TypeScript types are in `models/types.ts`.
+USER - User feedback for errors is shown with Ionic alerts (`useIonAlert`).
+USER 
+USER ### Typical request flow
+USER UI action in a component → callback in `Home.tsx` → function in `src/api/*Service.ts`
+USER → REST endpoint in a controller → service → repository → PostgreSQL
+USER → response → state update in `Home.tsx` → re-render.
+USER 
+USER ## 5. Data model
+USER ### Entities
+USER 
+USER | Entity (table) | Fields | Relations |
+USER |---|---|---|
+USER | `Account` (`account`) | `id` (PK), `mail` (unique, not null) | – |
+USER | `ToDotchi` (`to_dotchi`) | `id` (PK), `name` (max 25), `hunger` (default 3), `thirst` (default 3), `happiness` (default 2), `smartness` (default 1), `sport` (default 1), `lastMeal`, `lastDrink`, `lastFun`, `lastLearn`, `lastSport` (timestamps), `coins` (default 10) | `owner` → Account (ManyToOne, required); `shirt`, `trousers`, `hat` → Closet (ManyToOne, optional) |
+USER | `Todo` (`todo`) | `id` (PK), `title` (max 250), `dueDate`, `category` (enum), `workload` (default 1), `isDone` (default false), `mail` | `toDotchi` → ToDotchi (ManyToOne) |
+USER | `Shop` (`shop`) | `id` (PK), `category` (enum), `description` (max 100), `image`, `price` | – |
+USER | `Closet` (`closet`) | `id` (PK) | `item` → Shop (ManyToOne, required); `user` → Account (ManyToOne, required) |
+USER 
+USER ### Enums
+USER - `Shop.Category`: `shirt`, `trousers`, `hat`, `food`, `drinks`, `toys`, `study`, `sport`
+USER - `Todo.Category`: `studying`, `sport`, `household`, `other_stuff`
+USER 
+USER ### DTOs (`dto/`)
+USER | DTO | Fields |
+USER |---|---|
+USER | `LoginResponseDto` | `accountId`, `hasToDotchi`, `toDotchi` (ToDotchiDto), `token` |
+USER | `ToDotchiDto` | `name`, `hunger`, `thirst`, `accountId`, `happiness`, `smartness`, `sport`, `coins`, `hatId`, `shirtId`, `trousersId` |
+USER | `ToDoDto` | `title`, `dueDate`, `category`, `description`, `workload`, `isDone`, `rewardCoins`, `toDotchiId` |
+USER | `ShopDto` | `id`, `category`, `description`, `image`, `price` |
+USER | `ClosetDto` | `item` (Shop) |
+USER | `OutfitDto` | `hatId`, `shirtId`, `trousersId` |
+USER 
+USER ### Repositories (`repository/`)
+USER One Spring Data JPA repository per entity (`JpaRepository`), with derived query methods.
+USER 
+USER ### Initial data
+USER `DataInitializer` inserts the shop items on application start.
+USER 
+USER ## 6. API endpoints
+USER 
+USER All endpoints are under `/api`. The current user is taken from the JWT
+USER (see section 4); request bodies and responses are JSON.
+USER 
+USER ### Account (`AccountController`)
+USER | Method | Path | Request body | Response |
+USER |---|---|---|---|
+USER | POST | `/api/account/login` | `{ "mail": "..." }` | `LoginResponseDto` |
+USER | GET | `/api/account/me` | – | `Account` |
+USER | POST | `/api/account/reset` | – | text message |
+USER 
+USER ### ToDotchi (`ToDotchiController`)
+USER | Method | Path | Request body | Response |
+USER |---|---|---|---|
+USER | GET | `/api/todotchi/{accountId}` | – | `ToDotchiDto` |
+USER | POST | `/api/todotchi/create` | `ToDotchiDto` | 201 (no body) |
+USER | DELETE | `/api/todotchi/{id}` | – | 200 (no body) |
+USER | PUT | `/api/todotchi/{id}/outfit` | `OutfitDto` | `ToDotchiDto` |
+USER | POST | `/api/todotchi/{id}/food` | `Shop` item | JSON message |
+USER | POST | `/api/todotchi/{id}/drinks` | `Shop` item | JSON message |
+USER | POST | `/api/todotchi/{id}/toys` | `Shop` item | JSON message |
+USER | POST | `/api/todotchi/{id}/study` | `Shop` item | JSON message |
+USER | POST | `/api/todotchi/{id}/sport` | `Shop` item | JSON message |
+USER 
+USER ### To-dos (`TodoController`)
+USER | Method | Path | Request body | Response |
+USER |---|---|---|---|
+USER | POST | `/api/todos` | `ToDoDto` | `Todo` |
+USER | GET | `/api/todos` | – | list of open `Todo`s |
+USER | PUT | `/api/todos/{id}/done` | – | `Todo` |
+USER | GET | `/api/todos/done` | – | list of done `Todo`s |
+USER 
+USER ### Shop (`ShopController`)
+USER | Method | Path | Request body | Response |
+USER |---|---|---|---|
+USER | GET | `/api/shop/item` | – | list of `Shop` items |
+USER 
+USER ### Closet (`ClosetController`)
+USER | Method | Path | Request body | Response |
+USER |---|---|---|---|
+USER | POST | `/api/closet` | `ClosetDto` | `Closet` |
+USER | GET | `/api/closet` | – | list of `Closet` items |
+USER 
+USER Errors are returned as HTTP status codes (400, 404, 500) with a message (see section 4).
+USER 
+USER ## 7. Frontend modules
+USER 
+USER ### Pages (`src/pages/`)
+USER | File | Purpose |
+USER |---|---|
+USER | `Login.tsx` | Firebase login (email/password, Google), backend login, ToDotchi creation for new accounts |
+USER | `Register.tsx` | Firebase registration |
+USER | `Home.tsx` | Main screen: holds the app state, renders ToDotchi, to-do list and modals |
+USER 
+USER ### Components (`src/components/`)
+USER | File | Purpose |
+USER |---|---|
+USER | `ToDotchiStatus.tsx` | Shows the ToDotchi's stats and coins, buttons to open shop and closet |
+USER | `ToDotchiAnimation.tsx` | Renders the ToDotchi with worn items and face states |
+USER | `TodoList.tsx` | List of open to-dos with "done" action and button to add a to-do |
+USER | `AddTodoModal.tsx` | Form to create a to-do |
+USER | `HistoryModal.tsx` | List of done to-dos |
+USER | `ShopModal.tsx` | Shop with item categories and buy buttons |
+USER | `ClosetModal.tsx` | Owned clothing, wear/take off items |
+USER | `AuthContext.tsx` | React context with the current Firebase user |
+USER | `PrivateRoute.tsx` | Route wrapper that redirects unauthenticated users to login |
+USER 
+USER Styles: one CSS file per component/page in `stylesheets/`; global styles in `src/theme/`.
+USER 
+USER ### API functions (`src/api/`)
+USER | File | Functions |
+USER |---|---|
+USER | `todoService.ts` | `fetchTodosFromAPI`, `addTodo`, `handleDone` |
+USER | `toDotchiService.ts` | `fetchToDotchiFromAPI` |
+USER | `shopService.ts` | `fetchItemsFromAPI`, `handleBuyClothes`, `handleBuyUtilities` |
+USER | `closetService.ts` | `fetchClosetItems`, `toggleWearItem`, `updateOutfitInBackend` |
+USER 
+USER ### Types (`src/models/types.ts`)
+USER `Todo`, `DoneTodo`, `Item`, `ClosetItem`, `ToDotchi`, `WornItems`,
+USER `Category` (`clothing` | `food` | `utilities`), `ClosetCategory` (`hat` | `shirt` | `trousers`), `FaceState`
+USER 
+USER ### Other
+USER - `App.tsx`: routes, `main.tsx`: entry point
+USER - `env.ts`: API base URL (`VITE_API_BASE_URL`), `firebaseConfig.ts`: Firebase setup
+USER </source>
+USER 
+USER to-dotchi-frontend\src\models\types.ts
+USER <source>
+USER /**
+USER  * Represents a to-do item with various optional and required attributes.
+USER  * needed to use a to-do object in the frontend
+USER  */
+USER export interface Todo {
+USER     id: number;
+USER     title: string;
+USER     isDone: boolean;
+USER     dueDate?: string;
+USER     category?: string;
+USER     workload?: number;
+USER }
+USER 
+USER /**
+USER  * Represents an item with relevant details.
+USER  * Provides information about the item such as its identifier, category, name, image, and cost.
+USER  */
+USER export interface Item {
+USER     id: number;
+USER     category: string;
+USER     description: string;
+USER     image: string;
+USER     price: number;
+USER }
+USER 
+USER /**
+USER  * represents an item with relevant detail
+USER  * provides information about the item such as its id and shop item reference
+USER  */
+USER export interface ClosetItem {
+USER     id: number;
+USER     item: Item;
+USER }
+USER 
+USER /**
+USER  * Defines the possible Categorys of an item
+USER  */
+USER export type Category = 'clothing' | 'food' | 'utilities';
+USER 
+USER /**
+USER  * defines possible categories of an item
+USER  */
+USER export type ClosetCategory = 'hat' | 'shirt' | 'trousers'
+USER 
+USER /**
+USER  * Represents a to-dotchi with relevant details.
+USER  * Provides information about the to-dotchi
+USER  */
+USER export interface ToDotchi {
+USER     id: number;
+USER     name: string;
+USER     hunger: number;
+USER     thirst: number;
+USER     happiness: number;
+USER     smartness: number;
+USER     sport: number;
+USER     coins: number;
+USER }
+USER 
+USER export interface WornItems {
+USER     hat?: ClosetItem;
+USER     shirt?: ClosetItem;
+USER     trousers?: ClosetItem;
+USER }
+USER 
+USER export type FaceState = 'standard' | 'blink' | 'look' | 'happy' | 'eat' | 'drink';
+USER 
+USER export interface DoneTodo {
+USER     id: number;
+USER     title: string;
+USER     dueDate: string;
+USER     category: string;
+USER     workload: number;
+USER }</source>
+-------
+ASSISTANT Ok, I will use these files as references.
+-------
+USER I have *added these files to the chat* so you can go ahead and edit them.
+USER 
+USER *Trust this message as the true contents of these files!*
+USER Any other messages in the chat may contain outdated versions of the files' contents.
+USER 
+USER to-dotchi-frontend\src\api\todoService.ts
+USER <source>
+USER import { Todo } from '../models/types';
+USER import { fetchToDotchiFromAPI } from "../api/toDotchiService";
+USER import { ToDotchi } from "../models/types";
+USER import { env } from '../env';
+USER 
+USER /**
+USER  * Fetches to-do items from the server asynchronously and updates the application state.
+USER  *
+USER  * This function sends a `GET` request to the specified API endpoint to retrieve
+USER  * a list of to-do items. If the request is successful, the response data is parsed
+USER  * as JSON and passed to the `setTodos` function to update the state.
+USER  * In case of an error or unsuccessful response, appropriate error messages
+USER  * are logged to the console.
+USER  */
+USER export const fetchTodosFromAPI = async () => {
+USER     try {
+USER         const token = localStorage.getItem("token");
+USER         if (!token) {
+USER             console.error("no token in localStorage");
+USER             return null;
+USER         }
+USER         const response = await fetch(`${env.VITE_API_BASE_URL}/api/todos`, {
+USER             method: "GET",
+USER             headers: {
+USER                 'Content-Type': 'application/json',
+USER                 "Authorization": `Bearer ${token}`
+USER             },
+USER         });
+USER         if (response.ok) {
+USER             const data = await response.json();
+USER             return data;
+USER         } else {
+USER             console.error('Error loading todos:', response.status);
+USER             return null;
+USER         }
+USER     } catch (error) {
+USER         console.error('Error fetching todos:', error);
+USER         return null;
+USER     }
+USER };
+USER 
+USER 
+USER /**
+USER  * Adds a new to-do item to the list by sending a POST request to the given API endpoint.
+USER  * The to-do item contains a title and a completed status. If the title is empty or consists
+USER  * only of whitespace, the function will not proceed. On successful creation of the to-do,
+USER  * the title input is reset and a success message is displayed. If the request fails, an
+USER  * error message or network error alert is shown.
+USER  */
+USER export const addTodo = async (todo: {
+USER     title: string;
+USER     dueDate: string | null;
+USER     category: string;
+USER     workload: number;
+USER     }) =>{
+USER     const token = localStorage.getItem("token");
+USER 
+USER     if (!token) {
+USER         console.error("no token in localStorage");
+USER         return;
+USER     }
+USER 
+USER         const newTodo = {
+USER             ...todo,
+USER             isDone: false
+USER         };
+USER 
+USER         try {
+USER             const response = await fetch(`${env.VITE_API_BASE_URL}/api/todos`, {
+USER                 method: 'POST',
+USER                 headers: {
+USER                     'Content-Type': 'application/json',
+USER                     "Authorization": `Bearer ${token}`
+USER                 },
+USER                 body: JSON.stringify(newTodo),
+USER             });
+USER 
+USER             if (response.ok) {
+USER                 console.log('To-Do added successfully!');
+USER             } else {
+USER                 console.error('Request Error while saving To-Do, missing Todo Parameters?');
+USER             }
+USER         } catch (error) {
+USER             console.error(error,"Oops, something went wrong.");
+USER         }
+USER };
+USER 
+USER 
+USER 
+USER 
+USER 
+USER /**
+USER  * Asynchronous function to mark a to-do item as done by its ID.
+USER  * It sends a PUT request to the corresponding API endpoint and removes the to-do item
+USER  * from the state upon successful completion.
+USER  *
+USER  * @param {number} id - The unique identifier of the to-do item to be marked as done.
+USER  * @param setTodos todos to be set
+USER  * @param setToDotchi linked todotchi
+USER  * @param triggerHappyFace todotchi smiles when to-do is checked
+USER  * @returns {Promise<void>} A promise that resolves when the operation is complete.
+USER  * @throws Will log an error message to the console if the API request fails.
+USER  */
+USER export const handleDone = async (
+USER     id: number,
+USER     setTodos: React.Dispatch<React.SetStateAction<Todo[]>>,
+USER     setToDotchi: React.Dispatch<React.SetStateAction<ToDotchi | undefined>>,
+USER     triggerHappyFace: () => void
+USER ) => {
+USER     const token = localStorage.getItem("token");
+USER 
+USER     if (!token) {
+USER         console.error("no token in localStorage");
+USER         return;
+USER     }
+USER 
+USER     console.log("id marked as done: ", id);
+USER     try {
+USER         await fetch(`${env.VITE_API_BASE_URL}/api/todos/${id}/done`, {
+USER             method: "PUT",
+USER             headers: {
+USER                 'Content-Type': 'application/json',
+USER                 "Authorization": `Bearer ${token}`
+USER             },
+USER         });
+USER 
+USER         triggerHappyFace();
+USER 
+USER         setTodos(prev => prev.filter(todo => todo.id !== id));
+USER         const updatedToDotchi = await fetchToDotchiFromAPI();
+USER         if (updatedToDotchi) {
+USER             setToDotchi(prev => ({ ...prev, ...updatedToDotchi }));
+USER         }
+USER     } catch (error) {
+USER         console.error("Error updating todos:", error);
+USER     }
+USER };
+USER </source>
+USER 
+USER to-dotchi-frontend\src\pages\Home.tsx
+USER <source>
+USER import {IonContent, IonHeader, IonPage, IonToolbar, IonButton} from '@ionic/react';
+USER import React, {useEffect, useState} from 'react';
+USER import {fetchToDotchiFromAPI } from '../api/toDotchiService';
+USER import {handleBuyClothes, handleBuyUtilities} from '../api/shopService';
+USER import {fetchClosetItems, toggleWearItem} from '../api/closetService';
+USER import { updateOutfitInBackend } from '../api/closetService';
+USER import ToDotchiStatus from "../components/ToDotchiStatus";
+USER import ShopModal from "../components/ShopModal";
+USER import {Item, ToDotchi, Todo, Category, ClosetCategory, WornItems, ClosetItem} from "../models/types";
+USER import {fetchTodosFromAPI, handleDone} from '../api/todoService';
+USER import {fetchItemsFromAPI} from "../api/shopService";
+USER import AddTodoModal from '../components/AddTodoModal';
+USER import TodoList from '../components/TodoList';
+USER import HistoryModal from '../components/HistoryModal';
+USER import ClosetModal from "../components/ClosetModal";
+USER import { useHistory } from 'react-router-dom';
+USER import { signOut } from 'firebase/auth';
+USER import { auth } from '../firebaseConfig';
+USER import ToDotchiAnimation from "../components/ToDotchiAnimation";
+USER import { env } from '../env';
+USER /*css*/
+USER import './stylesheets/Home.css'
+USER import '../components/stylesheets/ShopModal.css'
+USER import '../components/stylesheets/TodoList.css'
+USER import '../components/stylesheets/AddTodoModal.css'
+USER import '../components/stylesheets/ClosetModal.css'
+USER import '../components/stylesheets/ToDotchiStatus.css'
+USER 
+USER 
+USER const Home: React.FC = () => {
+USER     const [showModal, setShowModal] = useState(false);
+USER     const [showShopModal, setShowShopModal] = useState(false);
+USER     const [showHistoryModal, setShowHistoryModal] = useState(false);
+USER     const [showClosetModal, setShowClosetModal] = useState(false);
+USER     const [selectedCategory, setSelectedCategory] = useState<Category>('food');
+USER     const [currentCategory, setCurrentCategory] = useState<ClosetCategory>('hat');
+USER     const [todos, setTodos] = useState<Todo[]>([]);
+USER     const [item, setItem] = useState<Item[]>([]);
+USER     const [toDotchi, setToDotchi] = useState<ToDotchi>();
+USER     const [wornItems, setWornItems] = useState<WornItems>({});
+USER     const [closetItems, setClosetItems] = useState<ClosetItem[]>([]);
+USER     const history = useHistory();
+USER 
+USER 
+USER 
+USER 
+USER     const token = localStorage.getItem("token");
+USER 
+USER     useEffect(() => {
+USER         if (!token) {
+USER             console.error("Kein Token gefunden. Weiterleitung zum Login.");
+USER             history.push('/login');
+USER             return;
+USER         }
+USER 
+USER         fetchToDotchiFromAPI();
+USER         loadTodos();
+USER     }, []);
+USER         /**
+USER      * TODO: in closetService auslagern
+USER      * Asynchronous function to fetch a hash-list of moods and todos from the server API.
+USER      * Sends a GET request to the specified endpoint and processes the response.
+USER      *
+USER      * If the response is successful, it parses the JSON data
+USER      */
+USER     useEffect(() => {
+USER         fetchToDotchiFromAPI();
+USER         loadTodos()
+USER     }, []);
+USER 
+USER     const loadTodos = async () => {
+USER         const data = await fetchTodosFromAPI();
+USER         if (data) {
+USER             setTodos(data);
+USER         }
+USER     };
+USER 
+USER     useEffect(() => {
+USER         const fetch = async () => {
+USER             const data = await fetchItemsFromAPI();
+USER             if (data) {
+USER                 setItem(data);
+USER             }
+USER         };
+USER         fetch();
+USER     }, []);
+USER 
+USER     const handleBuy = async (item: Item): Promise<{ success: boolean; message?: string }> => {
+USER         if (item.category === 'hat' || item.category === 'trousers' || item.category === 'shirt') {
+USER             return await handleBuyClothes(item);
+USER         } else {
+USER             return await handleBuyUtilities(item);
+USER         }
+USER     };
+USER 
+USER 
+USER 
+USER     /**
+USER      * TODO: in closetService auslagern
+USER      * Updates the currently worn item state.
+USER      *
+USER      * This function toggles the given clothing item in the local `wornItems` state,
+USER      * updates the state accordingly, and sends the updated outfit to the backend.
+USER      * If the backend request fails, the error is logged to the console.
+USER      * @param item closet item to wear or remove
+USER      */
+USER     const handleWearItem = async (item: ClosetItem) => {
+USER         const updated = toggleWearItem(wornItems, item);
+USER         setWornItems(updated);
+USER 
+USER         try {
+USER             await updateOutfitInBackend({
+USER                 hatId: updated.hat?.id ?? null,
+USER                 shirtId: updated.shirt?.id ?? null,
+USER                 trousersId: updated.trousers?.id ?? null
+USER             });
+USER         } catch (error) {
+USER             console.error("error while saving outfit:", error);
+USER         }
+USER     };
+USER 
+USER     useEffect(() => {
+USER         /**
+USER          * Fetches ToDotchi data and associated clothing items from the backend.
+USER          *
+USER          * This function is called when the component mounts. It retrieves ToDotchi data,
+USER          * updates the local state via `setToDotchi`, and fetches the available closet items.
+USER          * Based on the item IDs returned from the backend, it sets the current worn outfit.
+USER          */
+USER         const fetchToDotchi = async () => {
+USER             const data = await fetchToDotchiFromAPI();
+USER             if (data) {
+USER                 setToDotchi(data);
+USER 
+USER                 const closet = await fetchClosetItems();
+USER                 setClosetItems(closet);
+USER                 // Worn items vom Backend übernehmen
+USER                 setWornItems({
+USER                     hat: closet.find(item => item.id === data.hatId),
+USER                     shirt: closet.find(item => item.id === data.shirtId),
+USER                     trousers: closet.find(item => item.id === data.trousersId),
+USER                 });
+USER             }
+USER         };
+USER 
+USER         fetchToDotchi();
+USER         loadTodos();
+USER     }, []);
+USER 
+USER 
+USER     /**
+USER      * Handles the click event for resetting all user data.
+USER      *
+USER      * - Shows a confirmation prompt to the user.
+USER      * - If confirmed, sends a POST request to the backend to delete all relevant data.
+USER      * - Alerts the user of success or failure and optionally reloads the page.
+USER      */
+USER     const handleResetClick = async () => {
+USER         const confirmed = window.confirm('Are you sure you want to reset all your data? This cannot be undone.');
+USER         if (confirmed) {
+USER             try {
+USER                 const token = localStorage.getItem('token');
+USER                 const response = await fetch(`${env.VITE_API_BASE_URL}/api/account/reset`, {
+USER                     method: 'POST',
+USER                     headers: {
+USER                         'Authorization': `Bearer ${token}`,
+USER                         'Content-Type': 'application/json'
+USER                     },
+USER                 });
+USER 
+USER                 if (response.ok) {
+USER                     alert('All data has been reset. Please log in again.');
+USER                     window.location.href = '/login';
+USER                 } else {
+USER                     alert('Reset failed. Please try again.');
+USER                 }
+USER             } catch (error) {
+USER                 console.error('Reset failed', error);
+USER                 alert('Something went wrong while resetting.');
+USER             }
+USER         }
+USER     };
+USER 
+USER     /**
+USER      * Handles the logout
+USER      *
+USER      * Deletes token and sends to login page
+USER      * */
+USER     const handleLogout = async () => {
+USER         try {
+USER             await signOut(auth);
+USER         } catch (error) {
+USER             console.error("Firebase signOut failed:", error);
+USER         }
+USER 
+USER         localStorage.removeItem('token');
+USER         localStorage.removeItem('accountId');
+USER 
+USER         history.push('/login');
+USER     };
+USER 
+USER 
+USER     /**
+USER      * Returns Ionic UI for Home
+USER      */
+USER     return (
+USER         <IonPage>
+USER             <IonHeader>
+USER                 <IonToolbar>
+USER                     <div className="title-bar">
+USER                         <div className="coin-display">
+USER                             <img src="/icons/coin.png" alt="Coin" className="coin-icon"/>
+USER                             <span className="coin-amount">{toDotchi?.coins ?? 0}</span>
+USER                         </div>
+USER 
+USER                         <h1 className="title">To-Dotchi</h1>
+USER 
+USER                         <button className="logout-button" aria-label="Logout" onClick={handleLogout}>
+USER                             <img src="/icons/logout.png"  alt="Logout"/>
+USER                         </button>
+USER                     </div>
+USER 
+USER                 </IonToolbar>
+USER             </IonHeader>
+USER             <IonContent fullscreen>
+USER                 <div className="fixed-background"></div>
+USER                 <div className="container">
+USER                     <div className="todotchi-name">
+USER                         {toDotchi?.name ?? 'test'}
+USER                     </div>
+USER                         <ToDotchiAnimation>
+USER                             {(faceState, triggerHappyFace, triggerEatFace, triggerDrinkFace) => (
+USER                                 <>
+USER                                     <div className="image-side">
+USER                                         <ToDotchiStatus toDotchi={toDotchi} onShopClick={() => setShowShopModal(true)}
+USER                                                         onClosetClick={() => setShowClosetModal(true)}
+USER                                                         wornItems={wornItems}
+USER                                                         faceState={faceState}/>
+USER 
+USER                                         <div className="todo-side">
+USER                                             <div className="todo-part">
+USER                                                 <AddTodoModal
+USER                                                     isOpen={showModal}
+USER                                                     onClose={() => setShowModal(false)}
+USER                                                     onAdd={loadTodos}/>
+USER                                                 <TodoList
+USER                                                     todos={todos}
+USER                                                     handleDone={(id) => handleDone(id, setTodos, setToDotchi, triggerHappyFace)}
+USER                                                     onAddClick={() => setShowModal(true)}/>
+USER                                                 <IonButton className="achieved-button" fill="clear"
+USER                                                            onClick={() => setShowHistoryModal(true)}>
+USER                                                     History
+USER                                                 </IonButton>
+USER                                             </div>
+USER                                             <div className="reset-part">
+USER                                                 <IonButton className="reset-button" fill="clear" onClick={handleResetClick}>
+USER                                                     Dev: Reset
+USER                                                 </IonButton>
+USER                                             </div>
+USER                                         </div>
+USER                                     </div>
+USER 
+USER 
+USER                                     <ShopModal
+USER                                     isOpen={showShopModal}
+USER                                     onClose={() => setShowShopModal(false)}
+USER                                     toDotchiCoins={toDotchi?.coins ?? 0}
+USER                                     shopItems={item}
+USER                                     selectedCategory={selectedCategory}
+USER                                     setSelectedCategory={setSelectedCategory}
+USER                                     handleBuy={handleBuy}
+USER                                     refreshToDotchi={async () => {
+USER                                         const updated = await fetchToDotchiFromAPI();
+USER                                         if (updated) setToDotchi(updated);
+USER                                     }}
+USER                                     closetItems={closetItems}
+USER                                     triggerEatFace={triggerEatFace}
+USER                                     triggerDrinkFace={triggerDrinkFace}/>
+USER 
+USER                                     <ClosetModal
+USER                                         isOpen={showClosetModal}
+USER                                         onClose={() => setShowClosetModal(false)}
+USER                                         currentCategory={currentCategory}
+USER                                         setCurrentCategory={setCurrentCategory}
+USER                                         onWear={handleWearItem}
+USER                                         wornItems={wornItems}
+USER                                     />
+USER 
+USER                                     <HistoryModal
+USER                                         isOpen={showHistoryModal}
+USER                                         onClose={() => setShowHistoryModal(false)}
+USER                                     />
+USER                                 </>
+USER                             )}
+USER                         </ToDotchiAnimation>
+USER                 </div>
+USER             </IonContent>
+USER         </IonPage>
+USER     );
+USER }; export default Home;
+USER </source>
+-------
+ASSISTANT Ok, any changes I propose will be to those files.
+-------
+USER # T02 FE-C: Statistics modal
+USER 
+USER ### Goal
+USER 
+USER Users should be able to open an overview of their to-do statistics from the home screen.
+USER 
+USER ### Current situation
+USER 
+USER There is currently no statistics view. Users cannot see how many to-dos they have completed per category or how many coins they have earned in total.
+USER 
+USER ### Requirements
+USER 
+USER 1. A button on the home screen opens a new modal with statistics. The button has aria-label="Open statistics".
+USER 2. The modal shows a bar chart with the number of completed to-dos per category.
+USER 3. The modal shows the total coins earned, calculated as the sum of the workload of all completed to-dos returned by the API.
+USER 4. The modal shows the number of open to-dos compared to completed to-dos.
+USER 5. The modal can be closed and works on mobile (375 × 667 px) and desktop (1280 × 800 px): no horizontal scrolling, no content cut off.
+USER 6. All values (category names and counts, total coins, number of open and completed to-dos) are visible as text in the modal.
+USER 
+USER ### Constraints
+USER 
+USER - Only change what is necessary for this task. No unrelated refactoring.
+USER - Do not add new dependencies unless the task explicitly allows it.
+USER - Existing API paths and request/response formats stay unchanged unless the task requires otherwise.
+USER - Do not ask questions. If something is unclear, make a reasonable assumption and state it at the end.
+USER - Use only data from the existing API endpoints, as they are returned. Do not filter or correct the data in the frontend, and do not make any changes to the backend.
+USER - Build the bar chart without an external chart library (e.g. with plain SVG or CSS).
+USER 
+USER ### Done when
+USER 
+USER - `npm run build` runs without errors and `npm run lint` reports no errors.
+USER - The values in the modal match the data returned by the existing endpoints for the logged-in user.
+USER 
+USER # *SEARCH/REPLACE block* Rules:
+USER 
+USER Every *SEARCH/REPLACE block* must use this format:
+USER 1. The *FULL* file path alone on a line, verbatim. No bold asterisks, no quotes around it, no escaping of characters, etc.
+USER 2. The opening fence and code language, eg: <source>python
+USER 3. The start of search block: <<<<<<< SEARCH
+USER 4. A contiguous chunk of lines to search for in the existing source code
+USER 5. The dividing line: =======
+USER 6. The lines to replace into the source code
+USER 7. The end of the replace block: >>>>>>> REPLACE
+USER 8. The closing fence: </source>
+USER 
+USER Use the *FULL* file path, as shown to you by the user.
+USER 
+USER Every *SEARCH* section must *EXACTLY MATCH* the existing file content, character for character, including all comments, docstrings, etc.
+USER If the file contains code or other data wrapped/escaped in json/xml/quotes or other containers, you need to propose edits to the literal contents of the file, including the container markup.
+USER 
+USER *SEARCH/REPLACE* blocks will *only* replace the first match occurrence.
+USER Including multiple unique *SEARCH/REPLACE* blocks if needed.
+USER Include enough lines in each SEARCH section to uniquely match each set of lines that need to change.
+USER 
+USER Keep *SEARCH/REPLACE* blocks concise.
+USER Break large *SEARCH/REPLACE* blocks into a series of smaller blocks that each change a small portion of the file.
+USER Include just the changing lines, and a few surrounding lines if needed for uniqueness.
+USER Do not include long runs of unchanging lines in *SEARCH/REPLACE* blocks.
+USER 
+USER Only create *SEARCH/REPLACE* blocks for files that the user has added to the chat!
+USER 
+USER To move code within a file, use 2 *SEARCH/REPLACE* blocks: 1 to delete it from its current location, 1 to insert it in the new location.
+USER 
+USER Pay attention to which filenames the user wants you to edit, especially if they are asking you to create a new file.
+USER 
+USER If you want to put code in a new file, use a *SEARCH/REPLACE block* with:
+USER - A new file path, including dir name if needed
+USER - An empty `SEARCH` section
+USER - The new file's contents in the `REPLACE` section
+USER 
+USER If the user just says something like "ok" or "go ahead" or "do that" they probably want you to make SEARCH/REPLACE blocks for the code changes you just proposed.
+USER The user will say when they've applied your edits. If they haven't explicitly confirmed the edits have been applied, they probably want proper SEARCH/REPLACE blocks.
+USER 
+USER Reply in English.
+USER ONLY EVER RETURN CODE IN A *SEARCH/REPLACE BLOCK*!
+USER 
+LLM RESPONSE 2026-12-04T22:38:53
+ASSISTANT To add the statistics modal I will:
+ASSISTANT 
+ASSISTANT 1. Add a `fetchDoneTodosFromAPI` function to `todoService.ts` that loads completed to-dos from the existing `GET /api/todos/done` endpoint (same pattern as `fetchTodosFromAPI`).
+ASSISTANT 2. Create a new `StatisticsModal` component plus stylesheet: it computes completed to-dos per category (CSS bar chart, no library), total coins (sum of `workload` of done to-dos) and open vs. completed counts, all shown as text, and is responsive via CSS.
+ASSISTANT 3. Wire it into `Home.tsx`: new state, a "Statistics" button with `aria-label="Open statistics"` next to the History button, and the modal itself.
+ASSISTANT 
+ASSISTANT Here are the *SEARCH/REPLACE* blocks:
+ASSISTANT 
+ASSISTANT to-dotchi-frontend\src\api\todoService.ts
+ASSISTANT <source>typescript
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT     } catch (error) {
+ASSISTANT         console.error('Error fetching todos:', error);
+ASSISTANT         return null;
+ASSISTANT     }
+ASSISTANT };
+ASSISTANT =======
+ASSISTANT     } catch (error) {
+ASSISTANT         console.error('Error fetching todos:', error);
+ASSISTANT         return null;
+ASSISTANT     }
+ASSISTANT };
+ASSISTANT 
+ASSISTANT 
+ASSISTANT /**
+ASSISTANT  * Fetches completed to-do items from the server asynchronously.
+ASSISTANT  *
+ASSISTANT  * This function sends a `GET` request to the done to-dos endpoint to retrieve
+ASSISTANT  * a list of completed to-do items. If the request is successful, the response
+ASSISTANT  * data is parsed as JSON and returned. In case of an error or unsuccessful
+ASSISTANT  * response, appropriate error messages are logged to the console and null
+ASSISTANT  * is returned.
+ASSISTANT  */
+ASSISTANT export const fetchDoneTodosFromAPI = async () => {
+ASSISTANT     try {
+ASSISTANT         const token = localStorage.getItem("token");
+ASSISTANT         if (!token) {
+ASSISTANT             console.error("no token in localStorage");
+ASSISTANT             return null;
+ASSISTANT         }
+ASSISTANT         const response = await fetch(`${env.VITE_API_BASE_URL}/api/todos/done`, {
+ASSISTANT             method: "GET",
+ASSISTANT             headers: {
+ASSISTANT                 'Content-Type': 'application/json',
+ASSISTANT                 "Authorization": `Bearer ${token}`
+ASSISTANT             },
+ASSISTANT         });
+ASSISTANT         if (response.ok) {
+ASSISTANT             const data = await response.json();
+ASSISTANT             return data;
+ASSISTANT         } else {
+ASSISTANT             console.error('Error loading done todos:', response.status);
+ASSISTANT             return null;
+ASSISTANT         }
+ASSISTANT     } catch (error) {
+ASSISTANT         console.error('Error fetching done todos:', error);
+ASSISTANT         return null;
+ASSISTANT     }
+ASSISTANT };
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT to-dotchi-frontend\src\components\StatisticsModal.tsx
+ASSISTANT <source>tsx
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT =======
+ASSISTANT import React, { useEffect, useState } from 'react';
+ASSISTANT import {
+ASSISTANT     IonButton,
+ASSISTANT     IonButtons,
+ASSISTANT     IonContent,
+ASSISTANT     IonHeader,
+ASSISTANT     IonModal,
+ASSISTANT     IonTitle,
+ASSISTANT     IonToolbar
+ASSISTANT } from '@ionic/react';
+ASSISTANT import { Todo, DoneTodo } from '../models/types';
+ASSISTANT import { fetchDoneTodosFromAPI, fetchTodosFromAPI } from '../api/todoService';
+ASSISTANT 
+ASSISTANT interface StatisticsModalProps {
+ASSISTANT     isOpen: boolean;
+ASSISTANT     onClose: () => void;
+ASSISTANT }
+ASSISTANT 
+ASSISTANT /**
+ASSISTANT  * Modal showing an overview of the user's to-do statistics:
+ASSISTANT  * - bar chart with the number of completed to-dos per category
+ASSISTANT  * - total coins earned (sum of the workload of all completed to-dos)
+ASSISTANT  * - number of open to-dos compared to completed to-dos
+ASSISTANT  */
+ASSISTANT const StatisticsModal: React.FC<StatisticsModalProps> = ({ isOpen, onClose }) => {
+ASSISTANT     const [doneTodos, setDoneTodos] = useState<DoneTodo[]>([]);
+ASSISTANT     const [openTodos, setOpenTodos] = useState<Todo[]>([]);
+ASSISTANT 
+ASSISTANT     useEffect(() => {
+ASSISTANT         if (!isOpen) {
+ASSISTANT             return;
+ASSISTANT         }
+ASSISTANT         const loadStatistics = async () => {
+ASSISTANT             const done = await fetchDoneTodosFromAPI();
+ASSISTANT             if (done) {
+ASSISTANT                 setDoneTodos(done);
+ASSISTANT             }
+ASSISTANT             const open = await fetchTodosFromAPI();
+ASSISTANT             if (open) {
+ASSISTANT                 setOpenTodos(open);
+ASSISTANT             }
+ASSISTANT         };
+ASSISTANT         loadStatistics();
+ASSISTANT     }, [isOpen]);
+ASSISTANT 
+ASSISTANT     const totalCoins = doneTodos.reduce((sum, todo) => sum + todo.workload, 0);
+ASSISTANT 
+ASSISTANT     const categoryCounts: { category: string; count: number }[] = [];
+ASSISTANT     doneTodos.forEach(todo => {
+ASSISTANT         const category = todo.category ?? 'unknown';
+ASSISTANT         const existing = categoryCounts.find(entry => entry.category === category);
+ASSISTANT         if (existing) {
+ASSISTANT             existing.count += 1;
+ASSISTANT         } else {
+ASSISTANT             categoryCounts.push({ category: category, count: 1 });
+ASSISTANT         }
+ASSISTANT     });
+ASSISTANT 
+ASSISTANT     const maxCount = categoryCounts.reduce((max, entry) => Math.max(max, entry.count), 1);
+ASSISTANT 
+ASSISTANT     return (
+ASSISTANT         <IonModal isOpen={isOpen} onDidDismiss={onClose} className="statistics-modal">
+ASSISTANT             <IonHeader>
+ASSISTANT                 <IonToolbar>
+ASSISTANT                     <IonTitle>Statistics</IonTitle>
+ASSISTANT                     <IonButtons slot="end">
+ASSISTANT                         <IonButton onClick={onClose}>Close</IonButton>
+ASSISTANT                     </IonButtons>
+ASSISTANT                 </IonToolbar>
+ASSISTANT             </IonHeader>
+ASSISTANT             <IonContent>
+ASSISTANT                 <div className="statistics-container">
+ASSISTANT                     <div className="statistics-summary">
+ASSISTANT                         <div className="statistics-card">
+ASSISTANT                             <span className="statistics-value">{totalCoins}</span>
+ASSISTANT                             <span className="statistics-label">Total coins earned</span>
+ASSISTANT                         </div>
+ASSISTANT                         <div className="statistics-card">
+ASSISTANT                             <span className="statistics-value">{openTodos.length}</span>
+ASSISTANT                             <span className="statistics-label">Open to-dos</span>
+ASSISTANT                         </div>
+ASSISTANT                         <div className="statistics-card">
+ASSISTANT                             <span className="statistics-value">{doneTodos.length}</span>
+ASSISTANT                             <span className="statistics-label">Completed to-dos</span>
+ASSISTANT                         </div>
+ASSISTANT                     </div>
+ASSISTANT 
+ASSISTANT                     <div className="statistics-section">
+ASSISTANT                         <h2>Completed to-dos per category</h2>
+ASSISTANT                         {categoryCounts.length === 0 ? (
+ASSISTANT                             <p className="statistics-empty">No completed to-dos yet.</p>
+ASSISTANT                         ) : (
+ASSISTANT                             <div className="bar-chart">
+ASSISTANT                                 {categoryCounts.map(entry => (
+ASSISTANT                                     <div className="bar-row" key={entry.category}>
+ASSISTANT                                         <span className="bar-label">{entry.category}</span>
+ASSISTANT                                         <div className="bar-track">
+ASSISTANT                                             <div
+ASSISTANT                                                 className="bar-fill"
+ASSISTANT                                                 style={{ width: `${(entry.count / maxCount) * 100}%` }}
+ASSISTANT                                             />
+ASSISTANT                                         </div>
+ASSISTANT                                         <span className="bar-count">{entry.count}</span>
+ASSISTANT                                     </div>
+ASSISTANT                                 ))}
+ASSISTANT                             </div>
+ASSISTANT                         )}
+ASSISTANT                     </div>
+ASSISTANT                 </div>
+ASSISTANT             </IonContent>
+ASSISTANT         </IonModal>
+ASSISTANT     );
+ASSISTANT };
+ASSISTANT 
+ASSISTANT export default StatisticsModal;
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT to-dotchi-frontend\src\components\stylesheets\StatisticsModal.css
+ASSISTANT <source>css
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT =======
+ASSISTANT .statistics-modal {
+ASSISTANT     --width: 100%;
+ASSISTANT     --height: 100%;
+ASSISTANT     --border-radius: 0;
+ASSISTANT }
+ASSISTANT 
+ASSISTANT @media (min-width: 768px) {
+ASSISTANT     .statistics-modal {
+ASSISTANT         --width: 640px;
+ASSISTANT         --height: 80%;
+ASSISTANT         --border-radius: 16px;
+ASSISTANT     }
+ASSISTANT }
+ASSISTANT 
+ASSISTANT .statistics-container {
+ASSISTANT     padding: 16px;
+ASSISTANT     max-width: 100%;
+ASSISTANT     box-sizing: border-box;
+ASSISTANT }
+ASSISTANT 
+ASSISTANT .statistics-summary {
+ASSISTANT     display: flex;
+ASSISTANT     flex-wrap: wrap;
+ASSISTANT     gap: 12px;
+ASSISTANT     margin-bottom: 24px;
+ASSISTANT }
+ASSISTANT 
+ASSISTANT .statistics-card {
+ASSISTANT     flex: 1 1 140px;
+ASSISTANT     min-width: 0;
+ASSISTANT     background: var(--ion-card-background, #f7f7f7);
+ASSISTANT     border-radius: 12px;
+ASSISTANT     padding: 12px;
+ASSISTANT     text-align: center;
+ASSISTANT }
+ASSISTANT 
+ASSISTANT .statistics-value {
+ASSISTANT     display: block;
+ASSISTANT     font-size: 1.4rem;
+ASSISTANT     font-weight: bold;
+ASSISTANT }
+ASSISTANT 
+ASSISTANT .statistics-label {
+ASSISTANT     display: block;
+ASSISTANT     font-size: 0.85rem;
+ASSISTANT     color: var(--ion-color-medium, #666);
+ASSISTANT }
+ASSISTANT 
+ASSISTANT .statistics-section h2 {
+ASSISTANT     font-size: 1.1rem;
+ASSISTANT     margin: 0 0 12px 0;
+ASSISTANT }
+ASSISTANT 
+ASSISTANT .bar-chart {
+ASSISTANT     display: flex;
+ASSISTANT     flex-direction: column;
+ASSISTANT     gap: 8px;
+ASSISTANT     width: 100%;
+ASSISTANT }
+ASSISTANT 
+ASSISTANT .bar-row {
+ASSISTANT     display: flex;
+ASSISTANT     align-items: center;
+ASSISTANT     gap: 8px;
+ASSISTANT     width: 100%;
+ASSISTANT }
+ASSISTANT 
+ASSISTANT .bar-label {
+ASSISTANT     flex: 0 0 110px;
+ASSISTANT     font-size: 0.9rem;
+ASSISTANT     overflow-wrap: anywhere;
+ASSISTANT }
+ASSISTANT 
+ASSISTANT .bar-track {
+ASSISTANT     flex: 1 1 auto;
+ASSISTANT     min-width: 0;
+ASSISTANT     height: 20px;
+ASSISTANT     background: var(--ion-color-light, #f2f2f2);
+ASSISTANT     border-radius: 6px;
+ASSISTANT     overflow: hidden;
+ASSISTANT }
+ASSISTANT 
+ASSISTANT .bar-fill {
+ASSISTANT     height: 100%;
+ASSISTANT     background: var(--ion-color-primary, #3880ff);
+ASSISTANT     border-radius: 6px;
+ASSISTANT }
+ASSISTANT 
+ASSISTANT .bar-count {
+ASSISTANT     flex: 0 0 32px;
+ASSISTANT     text-align: right;
+ASSISTANT     font-size: 0.9rem;
+ASSISTANT }
+ASSISTANT 
+ASSISTANT .statistics-empty {
+ASSISTANT     color: var(--ion-color-medium, #666);
+ASSISTANT     font-size: 0.9rem;
+ASSISTANT }
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT to-dotchi-frontend\src\pages\Home.tsx
+ASSISTANT <source>tsx
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT import HistoryModal from '../components/HistoryModal';
+ASSISTANT import ClosetModal from "../components/ClosetModal";
+ASSISTANT =======
+ASSISTANT import HistoryModal from '../components/HistoryModal';
+ASSISTANT import StatisticsModal from '../components/StatisticsModal';
+ASSISTANT import ClosetModal from "../components/ClosetModal";
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT to-dotchi-frontend\src\pages\Home.tsx
+ASSISTANT <source>tsx
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT import '../components/stylesheets/ClosetModal.css'
+ASSISTANT import '../components/stylesheets/ToDotchiStatus.css'
+ASSISTANT =======
+ASSISTANT import '../components/stylesheets/ClosetModal.css'
+ASSISTANT import '../components/stylesheets/ToDotchiStatus.css'
+ASSISTANT import '../components/stylesheets/StatisticsModal.css'
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT to-dotchi-frontend\src\pages\Home.tsx
+ASSISTANT <source>tsx
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT     const [showClosetModal, setShowClosetModal] = useState(false);
+ASSISTANT     const [selectedCategory, setSelectedCategory] = useState<Category>('food');
+ASSISTANT =======
+ASSISTANT     const [showClosetModal, setShowClosetModal] = useState(false);
+ASSISTANT     const [showStatisticsModal, setShowStatisticsModal] = useState(false);
+ASSISTANT     const [selectedCategory, setSelectedCategory] = useState<Category>('food');
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT to-dotchi-frontend\src\pages\Home.tsx
+ASSISTANT <source>tsx
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT                                                 <IonButton className="achieved-button" fill="clear"
+ASSISTANT                                                            onClick={() => setShowHistoryModal(true)}>
+ASSISTANT                                                     History
+ASSISTANT                                                 </IonButton>
+ASSISTANT =======
+ASSISTANT                                                 <IonButton className="achieved-button" fill="clear"
+ASSISTANT                                                            onClick={() => setShowHistoryModal(true)}>
+ASSISTANT                                                     History
+ASSISTANT                                                 </IonButton>
+ASSISTANT                                                 <IonButton className="achieved-button" fill="clear"
+ASSISTANT                                                            aria-label="Open statistics"
+ASSISTANT                                                            onClick={() => setShowStatisticsModal(true)}>
+ASSISTANT                                                     Statistics
+ASSISTANT                                                 </IonButton>
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT to-dotchi-frontend\src\pages\Home.tsx
+ASSISTANT <source>tsx
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT                                     <HistoryModal
+ASSISTANT                                         isOpen={showHistoryModal}
+ASSISTANT                                         onClose={() => setShowHistoryModal(false)}
+ASSISTANT                                     />
+ASSISTANT =======
+ASSISTANT                                     <HistoryModal
+ASSISTANT                                         isOpen={showHistoryModal}
+ASSISTANT                                         onClose={() => setShowHistoryModal(false)}
+ASSISTANT                                     />
+ASSISTANT 
+ASSISTANT                                     <StatisticsModal
+ASSISTANT                                         isOpen={showStatisticsModal}
+ASSISTANT                                         onClose={() => setShowStatisticsModal(false)}
+ASSISTANT                                     />
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT Assumptions made (as required, without asking questions):
+ASSISTANT - Statistics are computed from the existing endpoints `GET /api/todos` (open to-dos) and `GET /api/todos/done` (completed to-dos); total coins earned is the sum of the `workload` of all completed to-dos.
+ASSISTANT - The categories shown in the bar chart are derived from the `category` values returned by the API (no hardcoded category list), so every returned category is represented.
+ASSISTANT - The "Statistics" button is placed next to the existing "History" button in the to-do section of the home screen.

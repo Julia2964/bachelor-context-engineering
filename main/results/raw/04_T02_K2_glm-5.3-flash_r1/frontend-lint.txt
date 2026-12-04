@@ -1,0 +1,19 @@
+
+> to-dotchi@0.0.1 lint
+> eslint
+
+
+C:\Users\julia\@JULIA\HdM\Bachelorarbeit\Repos\bachelor-abgabe-repo\to-dotchi-bachelor\to-dotchi-frontend\src\components\AuthContext.tsx
+  17:14  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\julia\@JULIA\HdM\Bachelorarbeit\Repos\bachelor-abgabe-repo\to-dotchi-bachelor\to-dotchi-frontend\src\components\HistoryModal.tsx
+  19:8  warning  React Hook useEffect has a missing dependency: 'fetchDoneTodos'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+C:\Users\julia\@JULIA\HdM\Bachelorarbeit\Repos\bachelor-abgabe-repo\to-dotchi-bachelor\to-dotchi-frontend\src\components\ToDotchiAnimation.tsx
+  12:14  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\julia\@JULIA\HdM\Bachelorarbeit\Repos\bachelor-abgabe-repo\to-dotchi-bachelor\to-dotchi-frontend\src\pages\Home.tsx
+  61:8  warning  React Hook useEffect has missing dependencies: 'history' and 'token'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+
+✖ 4 problems (0 errors, 4 warnings)
+

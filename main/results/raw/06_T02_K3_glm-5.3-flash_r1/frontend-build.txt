@@ -1,0 +1,42 @@
+
+> to-dotchi@0.0.1 build
+> tsc && vite build
+
+[36mvite v5.2.14 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 283 modules transformed.
+Browserslist: browsers data (caniuse-lite) is 20 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[36massets/status-tap-legacy-CdtSwRMz.js      [39m[1m[2m    0.60 kB[22m[1m[22m[2m │ gzip:   0.40 kB[22m
+[2mdist/[22m[36massets/swipe-back-legacy-DTlbQjWn.js      [39m[1m[2m    0.78 kB[22m[1m[22m[2m │ gzip:   0.52 kB[22m
+[2mdist/[22m[36massets/md.transition-legacy-CYpR52a1.js   [39m[1m[2m    1.13 kB[22m[1m[22m[2m │ gzip:   0.62 kB[22m
+[2mdist/[22m[36massets/index9-legacy-CK-tGAue.js          [39m[1m[2m    1.74 kB[22m[1m[22m[2m │ gzip:   0.87 kB[22m
+[2mdist/[22m[36massets/input-shims-legacy-BHe2E1-A.js     [39m[1m[2m    4.73 kB[22m[1m[22m[2m │ gzip:   2.08 kB[22m
+[2mdist/[22m[36massets/ios.transition-legacy-C1vhwm3s.js  [39m[1m[2m   10.64 kB[22m[1m[22m[2m │ gzip:   3.04 kB[22m
+[2mdist/[22m[36massets/polyfills-legacy-O-rajwgN.js       [39m[1m[2m   53.18 kB[22m[1m[22m[2m │ gzip:  21.44 kB[22m
+[2mdist/[22m[36massets/index-legacy-rNDHujaJ.js           [39m[1m[33m1,116.54 kB[39m[22m[2m │ gzip: 255.36 kB[22m
+[33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[2mdist/[22m[32mindex.html                            [39m[1m[2m    2.36 kB[22m[1m[22m[2m │ gzip:   1.04 kB[22m
+[2mdist/[22m[32massets/background_pixel-ilzlUQDK.png  [39m[1m[2m  326.06 kB[22m[1m[22m
+[2mdist/[22m[32massets/shop-CKZyp6V7.png              [39m[1m[2m3,852.59 kB[22m[1m[22m
+[2mdist/[22m[35massets/index-CVHYVq0R.css             [39m[1m[2m   46.26 kB[22m[1m[22m[2m │ gzip:   8.97 kB[22m
+[2mdist/[22m[36massets/status-tap-CBHUyvgQ.js         [39m[1m[2m    0.48 kB[22m[1m[22m[2m │ gzip:   0.34 kB[22m
+[2mdist/[22m[36massets/swipe-back-Bg73vxKK.js         [39m[1m[2m    0.68 kB[22m[1m[22m[2m │ gzip:   0.48 kB[22m
+[2mdist/[22m[36massets/md.transition-Cj7XHXLe.js      [39m[1m[2m    1.07 kB[22m[1m[22m[2m │ gzip:   0.57 kB[22m
+[2mdist/[22m[36massets/index9-OawEVqoE.js             [39m[1m[2m    1.63 kB[22m[1m[22m[2m │ gzip:   0.84 kB[22m
+[2mdist/[22m[36massets/input-shims-BnbCuVLB.js        [39m[1m[2m    4.82 kB[22m[1m[22m[2m │ gzip:   2.07 kB[22m
+[2mdist/[22m[36massets/ios.transition-BGe0NVDc.js     [39m[1m[2m   11.21 kB[22m[1m[22m[2m │ gzip:   3.10 kB[22m
+[2mdist/[22m[36massets/index-yXBd1AkJ.js              [39m[1m[33m1,095.15 kB[39m[22m[2m │ gzip: 257.56 kB[22m
+[33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 34.09s[39m

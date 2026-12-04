@@ -1,0 +1,1 @@
+a90dcd0 feat: add statistics modal with category bar chart and coin totals

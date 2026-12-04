@@ -217,7 +217,8 @@ for row in "${ROWS[@]}"; do
   # --- 1. Agent run --------------------------------------------------------
   if ! git -C "$TODOTCHI" checkout -q -b "$BRANCH" baseline; then
     log "Run $RUN_ID: could not create branch $BRANCH, skipped"; continue
-  fi  date -Iseconds > "$OUT/start.txt"
+  fi
+  date -Iseconds > "$OUT/start.txt"
   ( cd "$TODOTCHI" && timeout "$AIDER_TIMEOUT" "${AIDER_CMD[@]}" < /dev/null ) > "$OUT/console.txt" 2>&1
   echo $? > "$OUT/aider.exit"
   date -Iseconds > "$OUT/end.txt"

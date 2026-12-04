@@ -1,0 +1,108 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [app internal] load build definition from Dockerfile
+#1 transferring dockerfile: 789B 0.1s done
+#1 DONE 0.2s
+
+#2 [app internal] load metadata for docker.io/library/maven:3.9-eclipse-temurin-17
+#2 ...
+
+#3 [app internal] load metadata for docker.io/library/eclipse-temurin:17-jre
+#3 DONE 1.4s
+
+#2 [app internal] load metadata for docker.io/library/maven:3.9-eclipse-temurin-17
+#2 DONE 1.5s
+
+#4 [app internal] load metadata for docker.io/library/node:20
+#4 DONE 1.5s
+
+#5 [app internal] load .dockerignore
+#5 transferring context: 2B 0.0s done
+#5 DONE 0.1s
+
+#6 [app internal] load build context
+#6 DONE 0.0s
+
+#7 [app frontend-builder 1/4] FROM docker.io/library/node:20@sha256:8f693eaa7e0a8e71560c9a82b55fd54c2ae920a2ba5d2cde28bac7d1c01c9ba5
+#7 resolve docker.io/library/node:20@sha256:8f693eaa7e0a8e71560c9a82b55fd54c2ae920a2ba5d2cde28bac7d1c01c9ba5
+#7 resolve docker.io/library/node:20@sha256:8f693eaa7e0a8e71560c9a82b55fd54c2ae920a2ba5d2cde28bac7d1c01c9ba5 0.2s done
+#7 DONE 0.2s
+
+#8 [app stage-3 1/3] FROM docker.io/library/eclipse-temurin:17-jre@sha256:d5ba8a33c5ed157816c148ec3010926438430d197cd435324c9ef17fd86df75f
+#8 resolve docker.io/library/eclipse-temurin:17-jre@sha256:d5ba8a33c5ed157816c148ec3010926438430d197cd435324c9ef17fd86df75f 0.2s done
+#8 DONE 0.2s
+
+#9 [app backend-builder 1/4] FROM docker.io/library/maven:3.9-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584
+#9 resolve docker.io/library/maven:3.9-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584 0.2s done
+#9 DONE 0.2s
+
+#6 [app internal] load build context
+#6 transferring context: 32.00MB 4.8s
+#6 transferring context: 83.94MB 9.9s
+#6 transferring context: 109.25MB 14.9s
+#6 transferring context: 118.69MB 20.0s
+#6 transferring context: 168.62MB 25.0s
+#6 transferring context: 172.12MB 30.0s
+#6 transferring context: 176.43MB 35.1s
+#6 transferring context: 206.50MB 40.1s
+#6 transferring context: 242.44MB 45.2s
+#6 transferring context: 281.80MB 50.3s
+#6 transferring context: 316.14MB 52.9s done
+#6 DONE 53.2s
+
+#10 [app frontend-builder 2/4] WORKDIR /app
+#10 CACHED
+
+#11 [app frontend-builder 3/4] COPY to-dotchi-frontend/ ./
+#11 CACHED
+
+#12 [app frontend-builder 4/4] RUN npm ci && npm run build
+#12 CACHED
+
+#13 [app stage-3 2/3] WORKDIR /app
+#13 CACHED
+
+#14 [app backend-builder 2/4] WORKDIR /build
+#14 CACHED
+
+#15 [app backend-builder 3/4] COPY pom.xml ./
+#15 CACHED
+
+#16 [app backend-builder 4/4] COPY to-dotchi-backend/ ./to-dotchi-backend/
+#16 CACHED
+
+#17 [app jar-builder 1/2] COPY --from=frontend-builder /app/dist/ ./to-dotchi-backend/src/main/resources/static
+#17 CACHED
+
+#18 [app jar-builder 2/2] RUN mvn -f to-dotchi-backend/pom.xml clean package -DskipTests
+#18 CACHED
+
+#19 [app stage-3 3/3] COPY --from=jar-builder /build/to-dotchi-backend/target/*.jar app.jar
+#19 CACHED
+
+#20 [app] exporting to image
+#20 exporting layers done
+#20 exporting manifest sha256:10a08fff491413de4cac4d711a31d1b626ae2e11e32d39c47d882fe038f1f923 done
+#20 exporting config sha256:1d9569376f3b8dea393f4c4fe32d7283470cb58ee2cb20763b0b269b22f88eb3 done
+#20 exporting attestation manifest sha256:7f8b2ebdf9406d8fc7de2ca2060779100fd40ecc804dc6cf3c9cd28c0c8fc28f 0.1s done
+#20 exporting manifest list sha256:7e0d3c0069811ffed16933874db757263273b0efaf7a342b03184bc5280962fc
+#20 exporting manifest list sha256:7e0d3c0069811ffed16933874db757263273b0efaf7a342b03184bc5280962fc 0.0s done
+#20 naming to docker.io/library/to-dotchi-bachelor-app:latest 0.0s done
+#20 unpacking to docker.io/library/to-dotchi-bachelor-app:latest
+#20 unpacking to docker.io/library/to-dotchi-bachelor-app:latest 0.7s done
+#20 DONE 0.9s
+
+#21 [app] resolving provenance for metadata file
+#21 DONE 0.0s
+ Network to-dotchi-bachelor_default  Creating
+ Network to-dotchi-bachelor_default  Created
+ Volume "to-dotchi-bachelor_postgres_data"  Creating
+ Volume "to-dotchi-bachelor_postgres_data"  Created
+ Container to-dotchi-bachelor-db-1  Creating
+ Container to-dotchi-bachelor-db-1  Created
+ Container to-dotchi-bachelor-app-1  Creating
+ Container to-dotchi-bachelor-app-1  Created
+ Container to-dotchi-bachelor-db-1  Starting
+ Container to-dotchi-bachelor-db-1  Started
+ Container to-dotchi-bachelor-app-1  Starting
+ Container to-dotchi-bachelor-app-1  Started
