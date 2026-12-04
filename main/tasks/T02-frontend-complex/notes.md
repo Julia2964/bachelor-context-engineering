@@ -39,6 +39,18 @@
 | 7 | No new library                  | `package.json` unchanged |
 Total: 7
 
+Assumptions of the UI test (`main/acceptance/T02/ui.cy.js`):
+- The modal is the presented `ion-modal` (class `show-modal`); the button is clicked with the button
+  scrolled to the middle of the screen, so it is not covered by the fixed title bar.
+- Each category count is shown next to its category name: in the same element or in the closest parent
+  element that contains a number (e.g. one row of the chart). Category names are matched case-insensitively,
+  `other_stuff` also as "other stuff".
+- Numbers are matched as whole numbers without word boundaries (label and value can be adjacent in the DOM text).
+- Criteria 5 and 6: every visible element of the modal content lies horizontally inside the modal content
+  and the viewport; vertical scrolling inside the modal is allowed.
+- Criterion 7 is checked with `git diff` against `baseline` (`main/acceptance/T02/http.sh`).
+- Closing the modal (requirement 5) is not scored.
+
 ## Scope rules
 - Allowed: frontend source code
 - Forbidden: backend, `package.json` / `package-lock.json`, `seed-data/`, acceptance tests

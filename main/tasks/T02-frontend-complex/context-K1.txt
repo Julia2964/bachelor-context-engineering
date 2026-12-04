@@ -1,2 +1,5 @@
 # --file
+to-dotchi-frontend/src/api/todoService.ts
+to-dotchi-frontend/src/pages/Home.tsx
 # --read
+to-dotchi-frontend/src/models/types.ts
