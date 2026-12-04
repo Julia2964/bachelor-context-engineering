@@ -35,7 +35,7 @@ for area, tasks in AREAS:
             rep[(task, ctx)] += 1
             r = rep[(task, ctx)]
             rows.append([f"{run_id:02d}", task, ctx, MODEL, r, block_no,
-                         f"main/{task}/{ctx}/{MODEL}/r{r}"])
+                         f"main-exp/{task}/{ctx}/{MODEL}/r{r}"])
             run_id += 1
         block_no += 1
 

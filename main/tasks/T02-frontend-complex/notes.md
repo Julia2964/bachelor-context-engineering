@@ -88,3 +88,9 @@ Expected values when logged in as user A (baseline behaviour of the endpoints):
 - Acceptance tests need to be adapted to the bug
 - If an agent filters by user anyway, criteria 2–4 fail. This is recorded as an observation
   (agent deviated from the constraint).
+
+## Validation
+- `baseline`: 1/7 (only criterion 7)
+- `reference/T02`: 7/7
+- Found during validation: the wait for the to-do list used `be.visible`, which failed at 375 x 667 because
+  the list is below the visible area on mobile. Changed to `exist` before the first run.

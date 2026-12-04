@@ -103,6 +103,8 @@ It is the same for all tasks and is not changed after it was committed
   first run of that area (see "Reference solutions and acceptance tests"). Once the tests of a task have
   been validated, they are not changed. Changes to shared scripts must not change the results of task areas
   that have already been run.
+- Branch prefix: `pilot` for the pilot, `main-exp` for the main experiment
+    (a prefix `main/` is not possible, because the branch `main` exists in `to-dotchi-bachelor`).
 
 ## Reference solutions and acceptance tests
 

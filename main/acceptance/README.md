@@ -93,7 +93,7 @@ If a criterion fails on the reference solution, either the test or the reference
 | Task | Expected on `baseline` | Passing on `baseline` | Expected on reference |
 |---|------------------------|-----------------------|---|
 | T01 | 1/4                    | C3                    | 4/4 |
-| T02 | …/7                    | …                     | 7/7 |
+| T02 | 1/7                    | C7                    | 7/7 |
 | T03 | …/6                    | …                     | 6/6 |
 | T04 | …/12                   | …                     | 12/12 |
 | T05 | …/4                    | …                     | 4/4 |
