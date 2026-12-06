@@ -94,3 +94,10 @@ Expected values when logged in as user A (baseline behaviour of the endpoints):
 - `reference/T02`: 7/7
 - Found during validation: the wait for the to-do list used `be.visible`, which failed at 375 x 667 because
   the list is below the visible area on mobile. Changed to `exist` before the first run.
+- Found in run block 1: all agents built the button as `IonButton`. Ionic copies its aria-label to the
+    native button in the shadow DOM, so the selector matched 2 elements and the click failed; criteria 1–6
+    failed although the solutions were correct. The test now clicks the element in the light DOM.
+    Re-validated against baseline (1/7), reference/T02 (7/7) and run 04; runs 02, 04, 06 and 09 were rescored.
+    Previous results are kept in `main/results/raw/<run>/acceptance-v1/`.
+- Run 02 (timeout): the model's first response stopped while writing `StatisticsModal.tsx` and the run
+  hit the 15 min limit. Counted as failed (rule for timeouts), no infrastructure error.

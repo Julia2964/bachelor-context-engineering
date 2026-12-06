@@ -9,9 +9,20 @@
 // - each category count is shown next to its category name: in the same element or in the
 //   closest parent element that contains a number (e.g. one row of the chart)
 // - numbers are matched without word boundaries (labels and values can be adjacent in the DOM text)
+// - the button can be a plain <button> or an IonButton. Ionic copies the aria-label of an IonButton
+//   to the native button in its shadow DOM, so the selector matches 2 elements. The element in the
+//   light DOM (the IonButton itself) is clicked (found in run block 1, see notes.md).
 
 const OPEN_BUTTON = '[aria-label="Open statistics"]';
 const MODAL = 'ion-modal.show-modal';
+
+// The "Open statistics" button: prefer the element in the light DOM (plain <button> or the
+// IonButton host), ignore the copy of the aria-label inside an IonButton's shadow DOM.
+const openButton = () =>
+    cy.get(OPEN_BUTTON).then(($els) => {
+        const light = $els.filter((_, el) => el.getRootNode() === el.ownerDocument);
+        return light.length ? light.first() : $els.first();
+    });
 
 const CATEGORIES = [
     { name: 'studying', pattern: /studying/i, count: 3 },
@@ -48,7 +59,7 @@ const openStatistics = (width, height) => {
     cy.visit('/home');
     cy.contains('.todo-list', 'Staubsaugen').should('exist'); // data loaded
     // scroll the button to the middle, so it is not covered by the fixed title bar (pilot P03)
-    cy.get(OPEN_BUTTON).click({ scrollBehavior: 'center' });
+    openButton().click({ scrollBehavior: 'center' });
     cy.get(MODAL).should('be.visible');
     // values loaded
     cy.get(MODAL).should(($modal) => {
@@ -88,7 +99,7 @@ describe('T02 acceptance', () => {
         cy.viewport(1280, 800);
         cy.visit('/home');
         cy.contains('.todo-list', 'Staubsaugen').should('exist');
-        cy.get(OPEN_BUTTON).click({ scrollBehavior: 'center' });
+        openButton().click({ scrollBehavior: 'center' });
         cy.get(MODAL).should('be.visible');
     });
 

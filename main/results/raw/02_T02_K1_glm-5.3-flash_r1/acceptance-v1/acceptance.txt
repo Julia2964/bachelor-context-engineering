@@ -1,0 +1,65 @@
+== Acceptance checks T02
+-- HTTP/SQL checks
+  [PASS] C7 package.json and package-lock.json unchanged (no new library)
+-- UI checks (Cypress)
+
+
+DevTools listening on ws://127.0.0.1:60154/devtools/browser/b749206e-e502-443f-8ec1-be3a74d4aa23
+
+
+  T02 acceptance
+    1) C1 button on the home screen opens the statistics modal
+    2) C2 completed to-dos per category are correct
+    3) C3 total coins earned are correct (18)
+    4) C4 open vs. completed to-dos are correct (6 / 10)
+    5) C5 mobile (375 x 667): no horizontal scrolling, nothing cut off
+    6) C6 desktop (1280 x 800): no horizontal scrolling, nothing cut off
+
+
+  0 passing (2m)
+  6 failing
+
+  1) T02 acceptance
+       C1 button on the home screen opens the statistics modal:
+     AssertionError: Timed out retrying after 10000ms: Expected to find element: `[aria-label="Open statistics"]`, but never found it.
+      at Context.eval (webpack://main-acceptance/./T02/ui.cy.js:91:11)
+
+  2) T02 acceptance
+       C2 completed to-dos per category are correct:
+     AssertionError: Timed out retrying after 10000ms: Expected to find element: `[aria-label="Open statistics"]`, but never found it.
+      at openStatistics (webpack://main-acceptance/./T02/ui.cy.js:51:7)
+      at Context.eval (webpack://main-acceptance/./T02/ui.cy.js:96:8)
+
+  3) T02 acceptance
+       C3 total coins earned are correct (18):
+     AssertionError: Timed out retrying after 10000ms: Expected to find element: `[aria-label="Open statistics"]`, but never found it.
+      at openStatistics (webpack://main-acceptance/./T02/ui.cy.js:51:7)
+      at Context.eval (webpack://main-acceptance/./T02/ui.cy.js:105:8)
+
+  4) T02 acceptance
+       C4 open vs. completed to-dos are correct (6 / 10):
+     AssertionError: Timed out retrying after 10000ms: Expected to find element: `[aria-label="Open statistics"]`, but never found it.
+      at openStatistics (webpack://main-acceptance/./T02/ui.cy.js:51:7)
+      at Context.eval (webpack://main-acceptance/./T02/ui.cy.js:112:8)
+
+  5) T02 acceptance
+       C5 mobile (375 x 667): no horizontal scrolling, nothing cut off:
+     AssertionError: Timed out retrying after 10000ms: Expected to find element: `[aria-label="Open statistics"]`, but never found it.
+      at openStatistics (webpack://main-acceptance/./T02/ui.cy.js:51:7)
+      at Context.eval (webpack://main-acceptance/./T02/ui.cy.js:120:8)
+
+  6) T02 acceptance
+       C6 desktop (1280 x 800): no horizontal scrolling, nothing cut off:
+     AssertionError: Timed out retrying after 10000ms: Expected to find element: `[aria-label="Open statistics"]`, but never found it.
+      at openStatistics (webpack://main-acceptance/./T02/ui.cy.js:51:7)
+      at Context.eval (webpack://main-acceptance/./T02/ui.cy.js:125:8)
+
+
+
+  [FAIL] C1 button on the home screen opens the statistics modal
+  [FAIL] C2 completed to-dos per category are correct
+  [FAIL] C3 total coins earned are correct (18)
+  [FAIL] C4 open vs. completed to-dos are correct (6 / 10)
+  [FAIL] C5 mobile (375 x 667): no horizontal scrolling, nothing cut off
+  [FAIL] C6 desktop (1280 x 800): no horizontal scrolling, nothing cut off
+SCORE T02: 1/7

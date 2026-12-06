@@ -135,6 +135,11 @@ every test is validated before the first run of its task.
 Results: `main/results/baseline-check/<task>/` and `main/results/reference-check/<task>/`,
 summary in `main/acceptance/README.md`.
 
+- Exception: if a test turns out to score correct solutions as failed after runs have been made,
+  the test is fixed, validated again (baseline, reference solution and an affected run) and all runs of
+  that task are rescored from their branches. The agent runs themselves are not repeated, because the
+  agent never sees the tests. Previous results are kept (`acceptance-v1/`). Happened once: T02 in block 1.
+
 ## Preliminary study (pilot)
 
 - 3 tasks (P01 FE-S, P02 BE-S, P03 CO-C) × 3 models × 2 repetitions = 18 runs
