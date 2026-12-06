@@ -1,0 +1,51 @@
+app-1  | 
+app-1  |   .   ____          _            __ _ _
+app-1  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+app-1  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+app-1  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+app-1  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+app-1  |  =========|_|==============|___/=/_/_/_/
+app-1  |  :: Spring Boot ::                (v2.5.5)
+app-1  | 
+app-1  | 2026-12-06 22:16:33.561  INFO 1 --- [           main] com.todotchi.backend.DemoApplication     : Starting DemoApplication v0.0.1-SNAPSHOT using Java 17.0.21.1 on 4041f5810d0e with PID 1 (/app/app.jar started by root in /app)
+app-1  | 2026-12-06 22:16:33.567  INFO 1 --- [           main] com.todotchi.backend.DemoApplication     : No active profile set, falling back to default profiles: default
+app-1  | 2026-12-06 22:16:34.931  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+app-1  | 2026-12-06 22:16:35.074  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 125 ms. Found 5 JPA repository interfaces.
+app-1  | 2026-12-06 22:16:36.121  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+app-1  | 2026-12-06 22:16:36.142  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+app-1  | 2026-12-06 22:16:36.143  INFO 1 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.53]
+app-1  | 2026-12-06 22:16:36.232  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+app-1  | 2026-12-06 22:16:36.232  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2531 ms
+app-1  | 2026-12-06 22:16:36.582  INFO 1 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+app-1  | 2026-12-06 22:16:36.712  INFO 1 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 5.4.32.Final
+app-1  | 2026-12-06 22:16:36.974  INFO 1 --- [           main] o.hibernate.annotations.common.Version   : HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+app-1  | 2026-12-06 22:16:37.163  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+app-1  | 2026-12-06 22:16:37.627  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+app-1  | 2026-12-06 22:16:37.725  INFO 1 --- [           main] org.hibernate.dialect.Dialect            : HHH000400: Using dialect: org.hibernate.dialect.PostgreSQL10Dialect
+app-1  | 2026-12-06 22:16:39.950  WARN 1 --- [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Warning Code: 0, SQLState: 00000
+app-1  | 2026-12-06 22:16:39.951  WARN 1 --- [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : constraint "uk_m93yt13m0ygub63ig996dudgo" of relation "account" does not exist, skipping
+app-1  | 2026-12-06 22:16:40.006  INFO 1 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+app-1  | 2026-12-06 22:16:40.030  INFO 1 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+app-1  | 2026-12-06 22:16:41.810  INFO 1 --- [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+app-1  | 
+app-1  | Using generated security password: 01f109a5-5e0a-415a-b288-747bb4004310
+app-1  | 
+app-1  | 2026-12-06 22:16:42.185  WARN 1 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+app-1  | 2026-12-06 22:16:42.530  INFO 1 --- [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+app-1  | 2026-12-06 22:16:42.756  INFO 1 --- [           main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@53a7a60c, org.springframework.security.web.context.SecurityContextPersistenceFilter@55d58825, org.springframework.security.web.header.HeaderWriterFilter@2d64160c, org.springframework.web.filter.CorsFilter@28bdbe88, org.springframework.security.web.authentication.logout.LogoutFilter@31dfc6f5, com.todotchi.backend.security.JwtAuthenticationFilter@43045f9f, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@29a98d9f, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@544e8149, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@6a87026, org.springframework.security.web.session.SessionManagementFilter@15c4af7a, org.springframework.security.web.access.ExceptionTranslationFilter@6cd3ad8a, org.springframework.security.web.access.intercept.AuthorizationFilter@43fda8d9]
+app-1  | 2026-12-06 22:16:43.367  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+app-1  | 2026-12-06 22:16:43.396  INFO 1 --- [           main] com.todotchi.backend.DemoApplication     : Started DemoApplication in 11.328 seconds (JVM running for 14.022)
+app-1  | 2026-12-06 22:16:43.745  INFO 1 --- [           main] c.t.backend.initializer.DataInitializer  : shop data initialized.
+app-1  | 2026-12-06 22:17:53.546  INFO 1 --- [nio-8080-exec-4] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+app-1  | 2026-12-06 22:17:53.546  INFO 1 --- [nio-8080-exec-4] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+app-1  | 2026-12-06 22:17:53.548  INFO 1 --- [nio-8080-exec-4] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+app-1  | 2026-12-06 22:17:59.046  INFO 1 --- [nio-8080-exec-1] c.t.backend.service.AccountService       : test values for 'testuser@example.com' set.
+app-1  | 2026-12-06 22:17:59.409  INFO 1 --- [nio-8080-exec-2] c.t.b.controller.ToDotchiController      : Received Account ID: 1
+app-1  | 2026-12-06 22:18:02.497  INFO 1 --- [nio-8080-exec-8] c.t.b.controller.ToDotchiController      : Received Account ID: 1
+app-1  | 2026-12-06 22:18:03.363  INFO 1 --- [nio-8080-exec-4] c.t.b.controller.ToDotchiController      : Received Account ID: 1
+app-1  | 2026-12-06 22:18:04.279  INFO 1 --- [nio-8080-exec-9] c.t.b.controller.ToDotchiController      : Received Account ID: 1
+app-1  | 2026-12-06 22:18:04.909  INFO 1 --- [nio-8080-exec-3] c.t.b.controller.ToDotchiController      : Received Account ID: 1
+app-1  | 2026-12-06 22:18:07.379  INFO 1 --- [nio-8080-exec-4] c.t.b.controller.ToDotchiController      : Received Account ID: 1
+app-1  | 2026-12-06 22:18:08.335  INFO 1 --- [nio-8080-exec-3] c.t.b.controller.ToDotchiController      : Received Account ID: 1
+app-1  | 2026-12-06 22:18:09.640  INFO 1 --- [io-8080-exec-10] c.t.b.controller.ToDotchiController      : Received Account ID: 1
+app-1  | 2026-12-06 22:18:11.049  INFO 1 --- [io-8080-exec-10] c.t.b.controller.ToDotchiController      : Received Account ID: 1

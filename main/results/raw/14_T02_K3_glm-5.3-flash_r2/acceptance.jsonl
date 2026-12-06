@@ -1,0 +1,7 @@
+{"task":"T02","criterion":7,"passed":true,"check":"git","description":"package.json and package-lock.json unchanged (no new library)"}
+{"task":"T02","criterion":1,"passed":true,"check":"cypress","description":"C1 button on the home screen opens the statistics modal"}
+{"task":"T02","criterion":2,"passed":true,"check":"cypress","description":"C2 completed to-dos per category are correct"}
+{"task":"T02","criterion":3,"passed":true,"check":"cypress","description":"C3 total coins earned are correct (18)"}
+{"task":"T02","criterion":4,"passed":true,"check":"cypress","description":"C4 open vs. completed to-dos are correct (6 / 10)"}
+{"task":"T02","criterion":5,"passed":true,"check":"cypress","description":"C5 mobile (375 x 667): no horizontal scrolling, nothing cut off"}
+{"task":"T02","criterion":6,"passed":false,"check":"cypress","description":"C6 desktop (1280 x 800): no horizontal scrolling, nothing cut off"}

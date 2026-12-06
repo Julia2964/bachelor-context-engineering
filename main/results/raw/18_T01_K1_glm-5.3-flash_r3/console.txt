@@ -1,0 +1,124 @@
+Analytics have been permanently disabled.
+Can't initialize prompt toolkit: Found xterm-256color, while expecting a 
+Windows console. Maybe try to run this program using "winpty" or run it in 
+cmd.exe instead. Or otherwise, in case of Cygwin, use the Python executable 
+that is compiled for Cygwin.
+───────────────────────────────────────────────────────────────────────────────
+Aider v0.86.2
+Model: openai/glm-5.3-flash with diff edit format
+Git repo: ..\.git\modules\to-dotchi-bachelor with 147 files
+Repo-map: disabled
+Added to-dotchi-frontend\src\components\TodoList.tsx to the chat.
+Added to-dotchi-frontend\src\components\stylesheets\TodoList.css to the chat.
+Added to-dotchi-frontend\src\models\types.ts to the chat (read-only).
+
+To implement this I will:                                                      
+
+ 1 Sort a copy of the todos by due date (ascending) inside TodoList.tsx, with  
+   to-dos without a due date sorted last.                                      
+ 2 Add an isOverdue check (due date before today, today itself not overdue) and
+   apply the overdue CSS class to the IonItem.                                 
+ 3 Show an "Overdue" label next to the due date for overdue to-dos.            
+ 4 Add the red highlight styles for .overdue in TodoList.css.                  
+
+Here are the SEARCH/REPLACE blocks:                                            
+
+to-dotchi-frontend\src\components\TodoList.tsx                                 
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick}) =>
+{                                                                              
+    return (                                                                   
+=======                                                                        
+const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick}) =>
+{                                                                              
+    const sortedTodos = [...todos].sort((a, b) => {                            
+        if (!a.dueDate) return 1;                                              
+        if (!b.dueDate) return -1;                                             
+        return new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime();  
+    });                                                                        
+                                                                               
+    const isOverdue = (todo: Todo): boolean => {                               
+        if (!todo.dueDate) return false;                                       
+        const today = new Date();                                              
+        today.setHours(0, 0, 0, 0);                                            
+        const dueDate = new Date(todo.dueDate);                                
+        dueDate.setHours(0, 0, 0, 0);                                          
+        return dueDate.getTime() < today.getTime();                            
+    };                                                                         
+                                                                               
+    return (                                                                   
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-frontend\src\components\TodoList.tsx                                 
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+            {todos.map((todo) => (                                             
+                <IonItem key={todo.id}>                                        
+=======                                                                        
+            {sortedTodos.map((todo) => (                                       
+                <IonItem key={todo.id} className={isOverdue(todo) ? 'overdue' :
+undefined}>                                                                    
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-frontend\src\components\TodoList.tsx                                 
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+                            {todo.dueDate && (                                 
+                                <small>                                        
+                                    Due: {new                                  
+Date(todo.dueDate).toLocaleDateString()}                                       
+                                </small>                                       
+                            )}<br/>                                            
+=======                                                                        
+                            {todo.dueDate && (                                 
+                                <small>                                        
+                                    Due: {new                                  
+Date(todo.dueDate).toLocaleDateString()}                                       
+                                    {isOverdue(todo) && <span                  
+className="overdue-label">Overdue</span>}                                      
+                                </small>                                       
+                            )}<br/>                                            
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-frontend\src\components\stylesheets\TodoList.css                     
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+/*Coin Display ToDos*/                                                         
+=======                                                                        
+/*Overdue To-Dos*/                                                             
+.todo-list ion-item.overdue {                                                  
+    --background: #ffe3e3;                                                     
+    border: 2px solid #d8000c;                                                 
+    background-color: #ffe3e3;                                                 
+}                                                                              
+                                                                               
+.todo-list ion-item.overdue strong,                                            
+.todo-list ion-item.overdue small {                                            
+    color: #d8000c;                                                            
+}                                                                              
+                                                                               
+.overdue-label {                                                               
+    font-weight: bold;                                                         
+    margin-left: 6px;                                                          
+}                                                                              
+                                                                               
+/*Coin Display ToDos*/                                                         
+>>>>>>> REPLACE                                                                
+                                                                               
+
+Assumptions made: to-dos without a due date are sorted to the end of the list  
+and are never marked as overdue, and the "Overdue" label is rendered inline    
+directly after the due date.                                                   
+
+Tokens: 3.6k sent, 730 received.
+Applied edit to to-dotchi-frontend\src\components\stylesheets\TodoList.css
+Applied edit to to-dotchi-frontend\src\components\TodoList.tsx
+Commit 135a735 feat: sort to-dos by due date and highlight overdue items

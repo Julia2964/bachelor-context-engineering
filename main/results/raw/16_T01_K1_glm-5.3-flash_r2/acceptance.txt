@@ -1,0 +1,22 @@
+== Acceptance checks T01
+-- setup.sql
+-- UI checks (Cypress)
+
+
+DevTools listening on ws://127.0.0.1:64223/devtools/browser/ef04841e-9f47-41b6-8e44-e06525dbf7ac
+
+
+  T01 acceptance
+    √ C1 list is sorted ascending by due date (9643ms)
+    √ C2 overdue to-dos are marked (class "overdue") (1388ms)
+    √ C3 non-overdue to-dos are not marked (incl. to-do due today) (3137ms)
+    √ C4 label "Overdue" is shown exactly on the 2 overdue to-dos (1863ms)
+
+
+  4 passing (18s)
+
+  [PASS] C1 list is sorted ascending by due date
+  [PASS] C2 overdue to-dos are marked (class "overdue")
+  [PASS] C3 non-overdue to-dos are not marked (incl. to-do due today)
+  [PASS] C4 label "Overdue" is shown exactly on the 2 overdue to-dos
+SCORE T01: 4/4

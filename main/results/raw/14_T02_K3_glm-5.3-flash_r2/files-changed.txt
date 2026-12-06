@@ -1,0 +1,4 @@
+to-dotchi-frontend/src/api/todoService.ts
+to-dotchi-frontend/src/components/StatisticsModal.tsx
+to-dotchi-frontend/src/components/stylesheets/StatisticsModal.css
+to-dotchi-frontend/src/pages/Home.tsx

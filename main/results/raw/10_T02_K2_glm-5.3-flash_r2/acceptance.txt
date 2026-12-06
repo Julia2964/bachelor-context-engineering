@@ -1,0 +1,27 @@
+== Acceptance checks T02
+-- HTTP/SQL checks
+  [PASS] C7 package.json and package-lock.json unchanged (no new library)
+-- UI checks (Cypress)
+
+
+DevTools listening on ws://127.0.0.1:63902/devtools/browser/b0c52d0f-298b-4a2b-bcc2-e957d873eebb
+
+
+  T02 acceptance
+    √ C1 button on the home screen opens the statistics modal (11102ms)
+    √ C2 completed to-dos per category are correct (10125ms)
+    √ C3 total coins earned are correct (18) (12107ms)
+    √ C4 open vs. completed to-dos are correct (6 / 10) (13216ms)
+    √ C5 mobile (375 x 667): no horizontal scrolling, nothing cut off (6170ms)
+    √ C6 desktop (1280 x 800): no horizontal scrolling, nothing cut off (6760ms)
+
+
+  6 passing (1m)
+
+  [PASS] C1 button on the home screen opens the statistics modal
+  [PASS] C2 completed to-dos per category are correct
+  [PASS] C3 total coins earned are correct (18)
+  [PASS] C4 open vs. completed to-dos are correct (6 / 10)
+  [PASS] C5 mobile (375 x 667): no horizontal scrolling, nothing cut off
+  [PASS] C6 desktop (1280 x 800): no horizontal scrolling, nothing cut off
+SCORE T02: 7/7
