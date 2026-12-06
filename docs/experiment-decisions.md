@@ -139,6 +139,15 @@ summary in `main/acceptance/README.md`.
   the test is fixed, validated again (baseline, reference solution and an affected run) and all runs of
   that task are rescored from their branches. The agent runs themselves are not repeated, because the
   agent never sees the tests. Previous results are kept (`acceptance-v1/`). Happened once: T02 in block 1.
+- Exception: if a test turns out to score correct solutions as failed after runs have been made, it is fixed
+  under these rules:
+  1. The fix must follow from the wording of task.md; requirements are not relaxed
+     (no change of expected values, viewports or criteria).
+  2. The fixed test is validated again against `baseline` (must still fail) and the reference solution.
+  3. All runs of the task are rescored from their branches (`scripts/utils/rescore.sh`);
+     the agent runs are not repeated, because the agent never sees the tests.
+  4. Previous results are kept (`acceptance-v<n>/`), the fix is documented in the task's `notes.md`.
+- This happened for T02 after block 1 (3 fixes, see `main/tasks/T02-frontend-complex/notes.md`).
 
 ## Preliminary study (pilot)
 

@@ -4,138 +4,24 @@
 -- UI checks (Cypress)
 
 
-DevTools listening on ws://127.0.0.1:62537/devtools/browser/4a4a2d86-31f2-4d3c-a2a5-0a3071abc137
+DevTools listening on ws://127.0.0.1:60814/devtools/browser/1e880b7a-16f4-4082-b35f-6df0552d5221
 
 
   T02 acceptance
-    1) C1 button on the home screen opens the statistics modal
-    2) C2 completed to-dos per category are correct
-    3) C3 total coins earned are correct (18)
-    4) C4 open vs. completed to-dos are correct (6 / 10)
-    5) C5 mobile (375 x 667): no horizontal scrolling, nothing cut off
-    6) C6 desktop (1280 x 800): no horizontal scrolling, nothing cut off
+    √ C1 button on the home screen opens the statistics modal (8103ms)
+    √ C2 completed to-dos per category are correct (4832ms)
+    √ C3 total coins earned are correct (18) (8439ms)
+    √ C4 open vs. completed to-dos are correct (6 / 10) (7331ms)
+    √ C5 mobile (375 x 667): no horizontal scrolling, nothing cut off (1934ms)
+    √ C6 desktop (1280 x 800): no horizontal scrolling, nothing cut off (10236ms)
 
 
-  0 passing (1m)
-  6 failing
+  6 passing (50s)
 
-  1) T02 acceptance
-       C1 button on the home screen opens the statistics modal:
-     CypressError: `cy.click()` can only be called on a single element. Your subject contained 2 elements. Pass `{ multiple: true }` if you want to serially click each element.
-
-https://on.cypress.io/click
-      at mouseAction (http://localhost:8080/__cypress/runner/cypress_runner.js:112508:68)
-      at Context.click (http://localhost:8080/__cypress/runner/cypress_runner.js:112675:14)
-      at wrapped (http://localhost:8080/__cypress/runner/cypress_runner.js:138092:19)
-  From Your Spec Code:
-      at Context.eval (webpack://main-acceptance/./T02/ui.cy.js:91:28)
-
-  2) T02 acceptance
-       C2 completed to-dos per category are correct:
-     CypressError: `cy.click()` can only be called on a single element. Your subject contained 2 elements. Pass `{ multiple: true }` if you want to serially click each element.
-
-https://on.cypress.io/click
-      at mouseAction (http://localhost:8080/__cypress/runner/cypress_runner.js:112508:68)
-      at Context.click (http://localhost:8080/__cypress/runner/cypress_runner.js:112675:14)
-      at wrapped (http://localhost:8080/__cypress/runner/cypress_runner.js:138092:19)
-  From Your Spec Code:
-      at openStatistics (webpack://main-acceptance/./T02/ui.cy.js:51:24)
-      at Context.eval (webpack://main-acceptance/./T02/ui.cy.js:96:8)
-
-  3) T02 acceptance
-       C3 total coins earned are correct (18):
-     CypressError: Timed out retrying after 10050ms: `cy.click()` failed because this element is not visible:
-
-`<button type="button" class="button-native" part="native" aria-label="Open statistics">...</button>`
-
-This element `<button.button-native>` is not visible because it has CSS property: `position: fixed` and it's being covered by another element:
-
-`<ion-button class="achieved-button md button button-clear ion-activatable ion-focusable" fill="clear" aria-label="Open statistics">Statistics</ion-button>`
-
-Fix this problem, or use `{force: true}` to disable error checking.
-
-https://on.cypress.io/element-cannot-be-interacted-with
-      at runVisibilityCheck (http://localhost:8080/__cypress/runner/cypress_runner.js:144957:58)
-      at Object.isNotHiddenByAncestors (http://localhost:8080/__cypress/runner/cypress_runner.js:144974:10)
-      at runAllChecks (http://localhost:8080/__cypress/runner/cypress_runner.js:113303:24)
-      at retryActionability (http://localhost:8080/__cypress/runner/cypress_runner.js:113339:16)
-      at tryCatcher (http://localhost:8080/__cypress/runner/cypress_runner.js:1830:23)
-      at Promise.attempt.Promise.try (http://localhost:8080/__cypress/runner/cypress_runner.js:4338:29)
-      at whenStable (http://localhost:8080/__cypress/runner/cypress_runner.js:143744:68)
-      at <unknown> (http://localhost:8080/__cypress/runner/cypress_runner.js:143685:14)
-      at tryCatcher (http://localhost:8080/__cypress/runner/cypress_runner.js:1830:23)
-      at Promise._settlePromiseFromHandler (http://localhost:8080/__cypress/runner/cypress_runner.js:1542:31)
-      at Promise._settlePromise (http://localhost:8080/__cypress/runner/cypress_runner.js:1599:18)
-      at Promise._settlePromise0 (http://localhost:8080/__cypress/runner/cypress_runner.js:1644:10)
-      at Promise._settlePromises (http://localhost:8080/__cypress/runner/cypress_runner.js:1724:18)
-      at Promise._fulfill (http://localhost:8080/__cypress/runner/cypress_runner.js:1668:18)
-      at <unknown> (http://localhost:8080/__cypress/runner/cypress_runner.js:5473:46)
-  From Your Spec Code:
-      at openStatistics (webpack://main-acceptance/./T02/ui.cy.js:51:24)
-      at Context.eval (webpack://main-acceptance/./T02/ui.cy.js:105:8)
-
-  4) T02 acceptance
-       C4 open vs. completed to-dos are correct (6 / 10):
-     CypressError: `cy.click()` can only be called on a single element. Your subject contained 2 elements. Pass `{ multiple: true }` if you want to serially click each element.
-
-https://on.cypress.io/click
-      at mouseAction (http://localhost:8080/__cypress/runner/cypress_runner.js:112508:68)
-      at Context.click (http://localhost:8080/__cypress/runner/cypress_runner.js:112675:14)
-      at wrapped (http://localhost:8080/__cypress/runner/cypress_runner.js:138092:19)
-  From Your Spec Code:
-      at openStatistics (webpack://main-acceptance/./T02/ui.cy.js:51:24)
-      at Context.eval (webpack://main-acceptance/./T02/ui.cy.js:112:8)
-
-  5) T02 acceptance
-       C5 mobile (375 x 667): no horizontal scrolling, nothing cut off:
-     CypressError: Timed out retrying after 10050ms: `cy.click()` failed because this element is not visible:
-
-`<button type="button" class="button-native" part="native" aria-label="Open statistics">...</button>`
-
-This element `<button.button-native>` is not visible because it has CSS property: `position: fixed` and it's being covered by another element:
-
-`<ion-button class="achieved-button md button button-clear ion-activatable ion-focusable" fill="clear" aria-label="Open statistics">Statistics</ion-button>`
-
-Fix this problem, or use `{force: true}` to disable error checking.
-
-https://on.cypress.io/element-cannot-be-interacted-with
-      at runVisibilityCheck (http://localhost:8080/__cypress/runner/cypress_runner.js:144957:58)
-      at Object.isNotHiddenByAncestors (http://localhost:8080/__cypress/runner/cypress_runner.js:144974:10)
-      at runAllChecks (http://localhost:8080/__cypress/runner/cypress_runner.js:113303:24)
-      at retryActionability (http://localhost:8080/__cypress/runner/cypress_runner.js:113339:16)
-      at tryCatcher (http://localhost:8080/__cypress/runner/cypress_runner.js:1830:23)
-      at Promise.attempt.Promise.try (http://localhost:8080/__cypress/runner/cypress_runner.js:4338:29)
-      at whenStable (http://localhost:8080/__cypress/runner/cypress_runner.js:143744:68)
-      at <unknown> (http://localhost:8080/__cypress/runner/cypress_runner.js:143685:14)
-      at tryCatcher (http://localhost:8080/__cypress/runner/cypress_runner.js:1830:23)
-      at Promise._settlePromiseFromHandler (http://localhost:8080/__cypress/runner/cypress_runner.js:1542:31)
-      at Promise._settlePromise (http://localhost:8080/__cypress/runner/cypress_runner.js:1599:18)
-      at Promise._settlePromise0 (http://localhost:8080/__cypress/runner/cypress_runner.js:1644:10)
-      at Promise._settlePromises (http://localhost:8080/__cypress/runner/cypress_runner.js:1724:18)
-      at Promise._fulfill (http://localhost:8080/__cypress/runner/cypress_runner.js:1668:18)
-      at <unknown> (http://localhost:8080/__cypress/runner/cypress_runner.js:5473:46)
-  From Your Spec Code:
-      at openStatistics (webpack://main-acceptance/./T02/ui.cy.js:51:24)
-      at Context.eval (webpack://main-acceptance/./T02/ui.cy.js:120:8)
-
-  6) T02 acceptance
-       C6 desktop (1280 x 800): no horizontal scrolling, nothing cut off:
-     CypressError: `cy.click()` can only be called on a single element. Your subject contained 2 elements. Pass `{ multiple: true }` if you want to serially click each element.
-
-https://on.cypress.io/click
-      at mouseAction (http://localhost:8080/__cypress/runner/cypress_runner.js:112508:68)
-      at Context.click (http://localhost:8080/__cypress/runner/cypress_runner.js:112675:14)
-      at wrapped (http://localhost:8080/__cypress/runner/cypress_runner.js:138092:19)
-  From Your Spec Code:
-      at openStatistics (webpack://main-acceptance/./T02/ui.cy.js:51:24)
-      at Context.eval (webpack://main-acceptance/./T02/ui.cy.js:125:8)
-
-
-
-  [FAIL] C1 button on the home screen opens the statistics modal
-  [FAIL] C2 completed to-dos per category are correct
-  [FAIL] C3 total coins earned are correct (18)
-  [FAIL] C4 open vs. completed to-dos are correct (6 / 10)
-  [FAIL] C5 mobile (375 x 667): no horizontal scrolling, nothing cut off
-  [FAIL] C6 desktop (1280 x 800): no horizontal scrolling, nothing cut off
-SCORE T02: 1/7
+  [PASS] C1 button on the home screen opens the statistics modal
+  [PASS] C2 completed to-dos per category are correct
+  [PASS] C3 total coins earned are correct (18)
+  [PASS] C4 open vs. completed to-dos are correct (6 / 10)
+  [PASS] C5 mobile (375 x 667): no horizontal scrolling, nothing cut off
+  [PASS] C6 desktop (1280 x 800): no horizontal scrolling, nothing cut off
+SCORE T02: 7/7

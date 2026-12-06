@@ -90,14 +90,27 @@ Expected values when logged in as user A (baseline behaviour of the endpoints):
   (agent deviated from the constraint).
 
 ## Validation
-- `baseline`: 1/7 (only criterion 7)
-- `reference/T02`: 7/7
-- Found during validation: the wait for the to-do list used `be.visible`, which failed at 375 x 667 because
-  the list is below the visible area on mobile. Changed to `exist` before the first run.
-- Found in run block 1: all agents built the button as `IonButton`. Ionic copies its aria-label to the
-    native button in the shadow DOM, so the selector matched 2 elements and the click failed; criteria 1–6
-    failed although the solutions were correct. The test now clicks the element in the light DOM.
-    Re-validated against baseline (1/7), reference/T02 (7/7) and run 04; runs 02, 04, 06 and 09 were rescored.
-    Previous results are kept in `main/results/raw/<run>/acceptance-v1/`.
-- Run 02 (timeout): the model's first response stopped while writing `StatisticsModal.tsx` and the run
-  hit the 15 min limit. Counted as failed (rule for timeouts), no infrastructure error.
+- `baseline`: 1/7 (only criterion 7); `reference/T02`: 7/7
+- During validation: the wait for the to-do list used `be.visible`, which failed at 375 x 667 because the
+  list is below the visible area on mobile. Changed to `exist` before the first run.
+
+### Test fixes after block 1
+The reference solution covered only one way to implement the task. In block 1 the agents chose other
+correct implementations, which the test did not handle. Each fix is based on the wording of task.md:
+
+| # | Problem | task.md requires | Fix |
+|---|---|---|---|
+| 1 | All agents built the button as `IonButton`. Ionic copies its aria-label to the native button in the shadow DOM, the selector matched 2 elements and the click failed (criteria 1–6 failed). | a button with `aria-label="Open statistics"` (no element type) | click the element in the light DOM |
+| 2 | Run 09 built the modal without `IonContent`; the layout check searched for `ion-content`. | no horizontal scrolling, nothing cut off (no inner structure) | layout check against the visible box of the `ion-modal` |
+| 3 | Run 09 loads the data with 2 sequential requests; at 1280 px the data arrived after the 10 s wait, at the same viewport in criterion 3 in time. | no requirement on loading time | wait up to 30 s for the data |
+
+- No requirement was relaxed: expected values, viewports and criteria are unchanged.
+- After each fix the test was validated again (`baseline` 1/7, `reference/T02` 7/7) and all T02 runs were
+  rescored from their branches with `scripts/utils/rescore.sh`. Previous results:
+  `main/results/raw/<run>/acceptance-v1/` (fix 1) and `acceptance-v2/` (fixes 2 and 3).
+- Run 02 (timeout): the first response stopped while writing `StatisticsModal.tsx`; counted as failed
+  (rule for timeouts), no infrastructure error.
+
+## Things to observe (additional)
+- Run 09 at 375 px: category names break inside the word ("other_stuf / f"). Not cut off, so not scored;
+  noted as a quality observation.

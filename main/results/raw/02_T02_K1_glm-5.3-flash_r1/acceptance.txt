@@ -4,7 +4,7 @@
 -- UI checks (Cypress)
 
 
-DevTools listening on ws://127.0.0.1:53448/devtools/browser/8b5bc33a-c61e-43db-98b0-a6bf06294797
+DevTools listening on ws://127.0.0.1:51020/devtools/browser/0c4d3795-bce4-46df-9e4b-dae6fe368071
 
 
   T02 acceptance
@@ -22,43 +22,43 @@ DevTools listening on ws://127.0.0.1:53448/devtools/browser/8b5bc33a-c61e-43db-9
   1) T02 acceptance
        C1 button on the home screen opens the statistics modal:
      AssertionError: Timed out retrying after 10000ms: Expected to find element: `[aria-label="Open statistics"]`, but never found it.
-      at openButton (webpack://main-acceptance/./T02/ui.cy.js:22:7)
-      at Context.eval (webpack://main-acceptance/./T02/ui.cy.js:102:8)
+      at openButton (webpack://main-acceptance/./T02/ui.cy.js:24:7)
+      at Context.eval (webpack://main-acceptance/./T02/ui.cy.js:109:8)
 
   2) T02 acceptance
        C2 completed to-dos per category are correct:
      AssertionError: Timed out retrying after 10000ms: Expected to find element: `[aria-label="Open statistics"]`, but never found it.
-      at openButton (webpack://main-acceptance/./T02/ui.cy.js:22:7)
-      at openStatistics (webpack://main-acceptance/./T02/ui.cy.js:62:4)
-      at Context.eval (webpack://main-acceptance/./T02/ui.cy.js:107:8)
+      at openButton (webpack://main-acceptance/./T02/ui.cy.js:24:7)
+      at openStatistics (webpack://main-acceptance/./T02/ui.cy.js:64:4)
+      at Context.eval (webpack://main-acceptance/./T02/ui.cy.js:114:8)
 
   3) T02 acceptance
        C3 total coins earned are correct (18):
      AssertionError: Timed out retrying after 10000ms: Expected to find element: `[aria-label="Open statistics"]`, but never found it.
-      at openButton (webpack://main-acceptance/./T02/ui.cy.js:22:7)
-      at openStatistics (webpack://main-acceptance/./T02/ui.cy.js:62:4)
-      at Context.eval (webpack://main-acceptance/./T02/ui.cy.js:116:8)
+      at openButton (webpack://main-acceptance/./T02/ui.cy.js:24:7)
+      at openStatistics (webpack://main-acceptance/./T02/ui.cy.js:64:4)
+      at Context.eval (webpack://main-acceptance/./T02/ui.cy.js:123:8)
 
   4) T02 acceptance
        C4 open vs. completed to-dos are correct (6 / 10):
      AssertionError: Timed out retrying after 10000ms: Expected to find element: `[aria-label="Open statistics"]`, but never found it.
-      at openButton (webpack://main-acceptance/./T02/ui.cy.js:22:7)
-      at openStatistics (webpack://main-acceptance/./T02/ui.cy.js:62:4)
-      at Context.eval (webpack://main-acceptance/./T02/ui.cy.js:123:8)
+      at openButton (webpack://main-acceptance/./T02/ui.cy.js:24:7)
+      at openStatistics (webpack://main-acceptance/./T02/ui.cy.js:64:4)
+      at Context.eval (webpack://main-acceptance/./T02/ui.cy.js:130:8)
 
   5) T02 acceptance
        C5 mobile (375 x 667): no horizontal scrolling, nothing cut off:
      AssertionError: Timed out retrying after 10000ms: Expected to find element: `[aria-label="Open statistics"]`, but never found it.
-      at openButton (webpack://main-acceptance/./T02/ui.cy.js:22:7)
-      at openStatistics (webpack://main-acceptance/./T02/ui.cy.js:62:4)
-      at Context.eval (webpack://main-acceptance/./T02/ui.cy.js:131:8)
+      at openButton (webpack://main-acceptance/./T02/ui.cy.js:24:7)
+      at openStatistics (webpack://main-acceptance/./T02/ui.cy.js:64:4)
+      at Context.eval (webpack://main-acceptance/./T02/ui.cy.js:138:8)
 
   6) T02 acceptance
        C6 desktop (1280 x 800): no horizontal scrolling, nothing cut off:
      AssertionError: Timed out retrying after 10000ms: Expected to find element: `[aria-label="Open statistics"]`, but never found it.
-      at openButton (webpack://main-acceptance/./T02/ui.cy.js:22:7)
-      at openStatistics (webpack://main-acceptance/./T02/ui.cy.js:62:4)
-      at Context.eval (webpack://main-acceptance/./T02/ui.cy.js:136:8)
+      at openButton (webpack://main-acceptance/./T02/ui.cy.js:24:7)
+      at openStatistics (webpack://main-acceptance/./T02/ui.cy.js:64:4)
+      at Context.eval (webpack://main-acceptance/./T02/ui.cy.js:143:8)
 
 
 

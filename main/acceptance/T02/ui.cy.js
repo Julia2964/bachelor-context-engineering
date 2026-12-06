@@ -12,9 +12,11 @@
 // - the button can be a plain <button> or an IonButton. Ionic copies the aria-label of an IonButton
 //   to the native button in its shadow DOM, so the selector matches 2 elements. The element in the
 //   light DOM (the IonButton itself) is clicked (found in run block 1, see notes.md).
+// - the layout check (C5, C6) uses the visible box of the ion-modal, not a specific inner element
 
 const OPEN_BUTTON = '[aria-label="Open statistics"]';
 const MODAL = 'ion-modal.show-modal';
+const LOAD_TIMEOUT = 30000;
 
 // The "Open statistics" button: prefer the element in the light DOM (plain <button> or the
 // IonButton host), ignore the copy of the aria-label inside an IonButton's shadow DOM.
@@ -61,26 +63,31 @@ const openStatistics = (width, height) => {
     // scroll the button to the middle, so it is not covered by the fixed title bar (pilot P03)
     openButton().click({ scrollBehavior: 'center' });
     cy.get(MODAL).should('be.visible');
-    // values loaded
-    cy.get(MODAL).should(($modal) => {
+    // values loaded (longer timeout: the modal loads its data from 2 endpoints after opening,
+    // found in run block 1, run 09)
+    cy.get(MODAL, { timeout: LOAD_TIMEOUT }).should(($modal) => {
         expect(hasNumber($modal.text(), COINS), 'statistics loaded').to.eq(true);
     });
 };
 
-// All visible elements of the modal content lie horizontally inside the modal content
-// and inside the viewport (no horizontal scrolling, nothing cut off).
+// All visible elements of the modal lie horizontally inside the visible modal box and inside
+// the viewport (no horizontal scrolling, nothing cut off). The modal box is the wrapper in the
+// shadow DOM of ion-modal, so the check does not depend on the inner structure of the modal
+// (e.g. with or without IonContent, found in run block 1, run 09).
 const assertFitsHorizontally = () => {
     cy.window().then((win) => {
         const doc = win.document.documentElement;
         expect(doc.scrollWidth, 'page has no horizontal scrolling').to.be.at.most(doc.clientWidth);
     });
-    cy.get(MODAL).find('ion-content').first().then(($content) => {
-        const win = $content[0].ownerDocument.defaultView;
-        const box = $content[0].getBoundingClientRect();
-        expect(box.left, 'modal content left').to.be.at.least(-1);
-        expect(box.right, 'modal content right').to.be.at.most(win.innerWidth + 1);
+    cy.get(MODAL).first().then(($modal) => {
+        const modal = $modal[0];
+        const win = modal.ownerDocument.defaultView;
+        const wrapper = (modal.shadowRoot && modal.shadowRoot.querySelector('.modal-wrapper')) || modal;
+        const box = wrapper.getBoundingClientRect();
+        expect(box.left, 'modal left').to.be.at.least(-1);
+        expect(box.right, 'modal right').to.be.at.most(win.innerWidth + 1);
 
-        $content.find('*').each((_, el) => {
+        $modal.find('*').each((_, el) => {
             const r = el.getBoundingClientRect();
             if (r.width === 0 || r.height === 0) return; // not rendered
             const label = `${el.tagName.toLowerCase()}.${el.className} "${el.textContent.trim().slice(0, 30)}"`;

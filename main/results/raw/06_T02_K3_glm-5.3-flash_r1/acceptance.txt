@@ -4,19 +4,19 @@
 -- UI checks (Cypress)
 
 
-DevTools listening on ws://127.0.0.1:58650/devtools/browser/a9cf7657-9491-42c6-8dd2-109c88822450
+DevTools listening on ws://127.0.0.1:64009/devtools/browser/e6fb9b93-a8d5-41a5-95b5-05332648cc11
 
 
   T02 acceptance
-    √ C1 button on the home screen opens the statistics modal (8890ms)
-    √ C2 completed to-dos per category are correct (1811ms)
-    √ C3 total coins earned are correct (18) (6492ms)
-    √ C4 open vs. completed to-dos are correct (6 / 10) (4877ms)
-    √ C5 mobile (375 x 667): no horizontal scrolling, nothing cut off (5428ms)
-    √ C6 desktop (1280 x 800): no horizontal scrolling, nothing cut off (6358ms)
+    √ C1 button on the home screen opens the statistics modal (9490ms)
+    √ C2 completed to-dos per category are correct (8383ms)
+    √ C3 total coins earned are correct (18) (1120ms)
+    √ C4 open vs. completed to-dos are correct (6 / 10) (9707ms)
+    √ C5 mobile (375 x 667): no horizontal scrolling, nothing cut off (5519ms)
+    √ C6 desktop (1280 x 800): no horizontal scrolling, nothing cut off (2862ms)
 
 
-  6 passing (42s)
+  6 passing (54s)
 
   [PASS] C1 button on the home screen opens the statistics modal
   [PASS] C2 completed to-dos per category are correct

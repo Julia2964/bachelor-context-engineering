@@ -4,40 +4,24 @@
 -- UI checks (Cypress)
 
 
-DevTools listening on ws://127.0.0.1:61008/devtools/browser/c5c4f1f8-a0c0-4c2f-8544-bc299aeba12b
+DevTools listening on ws://127.0.0.1:65532/devtools/browser/80974dae-686f-4979-bf75-caa8cf3a0d30
 
 
   T02 acceptance
-    √ C1 button on the home screen opens the statistics modal (8467ms)
-    √ C2 completed to-dos per category are correct (7005ms)
-    √ C3 total coins earned are correct (18) (5304ms)
-    √ C4 open vs. completed to-dos are correct (6 / 10) (11048ms)
-    1) C5 mobile (375 x 667): no horizontal scrolling, nothing cut off
-    2) C6 desktop (1280 x 800): no horizontal scrolling, nothing cut off
+    √ C1 button on the home screen opens the statistics modal (15883ms)
+    √ C2 completed to-dos per category are correct (4976ms)
+    √ C3 total coins earned are correct (18) (12424ms)
+    √ C4 open vs. completed to-dos are correct (6 / 10) (9252ms)
+    √ C5 mobile (375 x 667): no horizontal scrolling, nothing cut off (7976ms)
+    √ C6 desktop (1280 x 800): no horizontal scrolling, nothing cut off (9369ms)
 
 
-  4 passing (1m)
-  2 failing
-
-  1) T02 acceptance
-       C5 mobile (375 x 667): no horizontal scrolling, nothing cut off:
-     AssertionError: Timed out retrying after 10000ms: Expected to find element: `ion-content`, but never found it. Queried from:
-
-              > cy.get(ion-modal.show-modal)
-      at assertFitsHorizontally (webpack://main-acceptance/./T02/ui.cy.js:77:18)
-      at Context.eval (webpack://main-acceptance/./T02/ui.cy.js:132:8)
-
-  2) T02 acceptance
-       C6 desktop (1280 x 800): no horizontal scrolling, nothing cut off:
-     AssertionError: Timed out retrying after 10000ms: statistics loaded: expected false to equal true
-      at Context.eval (webpack://main-acceptance/./T02/ui.cy.js:66:72)
-
-
+  6 passing (1m)
 
   [PASS] C1 button on the home screen opens the statistics modal
   [PASS] C2 completed to-dos per category are correct
   [PASS] C3 total coins earned are correct (18)
   [PASS] C4 open vs. completed to-dos are correct (6 / 10)
-  [FAIL] C5 mobile (375 x 667): no horizontal scrolling, nothing cut off
-  [FAIL] C6 desktop (1280 x 800): no horizontal scrolling, nothing cut off
-SCORE T02: 5/7
+  [PASS] C5 mobile (375 x 667): no horizontal scrolling, nothing cut off
+  [PASS] C6 desktop (1280 x 800): no horizontal scrolling, nothing cut off
+SCORE T02: 7/7
