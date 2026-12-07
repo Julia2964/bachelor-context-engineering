@@ -1,0 +1,67 @@
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/TodoController.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/TodoController.java
+index 20d0a77..18fa4f5 100644
+--- a/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/TodoController.java
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/TodoController.java
+@@ -9,7 +9,9 @@ import org.springframework.web.bind.annotation.*;
+ 
+ import java.time.LocalDate;
+ import java.time.LocalDateTime;
++import java.util.LinkedHashMap;
+ import java.util.List;
++import java.util.Map;
+ 
+ 
+ @RestController
+@@ -28,10 +30,16 @@ public class TodoController {
+      *             - "dueDate": the due date of the to-do item, represented as a string
+      *             - "category": the category associated with the to-do item
+      *             - "workload": the workload associated with the to-do, represented as an integer
+-     * @return a ResponseEntity containing the newly created To-do object
++     * @return a ResponseEntity containing the newly created To-do object, or a bad request
++     *         with a JSON body naming the invalid fields if the input is invalid
+      */
+     @PostMapping("/todos")
+-    public ResponseEntity<Todo> addTodo(@RequestBody ToDoDto body) {
++    public ResponseEntity<?> addTodo(@RequestBody ToDoDto body) {
++        Map<String, String> errors = validateTodo(body);
++        if (!errors.isEmpty()) {
++            return ResponseEntity.badRequest().body(errors);
++        }
++
+         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+         LocalDateTime dueDate = body.getDueDate();
+         Todo.Category category = body.getCategory();
+@@ -48,6 +56,33 @@ public class TodoController {
+         return ResponseEntity.ok(todo);
+     }
+ 
++    /**
++     * Validates the to-do data sent by the client.
++     *
++     * @return a map with the field name and error message of every invalid field,
++     *         empty if the to-do is valid
++     */
++    private Map<String, String> validateTodo(ToDoDto body) {
++        Map<String, String> errors = new LinkedHashMap<>();
++
++        if (body.getTitle() == null || body.getTitle().isBlank()) {
++            errors.put("title", "must not be empty");
++        } else if (body.getTitle().length() > 250) {
++            errors.put("title", "must not exceed 250 characters");
++        }
++        if (body.getDueDate() == null) {
++            errors.put("dueDate", "is required");
++        }
++        if (body.getCategory() == null) {
++            errors.put("category", "is required");
++        }
++        if (body.getWorkload() < 1 || body.getWorkload() > 3) {
++            errors.put("workload", "must be an integer between 1 and 3");
++        }
++
++        return errors;
++    }
++
+ 
+     /**
+      * Retrieves a list of all To-do items.

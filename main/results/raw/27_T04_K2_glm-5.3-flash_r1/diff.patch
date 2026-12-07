@@ -1,0 +1,319 @@
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/ToDotchiController.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/ToDotchiController.java
+index 4f3afee..10bf537 100644
+--- a/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/ToDotchiController.java
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/ToDotchiController.java
+@@ -5,6 +5,8 @@ import com.todotchi.backend.dto.ToDotchiDto;
+ import com.todotchi.backend.entity.Account;
+ import com.todotchi.backend.entity.Shop;
+ import com.todotchi.backend.entity.ToDotchi;
++import com.todotchi.backend.exception.ForbiddenAccessException;
++import com.todotchi.backend.exception.ResourceNotFoundException;
+ import com.todotchi.backend.initializer.DataInitializer;
+ import com.todotchi.backend.repository.ToDotchiRepository;
+ import com.todotchi.backend.service.ToDotchiService;
+@@ -40,22 +42,28 @@ public class ToDotchiController {
+ 
+     /**
+      * Retrieves the ToDotchi belonging to the given Account ID.
++     * Only the logged-in owner of the ToDotchi is allowed to access it.
+      *
+      * @param accountId the ID of the Account whose ToDotchi is requested
+      * @return a ToDotchiDto containing the ToDotchi's data
+-     * @throws RuntimeException if the Account or ToDotchi is not found
++     * @throws ResourceNotFoundException if the Account or ToDotchi is not found
++     * @throws ForbiddenAccessException if the ToDotchi does not belong to the logged-in user
+      */
+     @GetMapping("/{accountId}")
+     public ToDotchiDto getToDotchiByAccountId(@PathVariable int accountId) {
+         logger.info("Received Account ID: " + accountId);
+ 
++        String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+         Account account = accountService.getById(accountId);
+         if (account == null) {
+-            throw new RuntimeException("Account not found");
++            throw new ResourceNotFoundException("Account not found");
++        }
++        if (!account.getMail().equals(mail)) {
++            throw new ForbiddenAccessException("This ToDotchi does not belong to you");
+         }
+ 
+         ToDotchi toDotchi = toDotchiRepository.findByOwner(account)
+-                .orElseThrow(() -> new RuntimeException("ToDotchi not found for account"));
++                .orElseThrow(() -> new ResourceNotFoundException("ToDotchi not found for account"));
+ 
+         int hunger = service.getCurrentHunger(toDotchi);
+         int thirst = service.getCurrentThirst(toDotchi);
+@@ -99,12 +107,8 @@ public class ToDotchiController {
+         logger.info("received Item: " + item);
+         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+         ToDotchi toDotchi = service.getById(id, mail);
+-        try {
+-            service.feed(item, toDotchi);
+-            return ResponseEntity.ok("{\"message\":\"Feeding successful\"}");
+-        }catch (IllegalArgumentException e){
+-                return ResponseEntity.badRequest().body(e.getMessage());
+-            }
++        service.feed(item, toDotchi);
++        return ResponseEntity.ok("{\"message\":\"Feeding successful\"}");
+     }
+ 
+     /**
+@@ -117,12 +121,8 @@ public class ToDotchiController {
+         logger.info("received Item: " + item);
+         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+         ToDotchi toDotchi = service.getById(id, mail);
+-        try {
+-            service.drink(item, toDotchi);
+-            return ResponseEntity.ok("{\"message\":\"Drinking successful\"}");
+-        } catch (IllegalArgumentException e) {
+-            return ResponseEntity.badRequest().body(e.getMessage());
+-        }
++        service.drink(item, toDotchi);
++        return ResponseEntity.ok("{\"message\":\"Drinking successful\"}");
+     }
+ 
+ 
+@@ -136,12 +136,8 @@ public class ToDotchiController {
+         logger.info("received Item: " + item);
+         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+         ToDotchi toDotchi = service.getById(id, mail);
+-        try {
+-            service.fun(item, toDotchi);
+-            return ResponseEntity.ok("{\"message\":\"Fun successful\"}");
+-        } catch (IllegalArgumentException e) {
+-            return ResponseEntity.badRequest().body(e.getMessage());
+-        }
++        service.fun(item, toDotchi);
++        return ResponseEntity.ok("{\"message\":\"Fun successful\"}");
+     }
+ 
+ 
+@@ -155,12 +151,8 @@ public class ToDotchiController {
+         logger.info("received Item: " + item);
+         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+         ToDotchi toDotchi = service.getById(id, mail);
+-        try {
+-            service.learn(item, toDotchi);
+-            return ResponseEntity.ok("{\"message\":\"Learning successful\"}");
+-        } catch (IllegalArgumentException e) {
+-            return ResponseEntity.badRequest().body(e.getMessage());
+-        }
++        service.learn(item, toDotchi);
++        return ResponseEntity.ok("{\"message\":\"Learning successful\"}");
+     }
+ 
+ 
+@@ -174,12 +166,8 @@ public class ToDotchiController {
+         logger.info("received Item: " + item);
+         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+         ToDotchi toDotchi = service.getById(id, mail);
+-        try {
+-            service.sport(item, toDotchi);
+-            return ResponseEntity.ok("{\"message\":\"Sport successful\"}");
+-        } catch (IllegalArgumentException e) {
+-            return ResponseEntity.badRequest().body(e.getMessage());
+-        }
++        service.sport(item, toDotchi);
++        return ResponseEntity.ok("{\"message\":\"Sport successful\"}");
+     }
+ 
+ 
+@@ -193,13 +181,13 @@ public class ToDotchiController {
+      */
+     @PostMapping("/create")
+     public ResponseEntity<?> createToDotchi(@RequestBody ToDotchiDto dto) {
+-        try {
+-            String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+-            Account account = accountService.findByMail(mail);
+-            if (account == null) {
+-                return ResponseEntity.status(404).body("Account not found");
+-            }
++        String mail = SecurityContextHolder.getContext().getAuthentication().getName();
++        Account account = accountService.findByMail(mail);
++        if (account == null) {
++            throw new ResourceNotFoundException("Account not found");
++        }
+ 
++        try {
+             ToDotchi toDotchi = new ToDotchi();
+             toDotchi.setName(dto.getName());
+             toDotchi.setOwner(account);
+@@ -230,12 +218,8 @@ public class ToDotchiController {
+     public ResponseEntity<Void> deleteToDotchi(@PathVariable int id) {
+         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+         ToDotchi toDotchi = service.getById(id, mail);
+-        if (toDotchi != null) {
+-            service.delete(toDotchi);
+-            return ResponseEntity.ok().build();
+-        } else {
+-            return ResponseEntity.notFound().build();
+-        }
++        service.delete(toDotchi);
++        return ResponseEntity.ok().build();
+     }
+ 
+     @PutMapping("/{id}/outfit")
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/exception/ApiException.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/exception/ApiException.java
+new file mode 100644
+index 0000000..2224dcc
+--- /dev/null
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/exception/ApiException.java
+@@ -0,0 +1,21 @@
++package com.todotchi.backend.exception;
++
++import org.springframework.http.HttpStatus;
++
++/**
++ * Base class for API errors that carry the HTTP status to return
++ * and a message describing the error.
++ */
++public abstract class ApiException extends RuntimeException {
++
++    private final HttpStatus status;
++
++    protected ApiException(HttpStatus status, String message) {
++        super(message);
++        this.status = status;
++    }
++
++    public HttpStatus getStatus() {
++        return status;
++    }
++}
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/exception/ForbiddenAccessException.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/exception/ForbiddenAccessException.java
+new file mode 100644
+index 0000000..7dc05a8
+--- /dev/null
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/exception/ForbiddenAccessException.java
+@@ -0,0 +1,14 @@
++package com.todotchi.backend.exception;
++
++import org.springframework.http.HttpStatus;
++
++/**
++ * Thrown when a user tries to access a resource that does not belong to them.
++ * Mapped to HTTP 403 Forbidden.
++ */
++public class ForbiddenAccessException extends ApiException {
++
++    public ForbiddenAccessException(String message) {
++        super(HttpStatus.FORBIDDEN, message);
++    }
++}
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/exception/GlobalExceptionHandler.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/exception/GlobalExceptionHandler.java
+new file mode 100644
+index 0000000..4a5601e
+--- /dev/null
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/exception/GlobalExceptionHandler.java
+@@ -0,0 +1,52 @@
++package com.todotchi.backend.exception;
++
++import org.springframework.http.HttpStatus;
++import org.springframework.http.ResponseEntity;
++import org.springframework.web.bind.annotation.ExceptionHandler;
++import org.springframework.web.bind.annotation.RestControllerAdvice;
++
++import javax.persistence.EntityNotFoundException;
++import java.util.Map;
++
++/**
++ * Central error handling for the REST API.
++ * Converts known exceptions into a consistent JSON response
++ * containing the HTTP status and an error message.
++ */
++@RestControllerAdvice
++public class GlobalExceptionHandler {
++
++    /**
++     * Handles API exceptions such as 403 Forbidden and 404 Not Found.
++     */
++    @ExceptionHandler(ApiException.class)
++    public ResponseEntity<Map<String, Object>> handleApiException(ApiException ex) {
++        return buildResponse(ex.getStatus(), ex.getMessage());
++    }
++
++    /**
++     * Handles missing entities (e.g. a missing clothing item) as 404 Not Found.
++     */
++    @ExceptionHandler(EntityNotFoundException.class)
++    public ResponseEntity<Map<String, Object>> handleEntityNotFound(EntityNotFoundException ex) {
++        return buildResponse(HttpStatus.NOT_FOUND, ex.getMessage());
++    }
++
++    /**
++     * Handles invalid operations (e.g. feeding a ToDotchi that is not hungry,
++     * or not having enough coins) as 400 Bad Request.
++     */
++    @ExceptionHandler(IllegalArgumentException.class)
++    public ResponseEntity<Map<String, Object>> handleIllegalArgument(IllegalArgumentException ex) {
++        return buildResponse(HttpStatus.BAD_REQUEST, ex.getMessage());
++    }
++
++    private ResponseEntity<Map<String, Object>> buildResponse(HttpStatus status, String message) {
++        String error = (message == null || message.isBlank()) ? status.getReasonPhrase() : message;
++        return ResponseEntity.status(status)
++                .body(Map.of(
++                        "status", status.value(),
++                        "error", error
++                ));
++    }
++}
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/exception/ResourceNotFoundException.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/exception/ResourceNotFoundException.java
+new file mode 100644
+index 0000000..908ad7b
+--- /dev/null
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/exception/ResourceNotFoundException.java
+@@ -0,0 +1,14 @@
++package com.todotchi.backend.exception;
++
++import org.springframework.http.HttpStatus;
++
++/**
++ * Thrown when a requested resource does not exist.
++ * Mapped to HTTP 404 Not Found.
++ */
++public class ResourceNotFoundException extends ApiException {
++
++    public ResourceNotFoundException(String message) {
++        super(HttpStatus.NOT_FOUND, message);
++    }
++}
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/service/ToDotchiService.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/service/ToDotchiService.java
+index 43c98a5..0d88fa3 100644
+--- a/to-dotchi-backend/src/main/java/com/todotchi/backend/service/ToDotchiService.java
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/service/ToDotchiService.java
+@@ -4,6 +4,8 @@ import com.todotchi.backend.dto.ToDotchiDto;
+ import com.todotchi.backend.entity.Closet;
+ import com.todotchi.backend.entity.Shop;
+ import com.todotchi.backend.entity.ToDotchi;
++import com.todotchi.backend.exception.ForbiddenAccessException;
++import com.todotchi.backend.exception.ResourceNotFoundException;
+ import com.todotchi.backend.initializer.DataInitializer;
+ import com.todotchi.backend.repository.ClosetRepository;
+ import com.todotchi.backend.repository.ToDotchiRepository;
+@@ -37,14 +39,22 @@ public class ToDotchiService {
+     }
+ 
+     /**
+-     * Retrieve a ToDotchi by its ID
++     * Retrieve a ToDotchi by its ID and check that it belongs to the logged-in user.
+      *
+      * @param id ID of TODotchi
++     * @param mail mail of the logged-in user
+      * @return found ToDotchi
+-     * @throws RuntimeException if no ToDotchi with the given ID is found
++     * @throws ResourceNotFoundException if no ToDotchi with the given ID is found
++     * @throws ForbiddenAccessException if the ToDotchi does not belong to the logged-in user
+      */
++    @Transactional
+     public ToDotchi getById(int id, String mail){
+-        return toDotchiRepository.findById(id).orElseThrow(() -> new RuntimeException("ToDotchi not found"));
++        ToDotchi toDotchi = toDotchiRepository.findById(id)
++                .orElseThrow(() -> new ResourceNotFoundException("ToDotchi not found"));
++        if (!toDotchi.getOwner().getMail().equals(mail)) {
++            throw new ForbiddenAccessException("This ToDotchi does not belong to you");
++        }
++        return toDotchi;
+     }
+ 
+ 
