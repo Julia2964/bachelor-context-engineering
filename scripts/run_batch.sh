@@ -110,13 +110,20 @@ run_in_results() {               # is run_id already in results.csv?
 }
 
 wait_for_app() {
-  local waited=0
+  local waited=0 restarted=0
   until "${COMPOSE[@]}" logs app 2>&1 | grep -q "Started DemoApplication"; do
     sleep 5; waited=$((waited + 5))
     if (( waited >= APP_START_TIMEOUT )); then return 1; fi
-    # stop waiting early if the app container has already exited (e.g. build/compile error)
+    # app container has exited
     if [[ -z $("${COMPOSE[@]}" ps -q --status running app 2>/dev/null) ]] && (( waited > 30 )); then
-      return 1
+      # the app started before the database was ready (race on first start): restart the app once
+      if (( ! restarted )) && "${COMPOSE[@]}" logs app 2>&1 | grep -q "Connection to db:5432 refused"; then
+        log "App started before the database was ready, restarting the app once"
+        "${COMPOSE[@]}" up -d app > /dev/null 2>&1
+        restarted=1; waited=0
+        continue
+      fi
+      return 1   # e.g. compile error -> app did not start
     fi
   done
 }
