@@ -48,6 +48,14 @@
 | 12 | No case returns 500                                  | all responses |
 Total: 12 
 
+Details of the acceptance test (`main/acceptance/T04/http.sh`):
+- Order: own access as A (C10) → snapshot of A's ToDotchi → foreign access as B (C1–C8, DELETE last)
+  → A's ToDotchi unchanged (C11, whole row compared) → non-existent id 999999 (C9: POST food and DELETE)
+  → no response 500 in the whole test (C12).
+- C2–C6 send a real shop item of the matching category, so the request body is valid.
+- C9 uses only ToDotchi-id endpoints: for `GET /{accountId}` with a non-existent account both 403
+  (not your account) and 404 are reasonable answers, so it is not tested.
+
 ## Scope rules
 - Allowed: backend source code
 - Forbidden: frontend, `DataInitializer`, `seed-data/`, acceptance tests

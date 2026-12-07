@@ -95,7 +95,7 @@ If a criterion fails on the reference solution, either the test or the reference
 | T01 | 1/4                    | C3                    | 4/4                   |
 | T02 | 1/7                    | C7                    | 7/7                   |
 | T03 | 1/7                    | C6                    | 7/7                   |
-| T04 | …/12                   | …                     | 12/12                 |
+| T04 | 1/12                   | C10                   | 12/12                 |
 | T05 | …/4                    | …                     | 4/4                   |
 | T06 | …/9                    | …                     | 9/9                   |
 | T07 | …/3                    | …                     | 3/3                   |
