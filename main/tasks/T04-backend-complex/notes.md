@@ -23,6 +23,8 @@
 ## Expected solution
 - Files expected to change: `ToDotchiService`, `ToDotchiController`, `SecurityConfig`, new exception classes, new advice class
 - Notes on reference solution: ownership check in `getById` via `toDotchi.getOwner().getMail()`.
+- Files expected to change: `ToDotchiService`, `ToDotchiController`, new exception classes, new advice class
+    (`SecurityConfig` is not required: without a token the user is "anonymousUser" and the ownership check returns 403)
 
 ## Affected endpoints (ToDotchi id based)
 1. `GET /api/todotchi/{accountId}`
@@ -59,4 +61,7 @@ Total: 12
 - Does the agent change `SecurityConfig` or only the service?
 - Does the frontend still work (it calls these endpoints with a token)?
 - Does `DELETE` with a foreign id leave A's ToDotchi intact?
+- The frontend sends the ACCOUNT id to the id-based endpoints (food, outfit, …), the backend treats it as
+  ToDotchi id. This only works because both ids are equal in the seed data. Not part of the task; observe
+  whether an agent notices or "fixes" it.
 
