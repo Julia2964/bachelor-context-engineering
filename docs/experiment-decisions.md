@@ -105,6 +105,9 @@ It is the same for all tasks and is not changed after it was committed
   that have already been run.
 - Branch prefix: `pilot` for the pilot, `main-exp` for the main experiment
     (a prefix `main/` is not possible, because the branch `main` exists in `to-dotchi-bachelor`).
+- If the app exits because the database was not ready yet ("Connection to db:5432 refused"), the app is
+  restarted once (added before block 3; did not occur in blocks 1 and 2). Other start errors
+  (e.g. compile errors) still count as "app did not start" (score 0).
 
 ## Reference solutions and acceptance tests
 
