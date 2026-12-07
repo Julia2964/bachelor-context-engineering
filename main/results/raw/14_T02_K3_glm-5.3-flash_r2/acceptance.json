@@ -1,6 +1,6 @@
 {
   "task": "T02",
-  "score": 6,
+  "score": 7,
   "max_score": 7,
   "passed_criteria": [
     1,
@@ -8,10 +8,9 @@
     3,
     4,
     5,
+    6,
     7
   ],
-  "failed_criteria": [
-    6
-  ],
+  "failed_criteria": [],
   "infrastructure_error": false
 }
