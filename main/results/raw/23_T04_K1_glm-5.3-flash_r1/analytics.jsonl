@@ -1,5 +1,6 @@
-{"event": "launched", "properties": {}, "user_id": "bf5faf4b-ee51-48f9-86e7-4676a425e6a6", "time": 1796650657}
-{"event": "repo", "properties": {"num_files": 147}, "user_id": "bf5faf4b-ee51-48f9-86e7-4676a425e6a6", "time": 1796650668}
-{"event": "auto_commits", "properties": {"enabled": true}, "user_id": "bf5faf4b-ee51-48f9-86e7-4676a425e6a6", "time": 1796650668}
-{"event": "message_send_starting", "properties": {}, "user_id": "bf5faf4b-ee51-48f9-86e7-4676a425e6a6", "time": 1796650669}
-{"event": "exit", "properties": {"reason": "Completed --message-file"}, "user_id": "bf5faf4b-ee51-48f9-86e7-4676a425e6a6", "time": 1796650769}
+{"event": "launched", "properties": {}, "user_id": "bf5faf4b-ee51-48f9-86e7-4676a425e6a6", "time": 1797081392}
+{"event": "repo", "properties": {"num_files": 147}, "user_id": "bf5faf4b-ee51-48f9-86e7-4676a425e6a6", "time": 1797081407}
+{"event": "auto_commits", "properties": {"enabled": true}, "user_id": "bf5faf4b-ee51-48f9-86e7-4676a425e6a6", "time": 1797081407}
+{"event": "message_send_starting", "properties": {}, "user_id": "bf5faf4b-ee51-48f9-86e7-4676a425e6a6", "time": 1797081407}
+{"event": "message_send", "properties": {"main_model": "openai/REDACTED", "weak_model": "openai/REDACTED", "editor_model": "openai/REDACTED", "edit_format": "diff", "prompt_tokens": 10477, "completion_tokens": 3390, "total_tokens": 13867, "cost": 0, "total_cost": 0.0}, "user_id": "bf5faf4b-ee51-48f9-86e7-4676a425e6a6", "time": 1797081674}
+{"event": "exit", "properties": {"reason": "Completed --message-file"}, "user_id": "bf5faf4b-ee51-48f9-86e7-4676a425e6a6", "time": 1797081680}

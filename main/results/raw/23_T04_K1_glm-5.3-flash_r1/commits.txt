@@ -1,0 +1,1 @@
+48d73d8 feat: add central error handling and ToDotchi ownership checks

@@ -17,47 +17,534 @@ va to the chat.
 Added 
 to-dotchi-backend\src\main\java\com\todotchi\backend\repository\ToDotchiReposit
 ory.java to the chat (read-only).
-Added to-dotchi-backend\src\main\java\com\todotchi\backend\entity\ToDotchi.java
-to the chat (read-only).
 Added to-dotchi-backend\src\main\java\com\todotchi\backend\entity\Account.java 
 to the chat (read-only).
 Added 
 to-dotchi-backend\src\main\java\com\todotchi\backend\service\AccountService.jav
 a to the chat (read-only).
+Added to-dotchi-backend\src\main\java\com\todotchi\backend\entity\ToDotchi.java
+to the chat (read-only).
 
-litellm.ServiceUnavailableError: ServiceUnavailableError: OpenAIException - No 
-instance available for service 'glm-5.3-flash'. Try again later.
-The API provider's servers are down or overloaded.
-Retrying in 0.2 seconds...
-litellm.ServiceUnavailableError: ServiceUnavailableError: OpenAIException - No 
-instance available for service 'glm-5.3-flash'. Try again later.
-The API provider's servers are down or overloaded.
-Retrying in 0.5 seconds...
-litellm.ServiceUnavailableError: ServiceUnavailableError: OpenAIException - No 
-instance available for service 'glm-5.3-flash'. Try again later.
-The API provider's servers are down or overloaded.
-Retrying in 1.0 seconds...
-litellm.ServiceUnavailableError: ServiceUnavailableError: OpenAIException - No 
-instance available for service 'glm-5.3-flash'. Try again later.
-The API provider's servers are down or overloaded.
-Retrying in 2.0 seconds...
-litellm.ServiceUnavailableError: ServiceUnavailableError: OpenAIException - No 
-instance available for service 'glm-5.3-flash'. Try again later.
-The API provider's servers are down or overloaded.
-Retrying in 4.0 seconds...
-litellm.ServiceUnavailableError: ServiceUnavailableError: OpenAIException - No 
-instance available for service 'glm-5.3-flash'. Try again later.
-The API provider's servers are down or overloaded.
-Retrying in 8.0 seconds...
-litellm.ServiceUnavailableError: ServiceUnavailableError: OpenAIException - No 
-instance available for service 'glm-5.3-flash'. Try again later.
-The API provider's servers are down or overloaded.
-Retrying in 16.0 seconds...
-litellm.ServiceUnavailableError: ServiceUnavailableError: OpenAIException - No 
-instance available for service 'glm-5.3-flash'. Try again later.
-The API provider's servers are down or overloaded.
-Retrying in 32.0 seconds...
-litellm.ServiceUnavailableError: ServiceUnavailableError: OpenAIException - No 
-instance available for service 'glm-5.3-flash'. Try again later.
-The API provider's servers are down or overloaded.
+To implement this I will:                                                      
 
+ 1 Create two small exception types (NotFoundException → 404,                  
+   ForbiddenException → 403) plus a central @RestControllerAdvice that renders 
+   every error as a consistent JSON body (status, error, message).             
+ 2 Move the ownership check into ToDotchiService.getById() (used by all        
+   modify/delete/outfit endpoints) and throw the new exceptions instead of     
+   RuntimeException.                                                           
+ 3 Add the ownership check to getToDotchiByAccountId() and replace its         
+   RuntimeExceptions.                                                          
+ 4 Remove the local try/catch blocks so all errors flow through the central    
+   handler (IllegalArgumentException → 400, EntityNotFoundException → 404).    
+
+Here are the SEARCH/REPLACE blocks:                                            
+
+to-dotchi-backend\src\main\java\com\todotchi\backend\exception\NotFoundExceptio
+n.java                                                                         
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+=======                                                                        
+package com.todotchi.backend.exception;                                        
+                                                                               
+/**                                                                            
+ * Thrown when a requested resource does not exist.                            
+ * Handled centrally by {@link GlobalExceptionHandler} and mapped to HTTP 404  
+Not Found.                                                                     
+ */                                                                            
+public class NotFoundException extends RuntimeException {                      
+                                                                               
+    public NotFoundException(String message) {                                 
+        super(message);                                                        
+    }                                                                          
+}                                                                              
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-backend\src\main\java\com\todotchi\backend\exception\ForbiddenExcepti
+on.java                                                                        
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+=======                                                                        
+package com.todotchi.backend.exception;                                        
+                                                                               
+/**                                                                            
+ * Thrown when the logged-in user tries to access a resource that does not     
+belong to them.                                                                
+ * Handled centrally by {@link GlobalExceptionHandler} and mapped to HTTP 403  
+Forbidden.                                                                     
+ */                                                                            
+public class ForbiddenException extends RuntimeException {                     
+                                                                               
+    public ForbiddenException(String message) {                                
+        super(message);                                                        
+    }                                                                          
+}                                                                              
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-backend\src\main\java\com\todotchi\backend\exception\GlobalExceptionH
+andler.java                                                                    
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+=======                                                                        
+package com.todotchi.backend.exception;                                        
+                                                                               
+import org.springframework.http.HttpStatus;                                    
+import org.springframework.http.ResponseEntity;                                
+import org.springframework.web.bind.annotation.ExceptionHandler;               
+import org.springframework.web.bind.annotation.RestControllerAdvice;           
+                                                                               
+import javax.persistence.EntityNotFoundException;                              
+import java.util.LinkedHashMap;                                                
+import java.util.Map;                                                          
+import java.util.logging.Logger;                                               
+                                                                               
+/**                                                                            
+ * Central error handling for the REST API.                                    
+ * Maps exceptions to HTTP status codes and returns a consistent JSON body     
+ * containing the HTTP status and an error message.                            
+ */                                                                            
+@RestControllerAdvice                                                          
+public class GlobalExceptionHandler {                                          
+                                                                               
+    private static final Logger logger =                                       
+Logger.getLogger(GlobalExceptionHandler.class.getName());                      
+                                                                               
+    /**                                                                        
+     * Handles requests for resources that do not exist.                       
+     *                                                                         
+     * @param ex the thrown NotFoundException                                  
+     * @return 404 Not Found with a JSON error body                            
+     */                                                                        
+    @ExceptionHandler(NotFoundException.class)                                 
+    public ResponseEntity<Map<String, Object>> handleNotFound(NotFoundException
+ex) {                                                                          
+        return buildResponse(HttpStatus.NOT_FOUND, ex.getMessage());           
+    }                                                                          
+                                                                               
+    /**                                                                        
+     * Handles requests for resources that do not belong to the logged-in user.
+     *                                                                         
+     * @param ex the thrown ForbiddenException                                 
+     * @return 403 Forbidden with a JSON error body                            
+     */                                                                        
+    @ExceptionHandler(ForbiddenException.class)                                
+    public ResponseEntity<Map<String, Object>>                                 
+handleForbidden(ForbiddenException ex) {                                       
+        return buildResponse(HttpStatus.FORBIDDEN, ex.getMessage());           
+    }                                                                          
+                                                                               
+    /**                                                                        
+     * Handles invalid requests, e.g. feeding a ToDotchi that is not hungry    
+     * or not having enough coins.                                             
+     *                                                                         
+     * @param ex the thrown IllegalArgumentException                           
+     * @return 400 Bad Request with a JSON error body                          
+     */                                                                        
+    @ExceptionHandler(IllegalArgumentException.class)                          
+    public ResponseEntity<Map<String, Object>>                                 
+handleBadRequest(IllegalArgumentException ex) {                                
+        return buildResponse(HttpStatus.BAD_REQUEST, ex.getMessage());         
+    }                                                                          
+                                                                               
+    /**                                                                        
+     * Handles missing referenced entities, e.g. clothing items that do not    
+exist.                                                                         
+     *                                                                         
+     * @param ex the thrown EntityNotFoundException                            
+     * @return 404 Not Found with a JSON error body                            
+     */                                                                        
+    @ExceptionHandler(EntityNotFoundException.class)                           
+    public ResponseEntity<Map<String, Object>>                                 
+handleEntityNotFound(EntityNotFoundException ex) {                             
+        return buildResponse(HttpStatus.NOT_FOUND, ex.getMessage());           
+    }                                                                          
+                                                                               
+    /**                                                                        
+     * Builds the consistent JSON error response.                              
+     *                                                                         
+     * @param status  HTTP status to return                                    
+     * @param message error message                                            
+     * @return ResponseEntity with a JSON body containing status and message   
+     */                                                                        
+    private ResponseEntity<Map<String, Object>> buildResponse(HttpStatus       
+status, String message) {                                                      
+        logger.warning("Returning " + status.value() + " (" +                  
+status.getReasonPhrase() + "): " + message);                                   
+                                                                               
+        Map<String, Object> body = new LinkedHashMap<>();                      
+        body.put("status", status.value());                                    
+        body.put("error", status.getReasonPhrase());                           
+        body.put("message", message);                                          
+                                                                               
+        return ResponseEntity.status(status).body(body);                       
+    }                                                                          
+}                                                                              
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-backend\src\main\java\com\todotchi\backend\service\ToDotchiService.ja
+va                                                                             
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+import com.todotchi.backend.entity.ToDotchi;                                   
+import com.todotchi.backend.initializer.DataInitializer;                       
+=======                                                                        
+import com.todotchi.backend.entity.ToDotchi;                                   
+import com.todotchi.backend.exception.ForbiddenException;                      
+import com.todotchi.backend.exception.NotFoundException;                       
+import com.todotchi.backend.initializer.DataInitializer;                       
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-backend\src\main\java\com\todotchi\backend\service\ToDotchiService.ja
+va                                                                             
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+    /**                                                                        
+     * Retrieve a ToDotchi by its ID                                           
+     *                                                                         
+     * @param id ID of TODotchi                                                
+     * @return found ToDotchi                                                  
+     * @throws RuntimeException if no ToDotchi with the given ID is found      
+     */                                                                        
+    public ToDotchi getById(int id, String mail){                              
+        return toDotchiRepository.findById(id).orElseThrow(() -> new           
+RuntimeException("ToDotchi not found"));                                       
+    }                                                                          
+=======                                                                        
+    /**                                                                        
+     * Retrieve a ToDotchi by its ID and verify that it belongs to the         
+logged-in user.                                                                
+     *                                                                         
+     * @param id ID of ToDotchi                                                
+     * @param mail mail of the logged-in user                                  
+     * @return found ToDotchi                                                  
+     * @throws NotFoundException if no ToDotchi with the given ID is found     
+     * @throws ForbiddenException if the ToDotchi does not belong to the       
+logged-in user                                                                 
+     */                                                                        
+    @Transactional                                                             
+    public ToDotchi getById(int id, String mail){                              
+        ToDotchi toDotchi = toDotchiRepository.findById(id)                    
+                .orElseThrow(() -> new NotFoundException("ToDotchi not         
+found"));                                                                      
+                                                                               
+        if (!toDotchi.getOwner().getMail().equals(mail)) {                     
+            throw new ForbiddenException("ToDotchi does not belong to the      
+logged-in user");                                                              
+        }                                                                      
+                                                                               
+        return toDotchi;                                                       
+    }                                                                          
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-backend\src\main\java\com\todotchi\backend\controller\ToDotchiControl
+ler.java                                                                       
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+import com.todotchi.backend.entity.ToDotchi;                                   
+import com.todotchi.backend.initializer.DataInitializer;                       
+=======                                                                        
+import com.todotchi.backend.entity.ToDotchi;                                   
+import com.todotchi.backend.exception.ForbiddenException;                      
+import com.todotchi.backend.exception.NotFoundException;                       
+import com.todotchi.backend.initializer.DataInitializer;                       
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-backend\src\main\java\com\todotchi\backend\controller\ToDotchiControl
+ler.java                                                                       
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+    /**                                                                        
+     * Retrieves the ToDotchi belonging to the given Account ID.               
+     *                                                                         
+     * @param accountId the ID of the Account whose ToDotchi is requested      
+     * @return a ToDotchiDto containing the ToDotchi's data                    
+     * @throws RuntimeException if the Account or ToDotchi is not found        
+     */                                                                        
+    @GetMapping("/{accountId}")                                                
+    public ToDotchiDto getToDotchiByAccountId(@PathVariable int accountId) {   
+        logger.info("Received Account ID: " + accountId);                      
+                                                                               
+        Account account = accountService.getById(accountId);                   
+        if (account == null) {                                                 
+            throw new RuntimeException("Account not found");                   
+        }                                                                      
+                                                                               
+        ToDotchi toDotchi = toDotchiRepository.findByOwner(account)            
+                .orElseThrow(() -> new RuntimeException("ToDotchi not found for
+account"));                                                                    
+=======                                                                        
+    /**                                                                        
+     * Retrieves the ToDotchi belonging to the given Account ID.               
+     * Only the logged-in owner of the account may access it.                  
+     *                                                                         
+     * @param accountId the ID of the Account whose ToDotchi is requested      
+     * @return a ToDotchiDto containing the ToDotchi's data                    
+     * @throws NotFoundException if the Account or ToDotchi is not found       
+     * @throws ForbiddenException if the account does not belong to the        
+logged-in user                                                                 
+     */                                                                        
+    @GetMapping("/{accountId}")                                                
+    public ToDotchiDto getToDotchiByAccountId(@PathVariable int accountId) {   
+        logger.info("Received Account ID: " + accountId);                      
+                                                                               
+        String mail =                                                          
+SecurityContextHolder.getContext().getAuthentication().getName();              
+                                                                               
+        Account account = accountService.getById(accountId);                   
+        if (account == null) {                                                 
+            throw new NotFoundException("Account not found");                  
+        }                                                                      
+                                                                               
+        if (!account.getMail().equals(mail)) {                                 
+            throw new ForbiddenException("ToDotchi does not belong to the      
+logged-in user");                                                              
+        }                                                                      
+                                                                               
+        ToDotchi toDotchi = toDotchiRepository.findByOwner(account)            
+                .orElseThrow(() -> new NotFoundException("ToDotchi not found   
+for account"));                                                                
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-backend\src\main\java\com\todotchi\backend\controller\ToDotchiControl
+ler.java                                                                       
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+        ToDotchi toDotchi = service.getById(id, mail);                         
+        try {                                                                  
+            service.feed(item, toDotchi);                                      
+            return ResponseEntity.ok("{\"message\":\"Feeding successful\"}");  
+        }catch (IllegalArgumentException e){                                   
+                return ResponseEntity.badRequest().body(e.getMessage());       
+            }                                                                  
+    }                                                                          
+=======                                                                        
+        ToDotchi toDotchi = service.getById(id, mail);                         
+        service.feed(item, toDotchi);                                          
+        return ResponseEntity.ok("{\"message\":\"Feeding successful\"}");      
+    }                                                                          
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-backend\src\main\java\com\todotchi\backend\controller\ToDotchiControl
+ler.java                                                                       
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+        try {                                                                  
+            service.drink(item, toDotchi);                                     
+            return ResponseEntity.ok("{\"message\":\"Drinking successful\"}"); 
+        } catch (IllegalArgumentException e) {                                 
+            return ResponseEntity.badRequest().body(e.getMessage());           
+        }                                                                      
+    }                                                                          
+=======                                                                        
+        service.drink(item, toDotchi);                                         
+        return ResponseEntity.ok("{\"message\":\"Drinking successful\"}");     
+    }                                                                          
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-backend\src\main\java\com\todotchi\backend\controller\ToDotchiControl
+ler.java                                                                       
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+        try {                                                                  
+            service.fun(item, toDotchi);                                       
+            return ResponseEntity.ok("{\"message\":\"Fun successful\"}");      
+        } catch (IllegalArgumentException e) {                                 
+            return ResponseEntity.badRequest().body(e.getMessage());           
+        }                                                                      
+    }                                                                          
+=======                                                                        
+        service.fun(item, toDotchi);                                           
+        return ResponseEntity.ok("{\"message\":\"Fun successful\"}");          
+    }                                                                          
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-backend\src\main\java\com\todotchi\backend\controller\ToDotchiControl
+ler.java                                                                       
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+        try {                                                                  
+            service.learn(item, toDotchi);                                     
+            return ResponseEntity.ok("{\"message\":\"Learning successful\"}"); 
+        } catch (IllegalArgumentException e) {                                 
+            return ResponseEntity.badRequest().body(e.getMessage());           
+        }                                                                      
+    }                                                                          
+=======                                                                        
+        service.learn(item, toDotchi);                                         
+        return ResponseEntity.ok("{\"message\":\"Learning successful\"}");     
+    }                                                                          
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-backend\src\main\java\com\todotchi\backend\controller\ToDotchiControl
+ler.java                                                                       
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+        try {                                                                  
+            service.sport(item, toDotchi);                                     
+            return ResponseEntity.ok("{\"message\":\"Sport successful\"}");    
+        } catch (IllegalArgumentException e) {                                 
+            return ResponseEntity.badRequest().body(e.getMessage());           
+        }                                                                      
+    }                                                                          
+=======                                                                        
+        service.sport(item, toDotchi);                                         
+        return ResponseEntity.ok("{\"message\":\"Sport successful\"}");        
+    }                                                                          
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-backend\src\main\java\com\todotchi\backend\controller\ToDotchiControl
+ler.java                                                                       
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+    @PostMapping("/create")                                                    
+    public ResponseEntity<?> createToDotchi(@RequestBody ToDotchiDto dto) {    
+        try {                                                                  
+            String mail =                                                      
+SecurityContextHolder.getContext().getAuthentication().getName();              
+            Account account = accountService.findByMail(mail);                 
+            if (account == null) {                                             
+                return ResponseEntity.status(404).body("Account not found");   
+            }                                                                  
+                                                                               
+            ToDotchi toDotchi = new ToDotchi();                                
+            toDotchi.setName(dto.getName());                                   
+            toDotchi.setOwner(account);                                        
+            toDotchi.setLastMeal(LocalDateTime.now());                         
+            toDotchi.setLastDrink(LocalDateTime.now());                        
+            toDotchi.setLastFun(LocalDateTime.now());                          
+            toDotchi.setLastLearn(LocalDateTime.now());                        
+            toDotchi.setLastSport(LocalDateTime.now());                        
+                                                                               
+            toDotchi = service.save(toDotchi);                                 
+            logger.info("Saved ToDotchi with id: " + toDotchi.getId());        
+                                                                               
+            return ResponseEntity.status(201).build();                         
+        } catch (Exception e) {                                                
+            e.printStackTrace();                                               
+            return ResponseEntity.status(500).body("Server error: " +          
+e.getMessage());                                                               
+        }                                                                      
+    }                                                                          
+=======                                                                        
+    @PostMapping("/create")                                                    
+    public ResponseEntity<?> createToDotchi(@RequestBody ToDotchiDto dto) {    
+        String mail =                                                          
+SecurityContextHolder.getContext().getAuthentication().getName();              
+        Account account = accountService.findByMail(mail);                     
+        if (account == null) {                                                 
+            throw new NotFoundException("Account not found");                  
+        }                                                                      
+                                                                               
+        ToDotchi toDotchi = new ToDotchi();                                    
+        toDotchi.setName(dto.getName());                                       
+        toDotchi.setOwner(account);                                            
+        toDotchi.setLastMeal(LocalDateTime.now());                             
+        toDotchi.setLastDrink(LocalDateTime.now());                            
+        toDotchi.setLastFun(LocalDateTime.now());                              
+        toDotchi.setLastLearn(LocalDateTime.now());                            
+        toDotchi.setLastSport(LocalDateTime.now());                            
+                                                                               
+        toDotchi = service.save(toDotchi);                                     
+        logger.info("Saved ToDotchi with id: " + toDotchi.getId());            
+                                                                               
+        return ResponseEntity.status(201).build();                             
+    }                                                                          
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-backend\src\main\java\com\todotchi\backend\controller\ToDotchiControl
+ler.java                                                                       
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+    @DeleteMapping("/{id}")                                                    
+    public ResponseEntity<Void> deleteToDotchi(@PathVariable int id) {         
+        String mail =                                                          
+SecurityContextHolder.getContext().getAuthentication().getName();              
+        ToDotchi toDotchi = service.getById(id, mail);                         
+        if (toDotchi != null) {                                                
+            service.delete(toDotchi);                                          
+            return ResponseEntity.ok().build();                                
+        } else {                                                               
+            return ResponseEntity.notFound().build();                          
+        }                                                                      
+    }                                                                          
+=======                                                                        
+    @DeleteMapping("/{id}")                                                    
+    public ResponseEntity<Void> deleteToDotchi(@PathVariable int id) {         
+        String mail =                                                          
+SecurityContextHolder.getContext().getAuthentication().getName();              
+        ToDotchi toDotchi = service.getById(id, mail);                         
+        service.delete(toDotchi);                                              
+        return ResponseEntity.ok().build();                                    
+    }                                                                          
+>>>>>>> REPLACE                                                                
+                                                                               
+
+Assumptions made:                                                              
+
+ 1 The logged-in user is identified via SecurityContextHolder (JWT subject =   
+   mail), matching the existing pattern in the controller, and compared against
+   the ToDotchi owner's mail / account mail.                                   
+ 2 Error responses use the JSON shape {"status": <code>, "error": "<reason     
+   phrase>", "message": "<details>"} for all handled errors.                   
+ 3 The local try/catch blocks were removed so domain errors flow through the   
+   central handler (IllegalArgumentException → 400, EntityNotFoundException →  
+   404); successful responses and API paths are unchanged.                     
+ 4 No generic catch-all handler was added, so Spring's default handling of     
+   framework errors (e.g., malformed JSON body → 400) is preserved; none of the
+   handled cases (not found, forbidden, invalid request) produce a 500.        
+ 5 @Transactional was added to ToDotchiService.getById() so the lazy-loaded    
+   owner can be read safely during the ownership check.                        
+
+Tokens: 10k sent, 3.4k received.
+
+to-dotchi-backend\src\main\java\com\todotchi\backend\exception\NotFoundExceptio
+n.java
+
+to-dotchi-backend\src\main\java\com\todotchi\backend\exception\ForbiddenExcepti
+on.java
+
+to-dotchi-backend\src\main\java\com\todotchi\backend\exception\GlobalExceptionH
+andler.java
+Applied edit to 
+to-dotchi-backend\src\main\java\com\todotchi\backend\controller\ToDotchiControl
+ler.java
+Applied edit to 
+to-dotchi-backend\src\main\java\com\todotchi\backend\exception\ForbiddenExcepti
+on.java
+Applied edit to 
+to-dotchi-backend\src\main\java\com\todotchi\backend\exception\GlobalExceptionH
+andler.java
+Applied edit to 
+to-dotchi-backend\src\main\java\com\todotchi\backend\service\ToDotchiService.ja
+va
+Applied edit to 
+to-dotchi-backend\src\main\java\com\todotchi\backend\exception\NotFoundExceptio
+n.java
+Commit 48d73d8 feat: add central error handling and ToDotchi ownership checks

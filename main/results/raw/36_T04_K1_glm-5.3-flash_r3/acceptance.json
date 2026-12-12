@@ -1,11 +1,8 @@
 {
   "task": "T04",
-  "score": 1,
+  "score": 12,
   "max_score": 12,
   "passed_criteria": [
-    10
-  ],
-  "failed_criteria": [
     1,
     2,
     3,
@@ -15,8 +12,10 @@
     7,
     8,
     9,
+    10,
     11,
     12
   ],
+  "failed_criteria": [],
   "infrastructure_error": false
 }

@@ -108,6 +108,12 @@ It is the same for all tasks and is not changed after it was committed
 - If the app exits because the database was not ready yet ("Connection to db:5432 refused"), the app is
   restarted once (added before block 3; did not occur in blocks 1 and 2). Other start errors
   (e.g. compile errors) still count as "app did not start" (score 0).
+- Infrastructure errors: a run is repeated with `--run <id>` if no model response arrived at all
+    (provider error, empty response, no response within the time limit) or if the environment failed
+    (Docker). Runs in which the model answered and then hit the time limit count as timeout (failed).
+- Runs interrupted by the test machine (sleep, shutdown) are repeated.
+- Raw data of first attempts is kept in `main/results/raw/_repeated/`; every repeated or rescored run
+  is listed in `main/results/repeated-runs.md`.
 
 ## Reference solutions and acceptance tests
 

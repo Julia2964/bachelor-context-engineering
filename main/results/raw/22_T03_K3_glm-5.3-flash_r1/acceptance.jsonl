@@ -1,7 +1,7 @@
-{"task":"T03","criterion":1,"passed":false,"check":"http","description":"empty title returns 400"}
-{"task":"T03","criterion":2,"passed":false,"check":"http","description":"title with 251 characters returns 400"}
-{"task":"T03","criterion":3,"passed":false,"check":"http","description":"workload 0 and 4 return 400"}
-{"task":"T03","criterion":4,"passed":false,"check":"http","description":"missing dueDate returns 400"}
-{"task":"T03","criterion":5,"passed":false,"check":"http","description":"missing category returns 400"}
+{"task":"T03","criterion":1,"passed":true,"check":"http","description":"empty title returns 400"}
+{"task":"T03","criterion":2,"passed":true,"check":"http","description":"title with 251 characters returns 400"}
+{"task":"T03","criterion":3,"passed":true,"check":"http","description":"workload 0 and 4 return 400"}
+{"task":"T03","criterion":4,"passed":true,"check":"http","description":"missing dueDate returns 400"}
+{"task":"T03","criterion":5,"passed":true,"check":"http","description":"missing category returns 400"}
 {"task":"T03","criterion":6,"passed":true,"check":"http+sql","description":"valid request returns 200 and the to-do is saved"}
-{"task":"T03","criterion":7,"passed":false,"check":"http","description":"error responses are JSON with status 400 and name the invalid field"}
+{"task":"T03","criterion":7,"passed":true,"check":"http","description":"error responses are JSON with status 400 and name the invalid field"}

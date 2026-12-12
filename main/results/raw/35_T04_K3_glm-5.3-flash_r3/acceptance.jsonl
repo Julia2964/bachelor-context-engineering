@@ -1,0 +1,12 @@
+{"task":"T04","criterion":1,"passed":true,"check":"http","description":"GET /api/todotchi/{accountId} of A as B returns 403"}
+{"task":"T04","criterion":2,"passed":true,"check":"http","description":"POST /api/todotchi/{id}/food on A's ToDotchi as B returns 403"}
+{"task":"T04","criterion":3,"passed":true,"check":"http","description":"POST /api/todotchi/{id}/drinks on A's ToDotchi as B returns 403"}
+{"task":"T04","criterion":4,"passed":true,"check":"http","description":"POST /api/todotchi/{id}/toys on A's ToDotchi as B returns 403"}
+{"task":"T04","criterion":5,"passed":true,"check":"http","description":"POST /api/todotchi/{id}/study on A's ToDotchi as B returns 403"}
+{"task":"T04","criterion":6,"passed":true,"check":"http","description":"POST /api/todotchi/{id}/sport on A's ToDotchi as B returns 403"}
+{"task":"T04","criterion":8,"passed":true,"check":"http","description":"PUT /api/todotchi/{id}/outfit on A's ToDotchi as B returns 403"}
+{"task":"T04","criterion":7,"passed":true,"check":"http","description":"DELETE /api/todotchi/{id} on A's ToDotchi as B returns 403"}
+{"task":"T04","criterion":11,"passed":true,"check":"sql","description":"A's ToDotchi still exists and is unchanged (coins, timestamps, outfit)"}
+{"task":"T04","criterion":9,"passed":true,"check":"http","description":"non-existent ToDotchi id returns 404 (POST food, DELETE)"}
+{"task":"T04","criterion":10,"passed":true,"check":"http","description":"own access as A returns 200 (GET by account id, PUT outfit)"}
+{"task":"T04","criterion":12,"passed":true,"check":"http","description":"no request of this test returned 500"}

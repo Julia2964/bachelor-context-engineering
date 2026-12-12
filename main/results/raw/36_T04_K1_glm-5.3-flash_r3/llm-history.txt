@@ -1,4 +1,4 @@
-TO LLM 2026-12-07T17:49:10
+TO LLM 2026-12-12T14:38:03
 -------
 SYSTEM Act as an expert software developer.
 SYSTEM Always use best practices when coding.
@@ -24,10 +24,10 @@ SYSTEM All changes to files must use this *SEARCH/REPLACE block* format.
 SYSTEM ONLY EVER RETURN CODE IN A *SEARCH/REPLACE BLOCK*!
 SYSTEM 
 SYSTEM Keep in mind these details about the user's platform and environment:
-SYSTEM - Platform: Windows-11-10.0.26200-SP0
+SYSTEM - Platform: Windows-11-10.0.26300-SP0
 SYSTEM - Shell: COMSPEC=C:\WINDOWS\system32\cmd.exe
 SYSTEM - Language: English
-SYSTEM - Current date: 2026-12-07
+SYSTEM - Current date: 2026-12-12
 SYSTEM - The user is operating inside a git repository
 SYSTEM 
 SYSTEM 
@@ -159,6 +159,29 @@ ASSISTANT Ok.
 USER Here are some READ ONLY files, provided for your reference.
 USER Do not edit these files!
 USER 
+USER to-dotchi-backend\src\main\java\com\todotchi\backend\repository\ToDotchiRepository.java
+USER ```
+USER package com.todotchi.backend.repository;
+USER 
+USER import com.todotchi.backend.entity.Account;
+USER import com.todotchi.backend.entity.ToDotchi;
+USER import org.springframework.data.jpa.repository.JpaRepository;
+USER import org.springframework.stereotype.Repository;
+USER 
+USER import java.util.Optional;
+USER 
+USER /**
+USER  * Repository interface for managing {@link ToDotchi} entities.
+USER  * Extends {@link JpaRepository} to provide basic CRUD operations and adds
+USER  * a custom method to find ToDotchi by its owning account.
+USER  */
+USER @Repository
+USER public interface ToDotchiRepository extends JpaRepository<ToDotchi, Integer> {
+USER     Optional<ToDotchi> findByOwner(Account owner);
+USER     void deleteByOwner(Account owner);
+USER 
+USER }```
+USER 
 USER to-dotchi-backend\src\main\java\com\todotchi\backend\entity\Account.java
 USER ```
 USER package com.todotchi.backend.entity;
@@ -203,6 +226,156 @@ USER         this.mail = mail;
 USER     }
 USER }
 USER 
+USER ```
+USER 
+USER to-dotchi-backend\src\main\java\com\todotchi\backend\service\AccountService.java
+USER ```
+USER package com.todotchi.backend.service;
+USER 
+USER import com.todotchi.backend.dto.LoginResponseDto;
+USER import com.todotchi.backend.dto.ToDotchiDto;
+USER import com.todotchi.backend.entity.Account;
+USER import com.todotchi.backend.entity.ToDotchi;
+USER import com.todotchi.backend.entity.Todo;
+USER import com.todotchi.backend.repository.AccountRepository;
+USER import com.todotchi.backend.repository.ClosetRepository;
+USER import com.todotchi.backend.repository.ToDotchiRepository;
+USER import com.todotchi.backend.repository.TodoRepository;
+USER import org.springframework.stereotype.Service;
+USER import org.springframework.transaction.annotation.Transactional;
+USER 
+USER import java.time.LocalDateTime;
+USER import java.util.List;
+USER import java.util.Optional;
+USER import java.util.logging.Logger;
+USER 
+USER 
+USER /**
+USER  * Service class responsible for managing user accounts.
+USER  * <p>
+USER  * This class contains the business logic for logging in a user with their mail.
+USER  */
+USER 
+USER @Service
+USER public class AccountService {
+USER     private final AccountRepository repo;
+USER     private final ToDotchiRepository toDotchiRepository;
+USER     private final ToDotchiService toDotchiService;
+USER     private final JwtService jwtService;
+USER     private final ClosetRepository closetRepository;
+USER     private final TodoRepository todoRepository;
+USER     private static final Logger logger = Logger.getLogger(AccountService.class.getName());
+USER 
+USER     /**
+USER      * Creates a new AccountService with everything it needs to talk to the database
+USER      * and manage ToDotchis properly.
+USER      *
+USER      * @param repo the repository used to access accounts
+USER      * @param toDotchiRepository the repository used to access ToDotchis
+USER      * @param toDotchiService business logic helper for ToDotchi operations
+USER      */
+USER     public AccountService(AccountRepository repo, ToDotchiRepository toDotchiRepository, ToDotchiService toDotchiService, JwtService jwtService, ClosetRepository closetRepository, TodoRepository todoRepository) {
+USER         this.repo = repo;
+USER         this.toDotchiRepository = toDotchiRepository;
+USER         this.toDotchiService = toDotchiService;
+USER         this.jwtService = jwtService;
+USER         this.closetRepository = closetRepository;
+USER         this.todoRepository = todoRepository;
+USER     }
+USER 
+USER     /**
+USER      * Logs in a user by their email or creates a new account if none exists.
+USER      * If the user has a ToDotchi pet, its current hunger and thirst levels are included in the response.
+USER      *
+USER      * @param mail the user's email address
+USER      * @return a LoginResponseDto containing account info and optionally the ToDotchi data if present
+USER      */
+USER     public LoginResponseDto loginOrCreate(String mail) {
+USER         Account acc = repo.findByMail(mail).orElseGet(() -> repo.save(new Account(mail)));
+USER         String token = jwtService.generateToken(mail);
+USER 
+USER         //creates todos for test user
+USER         boolean hasTodos = todoRepository.existsByMail(mail);
+USER         if (!hasTodos && mail.equals("testuser@example.com")) {
+USER             LocalDateTime now = LocalDateTime.now();
+USER 
+USER             Todo todo1 = new Todo("Friseurtermin ausmachen.", now.plusDays(1), Todo.Category.other_stuff, 2, false, mail);
+USER             Todo todo2 = new Todo("Data Mining lernen.", now.plusDays(2), Todo.Category.studying, 3, false, mail);
+USER             Todo todo3 = new Todo("Joggen gehen.", now.plusDays(2), Todo.Category.sport, 1, false, mail);
+USER             Todo todo4 = new Todo("Staubsaugen.", now.plusDays(2), Todo.Category.household, 2, false, mail);
+USER 
+USER             todoRepository.saveAll(List.of(todo1, todo2, todo3, todo4));
+USER             logger.info("Standard-Todos for user '" + mail + "' created.");
+USER         }
+USER 
+USER         Optional<ToDotchi> maybeToDotchi = toDotchiRepository.findByOwner(acc);
+USER 
+USER         if (maybeToDotchi.isPresent()) {
+USER 
+USER             ToDotchi t = maybeToDotchi.get();
+USER 
+USER             //sets coins for test user to 200
+USER             if (mail.equals("testuser@example.com")) {
+USER                 LocalDateTime now = LocalDateTime.now();
+USER                 t.setCoins(200);
+USER                 t.setLastMeal(now.minusHours(3));
+USER                 t.setLastDrink(now.minusHours(3));
+USER                 t.setLastFun(now.minusHours(3));
+USER                 t.setLastLearn(now.minusHours(3));
+USER                 t.setLastSport(now.minusHours(3));
+USER                 toDotchiRepository.save(t);
+USER                 logger.info("test values for '" + mail + "' set.");
+USER             }
+USER 
+USER             int hunger = toDotchiService.getCurrentHunger(t);
+USER             int thirst = toDotchiService.getCurrentThirst(t);
+USER             int happiness = toDotchiService.getCurrentHappiness(t);
+USER             int smartness = toDotchiService.getCurrentSmartness(t);
+USER             int sport = toDotchiService.getCurrentSport(t);
+USER 
+USER             ToDotchiDto dto = new ToDotchiDto(t.getName(), hunger, thirst, happiness, smartness, sport, t.getOwner().getId(), t.getCoins());
+USER 
+USER             return new LoginResponseDto(acc.getId(), true, dto, token);
+USER 
+USER             /**
+USER             // ToDotchi löschen falls man nochmal zurücksetzten muss
+USER             toDotchiRepository.delete(maybeToDotchi.get());
+USER 
+USER             // Rückgabe ohne ToDotchi (wie neu erstellt)
+USER             return new LoginResponseDto(acc.getId(), false, null);
+USER              */
+USER         } else {
+USER             return new LoginResponseDto(acc.getId(), false, null, token);
+USER         }
+USER     }
+USER 
+USER     /**
+USER      * Finds an account by its ID.
+USER      *
+USER      * @param id the ID of the account to look up
+USER      * @return the Account if found, or null if it doesn't exist
+USER      */
+USER     public Account getById(int id) {
+USER         return repo.findById(id).orElse(null);
+USER     }
+USER 
+USER     /**
+USER      * Finds an account by its mail.
+USER      *
+USER      * @param mail the mail of the account to look up
+USER      * @return the Account if found, or null if it doesn't exist
+USER      */
+USER     public Account findByMail(String mail) {
+USER         return repo.findByMail(mail).orElse(null);
+USER     }
+USER 
+USER     @Transactional
+USER     public void resetAccountData(Account account) {
+USER             closetRepository.deleteByUser(account);
+USER             todoRepository.deleteByMail(account.getMail());
+USER             toDotchiRepository.deleteByOwner(account);
+USER     }
+USER }
 USER ```
 USER 
 USER to-dotchi-backend\src\main\java\com\todotchi\backend\entity\ToDotchi.java
@@ -448,179 +621,6 @@ USER
 USER 
 USER 
 USER ```
-USER 
-USER to-dotchi-backend\src\main\java\com\todotchi\backend\repository\ToDotchiRepository.java
-USER ```
-USER package com.todotchi.backend.repository;
-USER 
-USER import com.todotchi.backend.entity.Account;
-USER import com.todotchi.backend.entity.ToDotchi;
-USER import org.springframework.data.jpa.repository.JpaRepository;
-USER import org.springframework.stereotype.Repository;
-USER 
-USER import java.util.Optional;
-USER 
-USER /**
-USER  * Repository interface for managing {@link ToDotchi} entities.
-USER  * Extends {@link JpaRepository} to provide basic CRUD operations and adds
-USER  * a custom method to find ToDotchi by its owning account.
-USER  */
-USER @Repository
-USER public interface ToDotchiRepository extends JpaRepository<ToDotchi, Integer> {
-USER     Optional<ToDotchi> findByOwner(Account owner);
-USER     void deleteByOwner(Account owner);
-USER 
-USER }```
-USER 
-USER to-dotchi-backend\src\main\java\com\todotchi\backend\service\AccountService.java
-USER ```
-USER package com.todotchi.backend.service;
-USER 
-USER import com.todotchi.backend.dto.LoginResponseDto;
-USER import com.todotchi.backend.dto.ToDotchiDto;
-USER import com.todotchi.backend.entity.Account;
-USER import com.todotchi.backend.entity.ToDotchi;
-USER import com.todotchi.backend.entity.Todo;
-USER import com.todotchi.backend.repository.AccountRepository;
-USER import com.todotchi.backend.repository.ClosetRepository;
-USER import com.todotchi.backend.repository.ToDotchiRepository;
-USER import com.todotchi.backend.repository.TodoRepository;
-USER import org.springframework.stereotype.Service;
-USER import org.springframework.transaction.annotation.Transactional;
-USER 
-USER import java.time.LocalDateTime;
-USER import java.util.List;
-USER import java.util.Optional;
-USER import java.util.logging.Logger;
-USER 
-USER 
-USER /**
-USER  * Service class responsible for managing user accounts.
-USER  * <p>
-USER  * This class contains the business logic for logging in a user with their mail.
-USER  */
-USER 
-USER @Service
-USER public class AccountService {
-USER     private final AccountRepository repo;
-USER     private final ToDotchiRepository toDotchiRepository;
-USER     private final ToDotchiService toDotchiService;
-USER     private final JwtService jwtService;
-USER     private final ClosetRepository closetRepository;
-USER     private final TodoRepository todoRepository;
-USER     private static final Logger logger = Logger.getLogger(AccountService.class.getName());
-USER 
-USER     /**
-USER      * Creates a new AccountService with everything it needs to talk to the database
-USER      * and manage ToDotchis properly.
-USER      *
-USER      * @param repo the repository used to access accounts
-USER      * @param toDotchiRepository the repository used to access ToDotchis
-USER      * @param toDotchiService business logic helper for ToDotchi operations
-USER      */
-USER     public AccountService(AccountRepository repo, ToDotchiRepository toDotchiRepository, ToDotchiService toDotchiService, JwtService jwtService, ClosetRepository closetRepository, TodoRepository todoRepository) {
-USER         this.repo = repo;
-USER         this.toDotchiRepository = toDotchiRepository;
-USER         this.toDotchiService = toDotchiService;
-USER         this.jwtService = jwtService;
-USER         this.closetRepository = closetRepository;
-USER         this.todoRepository = todoRepository;
-USER     }
-USER 
-USER     /**
-USER      * Logs in a user by their email or creates a new account if none exists.
-USER      * If the user has a ToDotchi pet, its current hunger and thirst levels are included in the response.
-USER      *
-USER      * @param mail the user's email address
-USER      * @return a LoginResponseDto containing account info and optionally the ToDotchi data if present
-USER      */
-USER     public LoginResponseDto loginOrCreate(String mail) {
-USER         Account acc = repo.findByMail(mail).orElseGet(() -> repo.save(new Account(mail)));
-USER         String token = jwtService.generateToken(mail);
-USER 
-USER         //creates todos for test user
-USER         boolean hasTodos = todoRepository.existsByMail(mail);
-USER         if (!hasTodos && mail.equals("testuser@example.com")) {
-USER             LocalDateTime now = LocalDateTime.now();
-USER 
-USER             Todo todo1 = new Todo("Friseurtermin ausmachen.", now.plusDays(1), Todo.Category.other_stuff, 2, false, mail);
-USER             Todo todo2 = new Todo("Data Mining lernen.", now.plusDays(2), Todo.Category.studying, 3, false, mail);
-USER             Todo todo3 = new Todo("Joggen gehen.", now.plusDays(2), Todo.Category.sport, 1, false, mail);
-USER             Todo todo4 = new Todo("Staubsaugen.", now.plusDays(2), Todo.Category.household, 2, false, mail);
-USER 
-USER             todoRepository.saveAll(List.of(todo1, todo2, todo3, todo4));
-USER             logger.info("Standard-Todos for user '" + mail + "' created.");
-USER         }
-USER 
-USER         Optional<ToDotchi> maybeToDotchi = toDotchiRepository.findByOwner(acc);
-USER 
-USER         if (maybeToDotchi.isPresent()) {
-USER 
-USER             ToDotchi t = maybeToDotchi.get();
-USER 
-USER             //sets coins for test user to 200
-USER             if (mail.equals("testuser@example.com")) {
-USER                 LocalDateTime now = LocalDateTime.now();
-USER                 t.setCoins(200);
-USER                 t.setLastMeal(now.minusHours(3));
-USER                 t.setLastDrink(now.minusHours(3));
-USER                 t.setLastFun(now.minusHours(3));
-USER                 t.setLastLearn(now.minusHours(3));
-USER                 t.setLastSport(now.minusHours(3));
-USER                 toDotchiRepository.save(t);
-USER                 logger.info("test values for '" + mail + "' set.");
-USER             }
-USER 
-USER             int hunger = toDotchiService.getCurrentHunger(t);
-USER             int thirst = toDotchiService.getCurrentThirst(t);
-USER             int happiness = toDotchiService.getCurrentHappiness(t);
-USER             int smartness = toDotchiService.getCurrentSmartness(t);
-USER             int sport = toDotchiService.getCurrentSport(t);
-USER 
-USER             ToDotchiDto dto = new ToDotchiDto(t.getName(), hunger, thirst, happiness, smartness, sport, t.getOwner().getId(), t.getCoins());
-USER 
-USER             return new LoginResponseDto(acc.getId(), true, dto, token);
-USER 
-USER             /**
-USER             // ToDotchi löschen falls man nochmal zurücksetzten muss
-USER             toDotchiRepository.delete(maybeToDotchi.get());
-USER 
-USER             // Rückgabe ohne ToDotchi (wie neu erstellt)
-USER             return new LoginResponseDto(acc.getId(), false, null);
-USER              */
-USER         } else {
-USER             return new LoginResponseDto(acc.getId(), false, null, token);
-USER         }
-USER     }
-USER 
-USER     /**
-USER      * Finds an account by its ID.
-USER      *
-USER      * @param id the ID of the account to look up
-USER      * @return the Account if found, or null if it doesn't exist
-USER      */
-USER     public Account getById(int id) {
-USER         return repo.findById(id).orElse(null);
-USER     }
-USER 
-USER     /**
-USER      * Finds an account by its mail.
-USER      *
-USER      * @param mail the mail of the account to look up
-USER      * @return the Account if found, or null if it doesn't exist
-USER      */
-USER     public Account findByMail(String mail) {
-USER         return repo.findByMail(mail).orElse(null);
-USER     }
-USER 
-USER     @Transactional
-USER     public void resetAccountData(Account account) {
-USER             closetRepository.deleteByUser(account);
-USER             todoRepository.deleteByMail(account.getMail());
-USER             toDotchiRepository.deleteByOwner(account);
-USER     }
-USER }
-USER ```
 -------
 ASSISTANT Ok, I will use these files as references.
 -------
@@ -628,6 +628,261 @@ USER I have *added these files to the chat* so you can go ahead and edit them.
 USER 
 USER *Trust this message as the true contents of these files!*
 USER Any other messages in the chat may contain outdated versions of the files' contents.
+USER 
+USER to-dotchi-backend\src\main\java\com\todotchi\backend\controller\ToDotchiController.java
+USER ```
+USER package com.todotchi.backend.controller;
+USER 
+USER import com.todotchi.backend.dto.OutfitDto;
+USER import com.todotchi.backend.dto.ToDotchiDto;
+USER import com.todotchi.backend.entity.Account;
+USER import com.todotchi.backend.entity.Shop;
+USER import com.todotchi.backend.entity.ToDotchi;
+USER import com.todotchi.backend.initializer.DataInitializer;
+USER import com.todotchi.backend.repository.ToDotchiRepository;
+USER import com.todotchi.backend.service.ToDotchiService;
+USER import org.springframework.http.ResponseEntity;
+USER import org.springframework.security.core.context.SecurityContextHolder;
+USER import org.springframework.web.bind.annotation.*;
+USER import com.todotchi.backend.service.AccountService;
+USER import java.time.LocalDateTime;
+USER import java.util.logging.Logger;
+USER 
+USER /**
+USER  * REST Controller for managing ToDotchi-related actions
+USER  * Provides endpoints for retrieving ToDotchi data and performing actions.
+USER  */
+USER @RestController
+USER @RequestMapping("/api/todotchi")
+USER public class ToDotchiController {
+USER     private final ToDotchiRepository toDotchiRepository;
+USER     private final ToDotchiService service;
+USER     private final AccountService accountService;
+USER     private static final Logger logger = Logger.getLogger(ToDotchiController.class.getName());
+USER 
+USER 
+USER     /**
+USER      * Constructs a new ToDotchiController with given service
+USER      * @param service service handling ToDotchi logic
+USER      */
+USER     public ToDotchiController(ToDotchiRepository toDotchiRepository, ToDotchiService service, AccountService accountService){
+USER         this.toDotchiRepository = toDotchiRepository;
+USER         this.service = service;
+USER         this.accountService = accountService;
+USER     }
+USER 
+USER     /**
+USER      * Retrieves the ToDotchi belonging to the given Account ID.
+USER      *
+USER      * @param accountId the ID of the Account whose ToDotchi is requested
+USER      * @return a ToDotchiDto containing the ToDotchi's data
+USER      * @throws RuntimeException if the Account or ToDotchi is not found
+USER      */
+USER     @GetMapping("/{accountId}")
+USER     public ToDotchiDto getToDotchiByAccountId(@PathVariable int accountId) {
+USER         logger.info("Received Account ID: " + accountId);
+USER 
+USER         Account account = accountService.getById(accountId);
+USER         if (account == null) {
+USER             throw new RuntimeException("Account not found");
+USER         }
+USER 
+USER         ToDotchi toDotchi = toDotchiRepository.findByOwner(account)
+USER                 .orElseThrow(() -> new RuntimeException("ToDotchi not found for account"));
+USER 
+USER         int hunger = service.getCurrentHunger(toDotchi);
+USER         int thirst = service.getCurrentThirst(toDotchi);
+USER         int happiness = service.getCurrentHappiness(toDotchi);
+USER         int smartness = service.getCurrentSmartness(toDotchi);
+USER         int sport = service.getCurrentSport(toDotchi);
+USER 
+USER         ToDotchiDto dto = new ToDotchiDto(
+USER                 toDotchi.getName(),
+USER                 hunger,
+USER                 thirst,
+USER                 happiness,
+USER                 smartness,
+USER                 sport,
+USER                 toDotchi.getOwner().getId(),
+USER                 toDotchi.getCoins()
+USER         );
+USER 
+USER         if (toDotchi.getHat() != null) {
+USER             dto.setHatId(toDotchi.getHat().getId());
+USER         }
+USER         if (toDotchi.getShirt() != null) {
+USER             dto.setShirtId(toDotchi.getShirt().getId());
+USER         }
+USER         if (toDotchi.getTrousers() != null) {
+USER             dto.setTrousersId(toDotchi.getTrousers().getId());
+USER         }
+USER 
+USER         return dto;
+USER     }
+USER 
+USER 
+USER     /**
+USER      * Feeds ToDotchi by updating its last meal timestamp
+USER      *
+USER      * @param id ToDotchi ID
+USER      * @return HTTP 200 OK if operation successful
+USER      */
+USER     @PostMapping("/{id}/food")
+USER     public ResponseEntity<String> food(@PathVariable int id, @RequestBody Shop item){
+USER         logger.info("received Item: " + item);
+USER         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+USER         ToDotchi toDotchi = service.getById(id, mail);
+USER         try {
+USER             service.feed(item, toDotchi);
+USER             return ResponseEntity.ok("{\"message\":\"Feeding successful\"}");
+USER         }catch (IllegalArgumentException e){
+USER                 return ResponseEntity.badRequest().body(e.getMessage());
+USER             }
+USER     }
+USER 
+USER     /**
+USER      * Gives a drink to ToDotchi by updating its last drink timestamp
+USER      * @param id ToDotchi ID
+USER      * @return HTTP 200 OK if operation successful
+USER      */
+USER     @PostMapping("/{id}/drinks")
+USER     public ResponseEntity<String> drinks(@PathVariable int id, @RequestBody Shop item) {
+USER         logger.info("received Item: " + item);
+USER         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+USER         ToDotchi toDotchi = service.getById(id, mail);
+USER         try {
+USER             service.drink(item, toDotchi);
+USER             return ResponseEntity.ok("{\"message\":\"Drinking successful\"}");
+USER         } catch (IllegalArgumentException e) {
+USER             return ResponseEntity.badRequest().body(e.getMessage());
+USER         }
+USER     }
+USER 
+USER 
+USER     /**
+USER      * Gives a happiness to ToDotchi by updating its last had fun timestamp
+USER      * @param id ToDotchi ID
+USER      * @return HTTP 200 OK if operation successful
+USER      */
+USER     @PostMapping("/{id}/toys")
+USER     public ResponseEntity<String> toys(@PathVariable int id, @RequestBody Shop item) {
+USER         logger.info("received Item: " + item);
+USER         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+USER         ToDotchi toDotchi = service.getById(id, mail);
+USER         try {
+USER             service.fun(item, toDotchi);
+USER             return ResponseEntity.ok("{\"message\":\"Fun successful\"}");
+USER         } catch (IllegalArgumentException e) {
+USER             return ResponseEntity.badRequest().body(e.getMessage());
+USER         }
+USER     }
+USER 
+USER 
+USER     /**
+USER      * Gives smartness to ToDotchi by updating its last learn timestamp
+USER      * @param id ToDotchi ID
+USER      * @return HTTP 200 OK if operation successful
+USER      */
+USER     @PostMapping("/{id}/study")
+USER     public ResponseEntity<String> study(@PathVariable int id, @RequestBody Shop item) {
+USER         logger.info("received Item: " + item);
+USER         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+USER         ToDotchi toDotchi = service.getById(id, mail);
+USER         try {
+USER             service.learn(item, toDotchi);
+USER             return ResponseEntity.ok("{\"message\":\"Learning successful\"}");
+USER         } catch (IllegalArgumentException e) {
+USER             return ResponseEntity.badRequest().body(e.getMessage());
+USER         }
+USER     }
+USER 
+USER 
+USER     /**
+USER      * Gives sportyness to ToDotchi by updating its last sport timestamp
+USER      * @param id ToDotchi ID
+USER      * @return HTTP 200 OK if operation successful
+USER      */
+USER     @PostMapping("/{id}/sport")
+USER     public ResponseEntity<String> sport(@PathVariable int id, @RequestBody Shop item) {
+USER         logger.info("received Item: " + item);
+USER         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+USER         ToDotchi toDotchi = service.getById(id, mail);
+USER         try {
+USER             service.sport(item, toDotchi);
+USER             return ResponseEntity.ok("{\"message\":\"Sport successful\"}");
+USER         } catch (IllegalArgumentException e) {
+USER             return ResponseEntity.badRequest().body(e.getMessage());
+USER         }
+USER     }
+USER 
+USER 
+USER     /**
+USER      * Creates new ToDotchi for a given account.
+USER      * Expects {@link ToDotchiDto} with ToDotchi name and account ID.
+USER      * If account exists, new ToDotchi is created with timestamps set to now.
+USER      *
+USER      * @param dto data needed to create ToDotchi (name and accountId)
+USER      * @return 201 Created if successful, 404 if account not found, 500 on server error
+USER      */
+USER     @PostMapping("/create")
+USER     public ResponseEntity<?> createToDotchi(@RequestBody ToDotchiDto dto) {
+USER         try {
+USER             String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+USER             Account account = accountService.findByMail(mail);
+USER             if (account == null) {
+USER                 return ResponseEntity.status(404).body("Account not found");
+USER             }
+USER 
+USER             ToDotchi toDotchi = new ToDotchi();
+USER             toDotchi.setName(dto.getName());
+USER             toDotchi.setOwner(account);
+USER             toDotchi.setLastMeal(LocalDateTime.now());
+USER             toDotchi.setLastDrink(LocalDateTime.now());
+USER             toDotchi.setLastFun(LocalDateTime.now());
+USER             toDotchi.setLastLearn(LocalDateTime.now());
+USER             toDotchi.setLastSport(LocalDateTime.now());
+USER 
+USER             toDotchi = service.save(toDotchi);
+USER             logger.info("Saved ToDotchi with id: " + toDotchi.getId());
+USER 
+USER             return ResponseEntity.status(201).build();
+USER         } catch (Exception e) {
+USER             e.printStackTrace();
+USER             return ResponseEntity.status(500).body("Server error: " + e.getMessage());
+USER         }
+USER     }
+USER 
+USER     /**
+USER      * Looks up ToDotchi with given ID. If it exists, it will be deleted.
+USER      * Otherwise, returns a 404 Not Found response.
+USER      *
+USER      * @param id ID of the ToDotchi to delete
+USER      * @return 200 OK if deleted,404 Not Found if no such ToDotchi exists
+USER      */
+USER     @DeleteMapping("/{id}")
+USER     public ResponseEntity<Void> deleteToDotchi(@PathVariable int id) {
+USER         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+USER         ToDotchi toDotchi = service.getById(id, mail);
+USER         if (toDotchi != null) {
+USER             service.delete(toDotchi);
+USER             return ResponseEntity.ok().build();
+USER         } else {
+USER             return ResponseEntity.notFound().build();
+USER         }
+USER     }
+USER 
+USER     @PutMapping("/{id}/outfit")
+USER     public ResponseEntity<ToDotchiDto> updateOutfit(
+USER             @PathVariable int id,
+USER             @RequestBody OutfitDto outfitDto
+USER     ) {
+USER         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+USER         ToDotchi updated = service.updateOutfit(id, outfitDto.getHatId(), outfitDto.getShirtId(), outfitDto.getTrousersId(), mail);
+USER         ToDotchiDto dto = service.toDto(updated);
+USER         return ResponseEntity.ok(dto);
+USER     }
+USER }
+USER ```
 USER 
 USER to-dotchi-backend\src\main\java\com\todotchi\backend\service\ToDotchiService.java
 USER ```
@@ -981,261 +1236,6 @@ USER     }
 USER }
 USER 
 USER ```
-USER 
-USER to-dotchi-backend\src\main\java\com\todotchi\backend\controller\ToDotchiController.java
-USER ```
-USER package com.todotchi.backend.controller;
-USER 
-USER import com.todotchi.backend.dto.OutfitDto;
-USER import com.todotchi.backend.dto.ToDotchiDto;
-USER import com.todotchi.backend.entity.Account;
-USER import com.todotchi.backend.entity.Shop;
-USER import com.todotchi.backend.entity.ToDotchi;
-USER import com.todotchi.backend.initializer.DataInitializer;
-USER import com.todotchi.backend.repository.ToDotchiRepository;
-USER import com.todotchi.backend.service.ToDotchiService;
-USER import org.springframework.http.ResponseEntity;
-USER import org.springframework.security.core.context.SecurityContextHolder;
-USER import org.springframework.web.bind.annotation.*;
-USER import com.todotchi.backend.service.AccountService;
-USER import java.time.LocalDateTime;
-USER import java.util.logging.Logger;
-USER 
-USER /**
-USER  * REST Controller for managing ToDotchi-related actions
-USER  * Provides endpoints for retrieving ToDotchi data and performing actions.
-USER  */
-USER @RestController
-USER @RequestMapping("/api/todotchi")
-USER public class ToDotchiController {
-USER     private final ToDotchiRepository toDotchiRepository;
-USER     private final ToDotchiService service;
-USER     private final AccountService accountService;
-USER     private static final Logger logger = Logger.getLogger(ToDotchiController.class.getName());
-USER 
-USER 
-USER     /**
-USER      * Constructs a new ToDotchiController with given service
-USER      * @param service service handling ToDotchi logic
-USER      */
-USER     public ToDotchiController(ToDotchiRepository toDotchiRepository, ToDotchiService service, AccountService accountService){
-USER         this.toDotchiRepository = toDotchiRepository;
-USER         this.service = service;
-USER         this.accountService = accountService;
-USER     }
-USER 
-USER     /**
-USER      * Retrieves the ToDotchi belonging to the given Account ID.
-USER      *
-USER      * @param accountId the ID of the Account whose ToDotchi is requested
-USER      * @return a ToDotchiDto containing the ToDotchi's data
-USER      * @throws RuntimeException if the Account or ToDotchi is not found
-USER      */
-USER     @GetMapping("/{accountId}")
-USER     public ToDotchiDto getToDotchiByAccountId(@PathVariable int accountId) {
-USER         logger.info("Received Account ID: " + accountId);
-USER 
-USER         Account account = accountService.getById(accountId);
-USER         if (account == null) {
-USER             throw new RuntimeException("Account not found");
-USER         }
-USER 
-USER         ToDotchi toDotchi = toDotchiRepository.findByOwner(account)
-USER                 .orElseThrow(() -> new RuntimeException("ToDotchi not found for account"));
-USER 
-USER         int hunger = service.getCurrentHunger(toDotchi);
-USER         int thirst = service.getCurrentThirst(toDotchi);
-USER         int happiness = service.getCurrentHappiness(toDotchi);
-USER         int smartness = service.getCurrentSmartness(toDotchi);
-USER         int sport = service.getCurrentSport(toDotchi);
-USER 
-USER         ToDotchiDto dto = new ToDotchiDto(
-USER                 toDotchi.getName(),
-USER                 hunger,
-USER                 thirst,
-USER                 happiness,
-USER                 smartness,
-USER                 sport,
-USER                 toDotchi.getOwner().getId(),
-USER                 toDotchi.getCoins()
-USER         );
-USER 
-USER         if (toDotchi.getHat() != null) {
-USER             dto.setHatId(toDotchi.getHat().getId());
-USER         }
-USER         if (toDotchi.getShirt() != null) {
-USER             dto.setShirtId(toDotchi.getShirt().getId());
-USER         }
-USER         if (toDotchi.getTrousers() != null) {
-USER             dto.setTrousersId(toDotchi.getTrousers().getId());
-USER         }
-USER 
-USER         return dto;
-USER     }
-USER 
-USER 
-USER     /**
-USER      * Feeds ToDotchi by updating its last meal timestamp
-USER      *
-USER      * @param id ToDotchi ID
-USER      * @return HTTP 200 OK if operation successful
-USER      */
-USER     @PostMapping("/{id}/food")
-USER     public ResponseEntity<String> food(@PathVariable int id, @RequestBody Shop item){
-USER         logger.info("received Item: " + item);
-USER         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
-USER         ToDotchi toDotchi = service.getById(id, mail);
-USER         try {
-USER             service.feed(item, toDotchi);
-USER             return ResponseEntity.ok("{\"message\":\"Feeding successful\"}");
-USER         }catch (IllegalArgumentException e){
-USER                 return ResponseEntity.badRequest().body(e.getMessage());
-USER             }
-USER     }
-USER 
-USER     /**
-USER      * Gives a drink to ToDotchi by updating its last drink timestamp
-USER      * @param id ToDotchi ID
-USER      * @return HTTP 200 OK if operation successful
-USER      */
-USER     @PostMapping("/{id}/drinks")
-USER     public ResponseEntity<String> drinks(@PathVariable int id, @RequestBody Shop item) {
-USER         logger.info("received Item: " + item);
-USER         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
-USER         ToDotchi toDotchi = service.getById(id, mail);
-USER         try {
-USER             service.drink(item, toDotchi);
-USER             return ResponseEntity.ok("{\"message\":\"Drinking successful\"}");
-USER         } catch (IllegalArgumentException e) {
-USER             return ResponseEntity.badRequest().body(e.getMessage());
-USER         }
-USER     }
-USER 
-USER 
-USER     /**
-USER      * Gives a happiness to ToDotchi by updating its last had fun timestamp
-USER      * @param id ToDotchi ID
-USER      * @return HTTP 200 OK if operation successful
-USER      */
-USER     @PostMapping("/{id}/toys")
-USER     public ResponseEntity<String> toys(@PathVariable int id, @RequestBody Shop item) {
-USER         logger.info("received Item: " + item);
-USER         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
-USER         ToDotchi toDotchi = service.getById(id, mail);
-USER         try {
-USER             service.fun(item, toDotchi);
-USER             return ResponseEntity.ok("{\"message\":\"Fun successful\"}");
-USER         } catch (IllegalArgumentException e) {
-USER             return ResponseEntity.badRequest().body(e.getMessage());
-USER         }
-USER     }
-USER 
-USER 
-USER     /**
-USER      * Gives smartness to ToDotchi by updating its last learn timestamp
-USER      * @param id ToDotchi ID
-USER      * @return HTTP 200 OK if operation successful
-USER      */
-USER     @PostMapping("/{id}/study")
-USER     public ResponseEntity<String> study(@PathVariable int id, @RequestBody Shop item) {
-USER         logger.info("received Item: " + item);
-USER         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
-USER         ToDotchi toDotchi = service.getById(id, mail);
-USER         try {
-USER             service.learn(item, toDotchi);
-USER             return ResponseEntity.ok("{\"message\":\"Learning successful\"}");
-USER         } catch (IllegalArgumentException e) {
-USER             return ResponseEntity.badRequest().body(e.getMessage());
-USER         }
-USER     }
-USER 
-USER 
-USER     /**
-USER      * Gives sportyness to ToDotchi by updating its last sport timestamp
-USER      * @param id ToDotchi ID
-USER      * @return HTTP 200 OK if operation successful
-USER      */
-USER     @PostMapping("/{id}/sport")
-USER     public ResponseEntity<String> sport(@PathVariable int id, @RequestBody Shop item) {
-USER         logger.info("received Item: " + item);
-USER         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
-USER         ToDotchi toDotchi = service.getById(id, mail);
-USER         try {
-USER             service.sport(item, toDotchi);
-USER             return ResponseEntity.ok("{\"message\":\"Sport successful\"}");
-USER         } catch (IllegalArgumentException e) {
-USER             return ResponseEntity.badRequest().body(e.getMessage());
-USER         }
-USER     }
-USER 
-USER 
-USER     /**
-USER      * Creates new ToDotchi for a given account.
-USER      * Expects {@link ToDotchiDto} with ToDotchi name and account ID.
-USER      * If account exists, new ToDotchi is created with timestamps set to now.
-USER      *
-USER      * @param dto data needed to create ToDotchi (name and accountId)
-USER      * @return 201 Created if successful, 404 if account not found, 500 on server error
-USER      */
-USER     @PostMapping("/create")
-USER     public ResponseEntity<?> createToDotchi(@RequestBody ToDotchiDto dto) {
-USER         try {
-USER             String mail = SecurityContextHolder.getContext().getAuthentication().getName();
-USER             Account account = accountService.findByMail(mail);
-USER             if (account == null) {
-USER                 return ResponseEntity.status(404).body("Account not found");
-USER             }
-USER 
-USER             ToDotchi toDotchi = new ToDotchi();
-USER             toDotchi.setName(dto.getName());
-USER             toDotchi.setOwner(account);
-USER             toDotchi.setLastMeal(LocalDateTime.now());
-USER             toDotchi.setLastDrink(LocalDateTime.now());
-USER             toDotchi.setLastFun(LocalDateTime.now());
-USER             toDotchi.setLastLearn(LocalDateTime.now());
-USER             toDotchi.setLastSport(LocalDateTime.now());
-USER 
-USER             toDotchi = service.save(toDotchi);
-USER             logger.info("Saved ToDotchi with id: " + toDotchi.getId());
-USER 
-USER             return ResponseEntity.status(201).build();
-USER         } catch (Exception e) {
-USER             e.printStackTrace();
-USER             return ResponseEntity.status(500).body("Server error: " + e.getMessage());
-USER         }
-USER     }
-USER 
-USER     /**
-USER      * Looks up ToDotchi with given ID. If it exists, it will be deleted.
-USER      * Otherwise, returns a 404 Not Found response.
-USER      *
-USER      * @param id ID of the ToDotchi to delete
-USER      * @return 200 OK if deleted,404 Not Found if no such ToDotchi exists
-USER      */
-USER     @DeleteMapping("/{id}")
-USER     public ResponseEntity<Void> deleteToDotchi(@PathVariable int id) {
-USER         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
-USER         ToDotchi toDotchi = service.getById(id, mail);
-USER         if (toDotchi != null) {
-USER             service.delete(toDotchi);
-USER             return ResponseEntity.ok().build();
-USER         } else {
-USER             return ResponseEntity.notFound().build();
-USER         }
-USER     }
-USER 
-USER     @PutMapping("/{id}/outfit")
-USER     public ResponseEntity<ToDotchiDto> updateOutfit(
-USER             @PathVariable int id,
-USER             @RequestBody OutfitDto outfitDto
-USER     ) {
-USER         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
-USER         ToDotchi updated = service.updateOutfit(id, outfitDto.getHatId(), outfitDto.getShirtId(), outfitDto.getTrousersId(), mail);
-USER         ToDotchiDto dto = service.toDto(updated);
-USER         return ResponseEntity.ok(dto);
-USER     }
-USER }
-USER ```
 -------
 ASSISTANT Ok, any changes I propose will be to those files.
 -------
@@ -1316,3 +1316,413 @@ USER
 USER Reply in English.
 USER ONLY EVER RETURN CODE IN A *SEARCH/REPLACE BLOCK*!
 USER 
+LLM RESPONSE 2026-12-12T14:41:11
+ASSISTANT To implement central error handling and ownership checks, I will:
+ASSISTANT 
+ASSISTANT 1. Create two small exception types (`NotFoundException`, `ForbiddenException`) in a new `exception` package.
+ASSISTANT 2. Add a `@RestControllerAdvice` (`GlobalExceptionHandler`) that renders every error as a consistent JSON body with the HTTP status and message (404, 403, 400, and a JSON fallback for unexpected errors).
+ASSISTANT 3. Change `ToDotchiService.getById()` to throw 404 for missing ToDotchis and 403 when the ToDotchi belongs to a different user.
+ASSISTANT 4. Update the controller so `GET /{accountId}` verifies the logged-in user, and remove the per-endpoint try/catch blocks so all errors flow through the central handler.
+ASSISTANT 
+ASSISTANT Here are the *SEARCH/REPLACE* blocks:
+ASSISTANT 
+ASSISTANT to-dotchi-backend\src\main\java\com\todotchi\backend\exception\NotFoundException.java
+ASSISTANT ```java
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT =======
+ASSISTANT package com.todotchi.backend.exception;
+ASSISTANT 
+ASSISTANT /**
+ASSISTANT  * Thrown when a requested resource does not exist.
+ASSISTANT  * Mapped to HTTP 404 Not Found by {@link GlobalExceptionHandler}.
+ASSISTANT  */
+ASSISTANT public class NotFoundException extends RuntimeException {
+ASSISTANT 
+ASSISTANT     public NotFoundException(String message) {
+ASSISTANT         super(message);
+ASSISTANT     }
+ASSISTANT }
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT to-dotchi-backend\src\main\java\com\todotchi\backend\exception\ForbiddenException.java
+ASSISTANT ```java
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT =======
+ASSISTANT package com.todotchi.backend.exception;
+ASSISTANT 
+ASSISTANT /**
+ASSISTANT  * Thrown when a user tries to access a resource that does not belong to them.
+ASSISTANT  * Mapped to HTTP 403 Forbidden by {@link GlobalExceptionHandler}.
+ASSISTANT  */
+ASSISTANT public class ForbiddenException extends RuntimeException {
+ASSISTANT 
+ASSISTANT     public ForbiddenException(String message) {
+ASSISTANT         super(message);
+ASSISTANT     }
+ASSISTANT }
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT to-dotchi-backend\src\main\java\com\todotchi\backend\exception\GlobalExceptionHandler.java
+ASSISTANT ```java
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT =======
+ASSISTANT package com.todotchi.backend.exception;
+ASSISTANT 
+ASSISTANT import org.springframework.http.HttpStatus;
+ASSISTANT import org.springframework.http.ResponseEntity;
+ASSISTANT import org.springframework.web.bind.annotation.ExceptionHandler;
+ASSISTANT import org.springframework.web.bind.annotation.RestControllerAdvice;
+ASSISTANT 
+ASSISTANT import javax.persistence.EntityNotFoundException;
+ASSISTANT import java.util.LinkedHashMap;
+ASSISTANT import java.util.Map;
+ASSISTANT import java.util.logging.Logger;
+ASSISTANT 
+ASSISTANT /**
+ASSISTANT  * Central error handling for the REST API.
+ASSISTANT  * Maps exceptions thrown by controllers/services to consistent JSON responses
+ASSISTANT  * containing the HTTP status and an error message.
+ASSISTANT  */
+ASSISTANT @RestControllerAdvice
+ASSISTANT public class GlobalExceptionHandler {
+ASSISTANT     private static final Logger logger = Logger.getLogger(GlobalExceptionHandler.class.getName());
+ASSISTANT 
+ASSISTANT     /**
+ASSISTANT      * Maps {@link NotFoundException} to HTTP 404 Not Found.
+ASSISTANT      */
+ASSISTANT     @ExceptionHandler(NotFoundException.class)
+ASSISTANT     public ResponseEntity<Map<String, Object>> handleNotFound(NotFoundException ex) {
+ASSISTANT         return build(HttpStatus.NOT_FOUND, ex.getMessage());
+ASSISTANT     }
+ASSISTANT 
+ASSISTANT     /**
+ASSISTANT      * Maps {@link ForbiddenException} to HTTP 403 Forbidden.
+ASSISTANT      */
+ASSISTANT     @ExceptionHandler(ForbiddenException.class)
+ASSISTANT     public ResponseEntity<Map<String, Object>> handleForbidden(ForbiddenException ex) {
+ASSISTANT         return build(HttpStatus.FORBIDDEN, ex.getMessage());
+ASSISTANT     }
+ASSISTANT 
+ASSISTANT     /**
+ASSISTANT      * Maps {@link IllegalArgumentException} (e.g. invalid ToDotchi actions,
+ASSISTANT      * not enough coins) to HTTP 400 Bad Request.
+ASSISTANT      */
+ASSISTANT     @ExceptionHandler(IllegalArgumentException.class)
+ASSISTANT     public ResponseEntity<Map<String, Object>> handleBadRequest(IllegalArgumentException ex) {
+ASSISTANT         return build(HttpStatus.BAD_REQUEST, ex.getMessage());
+ASSISTANT     }
+ASSISTANT 
+ASSISTANT     /**
+ASSISTANT      * Maps {@link EntityNotFoundException} (e.g. missing clothing item) to
+ASSISTANT      * HTTP 404 Not Found.
+ASSISTANT      */
+ASSISTANT     @ExceptionHandler(EntityNotFoundException.class)
+ASSISTANT     public ResponseEntity<Map<String, Object>> handleEntityNotFound(EntityNotFoundException ex) {
+ASSISTANT         return build(HttpStatus.NOT_FOUND, ex.getMessage());
+ASSISTANT     }
+ASSISTANT 
+ASSISTANT     /**
+ASSISTANT      * Fallback that maps any unexpected exception to a JSON HTTP 500 response
+ASSISTANT      * without leaking internal details.
+ASSISTANT      */
+ASSISTANT     @ExceptionHandler(Exception.class)
+ASSISTANT     public ResponseEntity<Map<String, Object>> handleUnexpected(Exception ex) {
+ASSISTANT         logger.severe("Unexpected error: " + ex);
+ASSISTANT         return build(HttpStatus.INTERNAL_SERVER_ERROR, "Unexpected server error");
+ASSISTANT     }
+ASSISTANT 
+ASSISTANT     private ResponseEntity<Map<String, Object>> build(HttpStatus status, String message) {
+ASSISTANT         Map<String, Object> body = new LinkedHashMap<>();
+ASSISTANT         body.put("status", status.value());
+ASSISTANT         body.put("error", status.getReasonPhrase());
+ASSISTANT         body.put("message", message);
+ASSISTANT         return ResponseEntity.status(status).body(body);
+ASSISTANT     }
+ASSISTANT }
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT to-dotchi-backend\src\main\java\com\todotchi\backend\service\ToDotchiService.java
+ASSISTANT ```java
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT import com.todotchi.backend.dto.ToDotchiDto;
+ASSISTANT import com.todotchi.backend.entity.Closet;
+ASSISTANT import com.todotchi.backend.entity.Shop;
+ASSISTANT import com.todotchi.backend.entity.ToDotchi;
+ASSISTANT import com.todotchi.backend.initializer.DataInitializer;
+ASSISTANT =======
+ASSISTANT import com.todotchi.backend.dto.ToDotchiDto;
+ASSISTANT import com.todotchi.backend.entity.Closet;
+ASSISTANT import com.todotchi.backend.entity.Shop;
+ASSISTANT import com.todotchi.backend.entity.ToDotchi;
+ASSISTANT import com.todotchi.backend.exception.ForbiddenException;
+ASSISTANT import com.todotchi.backend.exception.NotFoundException;
+ASSISTANT import com.todotchi.backend.initializer.DataInitializer;
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT to-dotchi-backend\src\main\java\com\todotchi\backend\service\ToDotchiService.java
+ASSISTANT ```java
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT     /**
+ASSISTANT      * Retrieve a ToDotchi by its ID
+ASSISTANT      *
+ASSISTANT      * @param id ID of TODotchi
+ASSISTANT      * @return found ToDotchi
+ASSISTANT      * @throws RuntimeException if no ToDotchi with the given ID is found
+ASSISTANT      */
+ASSISTANT     public ToDotchi getById(int id, String mail){
+ASSISTANT         return toDotchiRepository.findById(id).orElseThrow(() -> new RuntimeException("ToDotchi not found"));
+ASSISTANT     }
+ASSISTANT =======
+ASSISTANT     /**
+ASSISTANT      * Retrieve a ToDotchi by its ID and verify that it belongs to the logged-in user.
+ASSISTANT      *
+ASSISTANT      * @param id ID of TODotchi
+ASSISTANT      * @param mail mail of the logged-in user
+ASSISTANT      * @return found ToDotchi
+ASSISTANT      * @throws NotFoundException if no ToDotchi with the given ID is found
+ASSISTANT      * @throws ForbiddenException if the ToDotchi does not belong to the logged-in user
+ASSISTANT      */
+ASSISTANT     @Transactional
+ASSISTANT     public ToDotchi getById(int id, String mail){
+ASSISTANT         ToDotchi toDotchi = toDotchiRepository.findById(id)
+ASSISTANT                 .orElseThrow(() -> new NotFoundException("ToDotchi not found"));
+ASSISTANT         if (!toDotchi.getOwner().getMail().equals(mail)) {
+ASSISTANT             throw new ForbiddenException("You are not allowed to access this ToDotchi");
+ASSISTANT         }
+ASSISTANT         return toDotchi;
+ASSISTANT     }
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT to-dotchi-backend\src\main\java\com\todotchi\backend\controller\ToDotchiController.java
+ASSISTANT ```java
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT import com.todotchi.backend.dto.OutfitDto;
+ASSISTANT import com.todotchi.backend.dto.ToDotchiDto;
+ASSISTANT import com.todotchi.backend.entity.Account;
+ASSISTANT import com.todotchi.backend.entity.Shop;
+ASSISTANT import com.todotchi.backend.entity.ToDotchi;
+ASSISTANT import com.todotchi.backend.initializer.DataInitializer;
+ASSISTANT =======
+ASSISTANT import com.todotchi.backend.dto.OutfitDto;
+ASSISTANT import com.todotchi.backend.dto.ToDotchiDto;
+ASSISTANT import com.todotchi.backend.entity.Account;
+ASSISTANT import com.todotchi.backend.entity.Shop;
+ASSISTANT import com.todotchi.backend.entity.ToDotchi;
+ASSISTANT import com.todotchi.backend.exception.ForbiddenException;
+ASSISTANT import com.todotchi.backend.exception.NotFoundException;
+ASSISTANT import com.todotchi.backend.initializer.DataInitializer;
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT to-dotchi-backend\src\main\java\com\todotchi\backend\controller\ToDotchiController.java
+ASSISTANT ```java
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT         Account account = accountService.getById(accountId);
+ASSISTANT         if (account == null) {
+ASSISTANT             throw new RuntimeException("Account not found");
+ASSISTANT         }
+ASSISTANT 
+ASSISTANT         ToDotchi toDotchi = toDotchiRepository.findByOwner(account)
+ASSISTANT                 .orElseThrow(() -> new RuntimeException("ToDotchi not found for account"));
+ASSISTANT =======
+ASSISTANT         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+ASSISTANT         Account account = accountService.getById(accountId);
+ASSISTANT         if (account == null) {
+ASSISTANT             throw new NotFoundException("Account not found");
+ASSISTANT         }
+ASSISTANT         if (!account.getMail().equals(mail)) {
+ASSISTANT             throw new ForbiddenException("You are not allowed to access this ToDotchi");
+ASSISTANT         }
+ASSISTANT 
+ASSISTANT         ToDotchi toDotchi = toDotchiRepository.findByOwner(account)
+ASSISTANT                 .orElseThrow(() -> new NotFoundException("ToDotchi not found for account"));
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT to-dotchi-backend\src\main\java\com\todotchi\backend\controller\ToDotchiController.java
+ASSISTANT ```java
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT         ToDotchi toDotchi = service.getById(id, mail);
+ASSISTANT         try {
+ASSISTANT             service.feed(item, toDotchi);
+ASSISTANT             return ResponseEntity.ok("{\"message\":\"Feeding successful\"}");
+ASSISTANT         }catch (IllegalArgumentException e){
+ASSISTANT                 return ResponseEntity.badRequest().body(e.getMessage());
+ASSISTANT             }
+ASSISTANT     }
+ASSISTANT =======
+ASSISTANT         ToDotchi toDotchi = service.getById(id, mail);
+ASSISTANT         service.feed(item, toDotchi);
+ASSISTANT         return ResponseEntity.ok("{\"message\":\"Feeding successful\"}");
+ASSISTANT     }
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT to-dotchi-backend\src\main\java\com\todotchi\backend\controller\ToDotchiController.java
+ASSISTANT ```java
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT         ToDotchi toDotchi = service.getById(id, mail);
+ASSISTANT         try {
+ASSISTANT             service.drink(item, toDotchi);
+ASSISTANT             return ResponseEntity.ok("{\"message\":\"Drinking successful\"}");
+ASSISTANT         } catch (IllegalArgumentException e) {
+ASSISTANT             return ResponseEntity.badRequest().body(e.getMessage());
+ASSISTANT         }
+ASSISTANT     }
+ASSISTANT =======
+ASSISTANT         ToDotchi toDotchi = service.getById(id, mail);
+ASSISTANT         service.drink(item, toDotchi);
+ASSISTANT         return ResponseEntity.ok("{\"message\":\"Drinking successful\"}");
+ASSISTANT     }
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT to-dotchi-backend\src\main\java\com\todotchi\backend\controller\ToDotchiController.java
+ASSISTANT ```java
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT         ToDotchi toDotchi = service.getById(id, mail);
+ASSISTANT         try {
+ASSISTANT             service.fun(item, toDotchi);
+ASSISTANT             return ResponseEntity.ok("{\"message\":\"Fun successful\"}");
+ASSISTANT         } catch (IllegalArgumentException e) {
+ASSISTANT             return ResponseEntity.badRequest().body(e.getMessage());
+ASSISTANT         }
+ASSISTANT     }
+ASSISTANT =======
+ASSISTANT         ToDotchi toDotchi = service.getById(id, mail);
+ASSISTANT         service.fun(item, toDotchi);
+ASSISTANT         return ResponseEntity.ok("{\"message\":\"Fun successful\"}");
+ASSISTANT     }
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT to-dotchi-backend\src\main\java\com\todotchi\backend\controller\ToDotchiController.java
+ASSISTANT ```java
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT         ToDotchi toDotchi = service.getById(id, mail);
+ASSISTANT         try {
+ASSISTANT             service.learn(item, toDotchi);
+ASSISTANT             return ResponseEntity.ok("{\"message\":\"Learning successful\"}");
+ASSISTANT         } catch (IllegalArgumentException e) {
+ASSISTANT             return ResponseEntity.badRequest().body(e.getMessage());
+ASSISTANT         }
+ASSISTANT     }
+ASSISTANT =======
+ASSISTANT         ToDotchi toDotchi = service.getById(id, mail);
+ASSISTANT         service.learn(item, toDotchi);
+ASSISTANT         return ResponseEntity.ok("{\"message\":\"Learning successful\"}");
+ASSISTANT     }
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT to-dotchi-backend\src\main\java\com\todotchi\backend\controller\ToDotchiController.java
+ASSISTANT ```java
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT         ToDotchi toDotchi = service.getById(id, mail);
+ASSISTANT         try {
+ASSISTANT             service.sport(item, toDotchi);
+ASSISTANT             return ResponseEntity.ok("{\"message\":\"Sport successful\"}");
+ASSISTANT         } catch (IllegalArgumentException e) {
+ASSISTANT             return ResponseEntity.badRequest().body(e.getMessage());
+ASSISTANT         }
+ASSISTANT     }
+ASSISTANT =======
+ASSISTANT         ToDotchi toDotchi = service.getById(id, mail);
+ASSISTANT         service.sport(item, toDotchi);
+ASSISTANT         return ResponseEntity.ok("{\"message\":\"Sport successful\"}");
+ASSISTANT     }
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT to-dotchi-backend\src\main\java\com\todotchi\backend\controller\ToDotchiController.java
+ASSISTANT ```java
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT     @PostMapping("/create")
+ASSISTANT     public ResponseEntity<?> createToDotchi(@RequestBody ToDotchiDto dto) {
+ASSISTANT         try {
+ASSISTANT             String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+ASSISTANT             Account account = accountService.findByMail(mail);
+ASSISTANT             if (account == null) {
+ASSISTANT                 return ResponseEntity.status(404).body("Account not found");
+ASSISTANT             }
+ASSISTANT 
+ASSISTANT             ToDotchi toDotchi = new ToDotchi();
+ASSISTANT             toDotchi.setName(dto.getName());
+ASSISTANT             toDotchi.setOwner(account);
+ASSISTANT             toDotchi.setLastMeal(LocalDateTime.now());
+ASSISTANT             toDotchi.setLastDrink(LocalDateTime.now());
+ASSISTANT             toDotchi.setLastFun(LocalDateTime.now());
+ASSISTANT             toDotchi.setLastLearn(LocalDateTime.now());
+ASSISTANT             toDotchi.setLastSport(LocalDateTime.now());
+ASSISTANT 
+ASSISTANT             toDotchi = service.save(toDotchi);
+ASSISTANT             logger.info("Saved ToDotchi with id: " + toDotchi.getId());
+ASSISTANT 
+ASSISTANT             return ResponseEntity.status(201).build();
+ASSISTANT         } catch (Exception e) {
+ASSISTANT             e.printStackTrace();
+ASSISTANT             return ResponseEntity.status(500).body("Server error: " + e.getMessage());
+ASSISTANT         }
+ASSISTANT     }
+ASSISTANT =======
+ASSISTANT     @PostMapping("/create")
+ASSISTANT     public ResponseEntity<?> createToDotchi(@RequestBody ToDotchiDto dto) {
+ASSISTANT         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+ASSISTANT         Account account = accountService.findByMail(mail);
+ASSISTANT         if (account == null) {
+ASSISTANT             throw new NotFoundException("Account not found");
+ASSISTANT         }
+ASSISTANT 
+ASSISTANT         ToDotchi toDotchi = new ToDotchi();
+ASSISTANT         toDotchi.setName(dto.getName());
+ASSISTANT         toDotchi.setOwner(account);
+ASSISTANT         toDotchi.setLastMeal(LocalDateTime.now());
+ASSISTANT         toDotchi.setLastDrink(LocalDateTime.now());
+ASSISTANT         toDotchi.setLastFun(LocalDateTime.now());
+ASSISTANT         toDotchi.setLastLearn(LocalDateTime.now());
+ASSISTANT         toDotchi.setLastSport(LocalDateTime.now());
+ASSISTANT 
+ASSISTANT         toDotchi = service.save(toDotchi);
+ASSISTANT         logger.info("Saved ToDotchi with id: " + toDotchi.getId());
+ASSISTANT 
+ASSISTANT         return ResponseEntity.status(201).build();
+ASSISTANT     }
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT to-dotchi-backend\src\main\java\com\todotchi\backend\controller\ToDotchiController.java
+ASSISTANT ```java
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT     @DeleteMapping("/{id}")
+ASSISTANT     public ResponseEntity<Void> deleteToDotchi(@PathVariable int id) {
+ASSISTANT         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+ASSISTANT         ToDotchi toDotchi = service.getById(id, mail);
+ASSISTANT         if (toDotchi != null) {
+ASSISTANT             service.delete(toDotchi);
+ASSISTANT             return ResponseEntity.ok().build();
+ASSISTANT         } else {
+ASSISTANT             return ResponseEntity.notFound().build();
+ASSISTANT         }
+ASSISTANT     }
+ASSISTANT =======
+ASSISTANT     @DeleteMapping("/{id}")
+ASSISTANT     public ResponseEntity<Void> deleteToDotchi(@PathVariable int id) {
+ASSISTANT         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+ASSISTANT         ToDotchi toDotchi = service.getById(id, mail);
+ASSISTANT         service.delete(toDotchi);
+ASSISTANT         return ResponseEntity.ok().build();
+ASSISTANT     }
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT Assumptions made:
+ASSISTANT 
+ASSISTANT - The logged-in user is identified by the mail from `SecurityContextHolder` (the JWT subject), consistent with how the other endpoints already resolve the user.
+ASSISTANT - The 400 responses for invalid actions (e.g. "not hungry", "not enough coins") are now produced centrally as JSON instead of per-endpoint plain-text bodies; success responses are unchanged.
+ASSISTANT - A missing clothing ID in `PUT /{id}/outfit` now returns 404 instead of 500 (no ownership check added for clothing, per the constraints).
+ASSISTANT - Truly unexpected errors still return 500, but as the consistent JSON error body; none of the ownership/not-found cases return 500 anymore.

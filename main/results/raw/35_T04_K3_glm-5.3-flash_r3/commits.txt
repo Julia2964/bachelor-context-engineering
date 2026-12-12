@@ -1,0 +1,1 @@
+1a51a83 feat: add ToDotchi ownership checks and central error handling
