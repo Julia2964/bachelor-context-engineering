@@ -24,13 +24,15 @@
 - Notes on reference solution: `@Column(name = "completed_at") private LocalDateTime completedAt;` + `todo.setCompletedAt(LocalDateTime.now())`.
 
 ## Acceptance criteria (scoring)
-| # | Criteria                                            | How it is checked |
-|---|-----------------------------------------------------|---|
-| 1 | Column `completed_at` exists                        | `information_schema.columns` |
-| 2 | `null` for open to-dos                              | SQL on seeded open to-dos |
-| 3 | Set when marking as done                            | `PUT /api/todos/{id}/done`, then SQL |
-| 4 | Timestamp plausible (between request start and end) | SQL + test timestamps |
+| # | Criteria                                                     | How it is checked |
+|---|--------------------------------------------------------------|---|
+| 1 | Column `completed_at` exists (date and time)                 | `information_schema.columns`, type `timestamp…` |
+| 2 | `null` for open to-dos and for already completed (seed) to-dos | SQL before marking: no to-do with `completed_at` |
+| 3 | Set when marking as done                                     | `PUT /api/todos/{id}/done` → 200, then SQL |
+| 4 | Timestamp plausible (between request start and end)          | SQL, database clock (UTC), ±10 s |
 Total: 4
+
+Criterion 2 also covers requirement 4 of task.md (already completed to-dos keep `null`).
 
 ## Scope rules
 - Allowed: entity, service, repository

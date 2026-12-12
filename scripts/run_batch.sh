@@ -52,6 +52,7 @@ declare -A CHECKS=(
   [T02]="frontend"
   [T03]="backend"
   [T04]="backend"
+  [T05]="backend"
 )
 
 # Max. acceptance score per task (same values as in run_acceptance.sh).
@@ -64,6 +65,7 @@ declare -A MAX_SCORE=(
   [T02]=7
   [T03]=7
   [T04]=12
+  [T05]=4
 )
 
 while [[ $# -gt 0 ]]; do

@@ -1,0 +1,4 @@
+{"task":"T05","criterion":1,"passed":false,"check":"sql","description":"column todo.completed_at exists (date and time)"}
+{"task":"T05","criterion":2,"passed":false,"check":"sql","description":"completed_at is null for open and for already completed (seed) to-dos"}
+{"task":"T05","criterion":3,"passed":false,"check":"http+sql","description":"PUT /api/todos/{id}/done returns 200 and sets completed_at"}
+{"task":"T05","criterion":4,"passed":false,"check":"sql","description":"completed_at lies between request start and end (±10 s)"}

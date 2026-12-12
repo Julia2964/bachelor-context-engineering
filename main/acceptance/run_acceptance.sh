@@ -25,7 +25,7 @@ if [[ -z $TASK || -z $OUT_DIR ]]; then
   echo "Usage: $0 <T01..T10> <output_dir>" >&2; exit 1
 fi
 
-declare -A MAX_SCORE=( [T01]=4 [T02]=7 [T03]=7 [T04]=12)
+declare -A MAX_SCORE=( [T01]=4 [T02]=7 [T03]=7 [T04]=12 [T05]=4 )
 if [[ -z ${MAX_SCORE[$TASK]:-} ]]; then
   echo "Unknown task: $TASK" >&2; exit 1
 fi
