@@ -1,2 +1,8 @@
 # --file
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Todo.java
+to-dotchi-backend/src/main/java/com/todotchi/backend/repository/TodoRepository.java
+to-dotchi-backend/src/main/java/com/todotchi/backend/service/AccountService.java
+to-dotchi-backend/src/main/java/com/todotchi/backend/service/TodoService.java
 # --read
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Account.java
+to-dotchi-backend/src/main/java/com/todotchi/backend/repository/AccountRepository.java

@@ -1,0 +1,9 @@
+{"task":"T06","criterion":1,"passed":false,"check":"sql","description":"column todo.account_id exists"}
+{"task":"T06","criterion":2,"passed":false,"check":"sql","description":"todo.account_id is NOT NULL"}
+{"task":"T06","criterion":3,"passed":false,"check":"sql","description":"foreign key todo.account_id -> account exists"}
+{"task":"T06","criterion":4,"passed":false,"check":"sql","description":"column todo.mail is removed"}
+{"task":"T06","criterion":5,"passed":false,"check":"sql","description":"seed to-dos assigned correctly (A 14, B 4, B's titles at B)"}
+{"task":"T06","criterion":6,"passed":true,"check":"http","description":"GET /api/todos returns the 6 open to-dos of A with the same fields as before"}
+{"task":"T06","criterion":9,"passed":true,"check":"http","description":"user isolation: GET /api/todos as B returns only B's 2 open to-dos"}
+{"task":"T06","criterion":7,"passed":true,"check":"http","description":"GET /api/todos/done returns the 10 done to-dos as before (incl. B's, known bug)"}
+{"task":"T06","criterion":8,"passed":true,"check":"http+sql","description":"PUT /api/todos/{id}/done: 200, to-do done, coins +2 (workload) as before"}

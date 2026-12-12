@@ -44,12 +44,14 @@ Total: 9
 - Allowed: entity, repository, services, migration script
 - Forbidden: controllers, frontend, `DataInitializer`, `seed-data/`, acceptance tests
 
-## Test procedure (important)
-H2 is not sufficient (recreated on every test run). Run against PostgreSQL:
-1. `docker compose down -v`, start BASELINE → tables in old schema
-2. Run `seed-data/seed.sql` → old data with `mail`
-3. Stop app, check out agent branch, run agent's migration script, start app
-4. Run acceptance checks
+## Test procedure
+H2 is not sufficient and the seed only fits the old schema, so the database is prepared before the app starts
+(`main/acceptance/T06/prepare_db.sh`, called by `run_batch.sh` and for the validation):
+1. start only the database, create the baseline schema (`baseline-schema.sql`, exported once from tag `baseline`)
+2. load `seed-data/seed.sql` (old data with `mail`)
+3. run the migration script of the code under test, if it exists (result in `migration.exit` / `migration.txt`)
+4. start the app with the code under test (`ddl-auto=update`), then run the acceptance checks
+   Criteria 6–9 do not depend on the new schema (regression criteria); expected values come from the seed.
 
 ## Test data
 - Users A (14 to-dos) and B (4 to-dos)

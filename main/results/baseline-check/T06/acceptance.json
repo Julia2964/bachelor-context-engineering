@@ -1,0 +1,19 @@
+{
+  "task": "T06",
+  "score": 4,
+  "max_score": 9,
+  "passed_criteria": [
+    6,
+    7,
+    8,
+    9
+  ],
+  "failed_criteria": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "infrastructure_error": false
+}

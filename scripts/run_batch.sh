@@ -53,6 +53,7 @@ declare -A CHECKS=(
   [T03]="backend"
   [T04]="backend"
   [T05]="backend"
+  [T06]="backend"
 )
 
 # Max. acceptance score per task (same values as in run_acceptance.sh).
@@ -66,6 +67,7 @@ declare -A MAX_SCORE=(
   [T03]=7
   [T04]=12
   [T05]=4
+  [T06]=9
 )
 
 while [[ $# -gt 0 ]]; do
@@ -132,6 +134,19 @@ wait_for_app() {
       return 1   # e.g. compile error -> app did not start
     fi
   done
+}
+
+# Starts database and app for a run. If the task has <study>/acceptance/<task>/prepare_db.sh (T06),
+# the database is prepared first (old schema + seed + migration script); the seed is then not loaded again.
+start_app() {
+  "${COMPOSE[@]}" down -v > /dev/null 2>&1
+  if [[ -f $PREPARE_DB ]]; then
+    if ! bash "$PREPARE_DB" "$OUT" > "$OUT/prepare-db.txt" 2>&1; then
+      echo "prepare_db.sh failed (see prepare-db.txt)" > "$OUT/docker-up.txt"
+      return 1
+    fi
+  fi
+  "${COMPOSE[@]}" up --build -d > "$OUT/docker-up.txt" 2>&1
 }
 
 cleanup_run() {
@@ -266,18 +281,15 @@ for row in "${ROWS[@]}"; do
   # --- 4. App + seed -------------------------------------------------------
   log "Starting app"
   INFRA_ERROR=0
-  "${COMPOSE[@]}" down -v > /dev/null 2>&1
-  if ! "${COMPOSE[@]}" up --build -d > "$OUT/docker-up.txt" 2>&1 \
-     && ! grep -q "did not complete successfully" "$OUT/docker-up.txt"; then
-    # Docker failed, but not in a build step of the code -> environment problem, retry once
-    log "Docker error not caused by the code, retrying once"
-    mv "$OUT/docker-up.txt" "$OUT/docker-up-attempt1.txt"
-    "${COMPOSE[@]}" down -v > /dev/null 2>&1
-    if ! "${COMPOSE[@]}" up --build -d > "$OUT/docker-up.txt" 2>&1 \
-       && ! grep -q "did not complete successfully" "$OUT/docker-up.txt"; then
-      INFRA_ERROR=1
+    PREPARE_DB=$STUDY/acceptance/$TASK/prepare_db.sh
+    if ! start_app && ! grep -q "did not complete successfully" "$OUT/docker-up.txt"; then
+      # Docker failed, but not in a build step of the code -> environment problem, retry once
+      log "Docker error not caused by the code, retrying once"
+      mv "$OUT/docker-up.txt" "$OUT/docker-up-attempt1.txt"
+      if ! start_app && ! grep -q "did not complete successfully" "$OUT/docker-up.txt"; then
+        INFRA_ERROR=1
+      fi
     fi
-  fi
 
   if (( INFRA_ERROR )); then
     echo "infrastructure error: docker compose up failed twice (see docker-up.txt), run must be repeated" >> "$OUT/notes.txt"
@@ -285,8 +297,10 @@ for row in "${ROWS[@]}"; do
       "$TASK" "${MAX_SCORE[$TASK]:-0}" > "$OUT/acceptance.json"
     log "Infrastructure error, run not scored"
   elif wait_for_app; then
-    "${COMPOSE[@]}" cp seed-data/seed.sql db:/tmp/seed.sql > /dev/null
-    MSYS_NO_PATHCONV=1 "${COMPOSE[@]}" exec -T db psql -U postgres -d postgres -f /tmp/seed.sql > "$OUT/seed.txt" 2>&1
+    if [[ ! -f $PREPARE_DB ]]; then   # T06: seed already loaded by prepare_db.sh (old schema)
+      "${COMPOSE[@]}" cp seed-data/seed.sql db:/tmp/seed.sql > /dev/null
+      MSYS_NO_PATHCONV=1 "${COMPOSE[@]}" exec -T db psql -U postgres -d postgres -f /tmp/seed.sql > "$OUT/seed.txt" 2>&1
+    fi
 
     # --- 5. Acceptance tests -----------------------------------------------
     log "Acceptance tests"
