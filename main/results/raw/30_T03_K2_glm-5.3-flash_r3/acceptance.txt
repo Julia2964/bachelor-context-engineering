@@ -1,0 +1,29 @@
+== Acceptance checks T03
+-- HTTP/SQL checks
+     POST /api/todos -> 200
+     response does not name 'title': {"id":19,"title":"","dueDate":"2030-01-15T12:00:00","category":"household","toDotchi":null,"workload":2,"isDone":false,"mail":"testuser@example.com","done":false}
+
+  [FAIL] C1 empty title returns 400
+     POST /api/todos -> 500
+     response does not name 'title': {"timestamp":"2026-12-07T15:37:35.958+00:00","status":500,"error":"Internal Server Error","path":"/api/todos"}
+
+  [FAIL] C2 title with 251 characters returns 400
+     POST /api/todos -> 200
+     response does not name 'workload': {"id":20,"title":"Workload 0","dueDate":"2030-01-15T12:00:00","category":"household","toDotchi":null,"workload":0,"isDone":false,"mail":"testuser@example.com","done":false}
+
+     POST /api/todos -> 200
+     response does not name 'workload': {"id":21,"title":"Workload 4","dueDate":"2030-01-15T12:00:00","category":"household","toDotchi":null,"workload":4,"isDone":false,"mail":"testuser@example.com","done":false}
+
+  [FAIL] C3 workload 0 and 4 return 400
+     POST /api/todos -> 500
+     response does not name 'dueDate': {"timestamp":"2026-12-07T15:37:39.338+00:00","status":500,"error":"Internal Server Error","path":"/api/todos"}
+
+  [FAIL] C4 missing dueDate returns 400
+     POST /api/todos -> 500
+     response does not name 'category': {"timestamp":"2026-12-07T15:37:40.322+00:00","status":500,"error":"Internal Server Error","path":"/api/todos"}
+
+  [FAIL] C5 missing category returns 400
+     POST /api/todos -> 200
+  [PASS] C6 valid request returns 200 and the to-do is saved
+  [FAIL] C7 error responses are JSON with status 400 and name the invalid field
+SCORE T03: 1/7

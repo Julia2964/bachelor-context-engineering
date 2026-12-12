@@ -1,0 +1,1 @@
+829d0ca feat: add central error handling and ToDotchi ownership checks

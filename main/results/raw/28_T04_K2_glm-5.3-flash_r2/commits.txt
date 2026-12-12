@@ -1,0 +1,1 @@
+30ef396 feat: add ToDotchi ownership checks and central error handling

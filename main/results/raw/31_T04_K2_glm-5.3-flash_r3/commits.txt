@@ -1,0 +1,1 @@
+a4a54f3 feat: add ToDotchi ownership checks and central error handling

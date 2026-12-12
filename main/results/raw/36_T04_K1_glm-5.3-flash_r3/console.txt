@@ -1,0 +1,27 @@
+Analytics have been permanently disabled.
+Can't initialize prompt toolkit: Found xterm-256color, while expecting a 
+Windows console. Maybe try to run this program using "winpty" or run it in 
+cmd.exe instead. Or otherwise, in case of Cygwin, use the Python executable 
+that is compiled for Cygwin.
+───────────────────────────────────────────────────────────────────────────────
+Aider v0.86.2
+Model: openai/glm-5.3-flash with diff edit format
+Git repo: ..\.git\modules\to-dotchi-bachelor with 147 files
+Repo-map: disabled
+Added 
+to-dotchi-backend\src\main\java\com\todotchi\backend\controller\ToDotchiControl
+ler.java to the chat.
+Added 
+to-dotchi-backend\src\main\java\com\todotchi\backend\service\ToDotchiService.ja
+va to the chat.
+Added to-dotchi-backend\src\main\java\com\todotchi\backend\entity\Account.java 
+to the chat (read-only).
+Added to-dotchi-backend\src\main\java\com\todotchi\backend\entity\ToDotchi.java
+to the chat (read-only).
+Added 
+to-dotchi-backend\src\main\java\com\todotchi\backend\repository\ToDotchiReposit
+ory.java to the chat (read-only).
+Added 
+to-dotchi-backend\src\main\java\com\todotchi\backend\service\AccountService.jav
+a to the chat (read-only).
+
