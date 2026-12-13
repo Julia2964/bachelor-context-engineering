@@ -1,0 +1,38 @@
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Todo.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Todo.java
+index b455ef9..7a12f04 100644
+--- a/to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Todo.java
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Todo.java
+@@ -30,6 +30,10 @@ public class Todo {
+     @Column(nullable = false)
+     public boolean isDone = false;
+ 
++    // time when the to-do was marked as done, null for open to-dos
++    @Column
++    public LocalDateTime completedAt;
++
+     public enum Category {
+         studying, sport, household, other_stuff
+     }
+@@ -62,6 +66,10 @@ public class Todo {
+ 
+     public void setDone(boolean done) {isDone = done;}
+ 
++    public LocalDateTime getCompletedAt() {return completedAt;}
++
++    public void setCompletedAt(LocalDateTime completedAt) {this.completedAt = completedAt;}
++
+     public LocalDateTime getDueDate() {return dueDate;}
+ 
+     public void setDueDateTime(LocalDateTime dueDate) {this.dueDate = dueDate;}
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/service/TodoService.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/service/TodoService.java
+index 8c3170f..dc8393e 100644
+--- a/to-dotchi-backend/src/main/java/com/todotchi/backend/service/TodoService.java
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/service/TodoService.java
+@@ -63,6 +63,7 @@ public class TodoService {
+ 
+         if (!todo.isDone()) {
+             todo.setDone(true);
++            todo.setCompletedAt(LocalDateTime.now());
+ 
+             // Hole ToDotchi des Nutzers
+             Account account = accountRepository.findByMail(mail)

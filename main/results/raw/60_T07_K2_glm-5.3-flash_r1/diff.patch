@@ -1,0 +1,77 @@
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/TodoController.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/TodoController.java
+index 20d0a77..29ee74f 100644
+--- a/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/TodoController.java
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/TodoController.java
+@@ -74,13 +74,14 @@ public class TodoController {
+     }
+ 
+     /**
+-     * Retrieves a list of all completed To-do items (isDone = true).
++     * Retrieves a list of the logged-in user's completed To-do items (isDone = true).
+      *
+      * @return a ResponseEntity containing a list of completed To-do objects
+      */
+     @GetMapping("/todos/done")
+     public List<Todo> getDoneTodos() {
+-        return service.findByIsDoneTrueOrderByDueDateDesc();
++        String mail = SecurityContextHolder.getContext().getAuthentication().getName();
++        return service.findByIsDoneTrueOrderByDueDateDesc(mail);
+     }
+ }
+ 
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/repository/TodoRepository.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/repository/TodoRepository.java
+index d721dfe..63ed45b 100644
+--- a/to-dotchi-backend/src/main/java/com/todotchi/backend/repository/TodoRepository.java
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/repository/TodoRepository.java
+@@ -17,7 +17,7 @@ public interface TodoRepository extends JpaRepository<Todo, Integer> {
+     Optional<Todo> findById(int id);
+     List<Todo> findByIsDoneFalse();
+     List<Todo> findByIsDoneFalseAndMail(String mail);
+-    List<Todo> findByIsDoneTrueOrderByDueDateDesc();
++    List<Todo> findByIsDoneTrueAndMailOrderByDueDateDesc(String mail);
+     void deleteByMail(String mail);
+     boolean existsByMail(String mail);
+ }
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/service/TodoService.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/service/TodoService.java
+index 8c3170f..6f0d3af 100644
+--- a/to-dotchi-backend/src/main/java/com/todotchi/backend/service/TodoService.java
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/service/TodoService.java
+@@ -82,12 +82,13 @@ public class TodoService {
+     }
+ 
+     /**
+-     * Retrieves all to-do items that have been marked as completed (isDone = true).
++     * Retrieves all to-do items of the given user that have been marked as completed (isDone = true).
+      *
+-     * @return a list of {@link Todo} objects that are completed
++     * @param mail the mail of the logged-in user
++     * @return a list of {@link Todo} objects that are completed and belong to the user
+      */
+-    public List<Todo> findByIsDoneTrueOrderByDueDateDesc() {
+-        return repo.findByIsDoneTrueOrderByDueDateDesc();
++    public List<Todo> findByIsDoneTrueOrderByDueDateDesc(String mail) {
++        return repo.findByIsDoneTrueAndMailOrderByDueDateDesc(mail);
+     }
+ 
+ }
+diff --git a/to-dotchi-frontend/src/components/HistoryModal.tsx b/to-dotchi-frontend/src/components/HistoryModal.tsx
+index e9e8567..8ea0dcb 100644
+--- a/to-dotchi-frontend/src/components/HistoryModal.tsx
++++ b/to-dotchi-frontend/src/components/HistoryModal.tsx
+@@ -1,6 +1,7 @@
+ import React, { useEffect, useState } from 'react';
+ import {IonModal, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonButton, IonText} from '@ionic/react';
+ import { DoneTodo } from '../models/types';
++import { env } from '../env';
+ 
+ interface HistoryModalProps {
+     isOpen: boolean;
+@@ -21,7 +22,7 @@ const HistoryModal: React.FC<HistoryModalProps> = ({ isOpen, onClose }) => {
+     const fetchDoneTodos = async () => {
+         setLoading(true);
+         try {
+-            const response = await fetch('/api/todos/done', {
++            const response = await fetch(`${env.VITE_API_BASE_URL}/api/todos/done`, {
+                 method: 'GET',
+                 headers: {
+                     'Content-Type': 'application/json',

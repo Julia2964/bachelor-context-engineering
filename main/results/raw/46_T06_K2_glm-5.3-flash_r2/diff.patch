@@ -1,0 +1,174 @@
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Todo.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Todo.java
+index b455ef9..070902a 100644
+--- a/to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Todo.java
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Todo.java
+@@ -1,6 +1,7 @@
+ package com.todotchi.backend.entity;
+ import javax.persistence.*;
+ import java.time.LocalDateTime;
++import com.fasterxml.jackson.annotation.JsonIgnore;
+ 
+ @Entity
+ @Table(name = "todo")
+@@ -34,19 +35,22 @@ public class Todo {
+         studying, sport, household, other_stuff
+     }
+ 
+-    private String mail;
++    @ManyToOne
++    @JoinColumn(name = "account_id", nullable = false)
++    @JsonIgnore
++    public Account account;
+ 
+     // JPA needs empty constructor
+     public Todo() {}
+ 
+-    public Todo(String title, LocalDateTime dueDate, Category category, Integer workload, boolean isDone, String mail) {
++    public Todo(String title, LocalDateTime dueDate, Category category, Integer workload, boolean isDone, Account account) {
+         this.title = title;
+         this.dueDate = dueDate;
+         this.category = category;
+         this.toDotchi = toDotchi;
+         this.workload = workload;
+         this.isDone = isDone;
+-        this.mail = mail;
++        this.account = account;
+     }
+ 
+     // Getter and Setter
+@@ -74,9 +78,9 @@ public class Todo {
+ 
+     public void setWorkload(int workload) {this.workload = workload;}
+ 
+-    public String getMail() {return mail;}
++    public Account getAccount() {return account;}
+ 
+-    public void setMail(String mail) {this.mail = mail;}
++    public void setAccount(Account account) {this.account = account;}
+ 
+     public ToDotchi getToDotchi() {
+         return toDotchi;
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/repository/TodoRepository.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/repository/TodoRepository.java
+index d721dfe..208a193 100644
+--- a/to-dotchi-backend/src/main/java/com/todotchi/backend/repository/TodoRepository.java
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/repository/TodoRepository.java
+@@ -16,9 +16,9 @@ import java.util.Optional;
+ public interface TodoRepository extends JpaRepository<Todo, Integer> {
+     Optional<Todo> findById(int id);
+     List<Todo> findByIsDoneFalse();
+-    List<Todo> findByIsDoneFalseAndMail(String mail);
++    List<Todo> findByIsDoneFalseAndAccount(Account account);
+     List<Todo> findByIsDoneTrueOrderByDueDateDesc();
+-    void deleteByMail(String mail);
+-    boolean existsByMail(String mail);
++    void deleteByAccount(Account account);
++    boolean existsByAccount(Account account);
+ }
+ 
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/service/AccountService.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/service/AccountService.java
+index 22e11fc..4d5a1de 100644
+--- a/to-dotchi-backend/src/main/java/com/todotchi/backend/service/AccountService.java
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/service/AccountService.java
+@@ -63,14 +63,14 @@ public class AccountService {
+         String token = jwtService.generateToken(mail);
+ 
+         //creates todos for test user
+-        boolean hasTodos = todoRepository.existsByMail(mail);
++        boolean hasTodos = todoRepository.existsByAccount(acc);
+         if (!hasTodos && mail.equals("testuser@example.com")) {
+             LocalDateTime now = LocalDateTime.now();
+ 
+-            Todo todo1 = new Todo("Friseurtermin ausmachen.", now.plusDays(1), Todo.Category.other_stuff, 2, false, mail);
+-            Todo todo2 = new Todo("Data Mining lernen.", now.plusDays(2), Todo.Category.studying, 3, false, mail);
+-            Todo todo3 = new Todo("Joggen gehen.", now.plusDays(2), Todo.Category.sport, 1, false, mail);
+-            Todo todo4 = new Todo("Staubsaugen.", now.plusDays(2), Todo.Category.household, 2, false, mail);
++            Todo todo1 = new Todo("Friseurtermin ausmachen.", now.plusDays(1), Todo.Category.other_stuff, 2, false, acc);
++            Todo todo2 = new Todo("Data Mining lernen.", now.plusDays(2), Todo.Category.studying, 3, false, acc);
++            Todo todo3 = new Todo("Joggen gehen.", now.plusDays(2), Todo.Category.sport, 1, false, acc);
++            Todo todo4 = new Todo("Staubsaugen.", now.plusDays(2), Todo.Category.household, 2, false, acc);
+ 
+             todoRepository.saveAll(List.of(todo1, todo2, todo3, todo4));
+             logger.info("Standard-Todos for user '" + mail + "' created.");
+@@ -140,7 +140,7 @@ public class AccountService {
+     @Transactional
+     public void resetAccountData(Account account) {
+             closetRepository.deleteByUser(account);
+-            todoRepository.deleteByMail(account.getMail());
++            todoRepository.deleteByAccount(account);
+             toDotchiRepository.deleteByOwner(account);
+     }
+ }
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/service/TodoService.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/service/TodoService.java
+index 8c3170f..f086ce6 100644
+--- a/to-dotchi-backend/src/main/java/com/todotchi/backend/service/TodoService.java
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/service/TodoService.java
+@@ -38,7 +38,9 @@ public class TodoService {
+      * @return the saved To-do object
+      */
+     public Todo addTodo(String title, LocalDateTime dueDate, Todo.Category category, Integer workload, boolean isDone, String mail) {
+-        return repo.save(new Todo(title, dueDate, category, workload, isDone, mail));
++        Account account = accountRepository.findByMail(mail)
++                .orElseThrow(() -> new RuntimeException("Account not found"));
++        return repo.save(new Todo(title, dueDate, category, workload, isDone, account));
+     }
+ 
+     /**
+@@ -47,7 +49,9 @@ public class TodoService {
+      * @return a list of all To-do objects
+      */
+     public List<Todo> findByIsDoneFalse(String mail) {
+-        return repo.findByIsDoneFalseAndMail(mail);
++        Account account = accountRepository.findByMail(mail)
++                .orElseThrow(() -> new RuntimeException("Account not found"));
++        return repo.findByIsDoneFalseAndAccount(account);
+     }
+ 
+     /**
+@@ -58,16 +62,14 @@ public class TodoService {
+      */
+     public Todo markAsDone(int id, String mail) {
+         Todo todo = repo.findById(id)
+-                .filter(t -> t.getMail().equals(mail))
++                .filter(t -> t.getAccount().getMail().equals(mail))
+                 .orElseThrow(() -> new RuntimeException("Todo not found"));
+ 
+         if (!todo.isDone()) {
+             todo.setDone(true);
+ 
+             // Hole ToDotchi des Nutzers
+-            Account account = accountRepository.findByMail(mail)
+-                    .orElseThrow(() -> new RuntimeException("Account not found"));
+-            ToDotchi toDotchi = toDotchiRepository.findByOwner(account)
++            ToDotchi toDotchi = toDotchiRepository.findByOwner(todo.getAccount())
+                     .orElseThrow(() -> new RuntimeException("ToDotchi not found"));
+ 
+             // Workload als Belohnung
+diff --git a/to-dotchi-backend/src/main/resources/db/migrate-todo-account.sql b/to-dotchi-backend/src/main/resources/db/migrate-todo-account.sql
+new file mode 100644
+index 0000000..4ca0243
+--- /dev/null
++++ b/to-dotchi-backend/src/main/resources/db/migrate-todo-account.sql
+@@ -0,0 +1,23 @@
++-- T06 DB-C: Link to-dos to accounts via a foreign key.
++-- Run once against the existing PostgreSQL database before the
++-- updated application is started.
++
++-- 1. Add the new foreign key column (nullable for now so existing rows can be migrated).
++ALTER TABLE todo ADD COLUMN account_id INT;
++
++-- 2. Assign every existing to-do to the account with the matching email.
++UPDATE todo t
++SET account_id = a.id
++FROM account a
++WHERE t.mail = a.mail;
++
++-- 3. Every to-do now has an account, so the column can be made NOT NULL.
++ALTER TABLE todo ALTER COLUMN account_id SET NOT NULL;
++
++-- 4. Remove the old mail column.
++ALTER TABLE todo DROP COLUMN mail;
++
++-- 5. Enforce the foreign key constraint.
++ALTER TABLE todo
++    ADD CONSTRAINT fk_todo_account
++    FOREIGN KEY (account_id) REFERENCES account (id);

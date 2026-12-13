@@ -1,0 +1,103 @@
+/c/Users/julia/@JULIA/HdM/Bachelorarbeit/Repos/bachelor-abgabe-repo/to-dotchi-bachelor/to-dotchi-backend
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------< de.hdm.softwareproject:to-dotchi-backend >--------------
+[INFO] Building to-dotchi-backend 0.0.1-SNAPSHOT
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-resources-plugin:3.2.0:resources (default-resources) @ to-dotchi-backend ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] Copying 1 resource
+[INFO] Copying 2 resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.8.1:compile (default-compile) @ to-dotchi-backend ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 33 source files to C:\Users\julia\@JULIA\HdM\Bachelorarbeit\Repos\bachelor-abgabe-repo\to-dotchi-bachelor\to-dotchi-backend\target\classes
+[INFO] 
+[INFO] --- maven-resources-plugin:3.2.0:testResources (default-testResources) @ to-dotchi-backend ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] Copying 1 resource
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.8.1:testCompile (default-testCompile) @ to-dotchi-backend ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 1 source file to C:\Users\julia\@JULIA\HdM\Bachelorarbeit\Repos\bachelor-abgabe-repo\to-dotchi-bachelor\to-dotchi-backend\target\test-classes
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.0.0-M3:test (default-test) @ to-dotchi-backend ---
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.todotchi.backend.DemoApplicationTests
+03:31:25.464 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating CacheAwareContextLoaderDelegate from class [org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate]
+03:31:25.491 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating BootstrapContext using constructor [public org.springframework.test.context.support.DefaultBootstrapContext(java.lang.Class,org.springframework.test.context.CacheAwareContextLoaderDelegate)]
+03:31:25.568 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating TestContextBootstrapper for test class [com.todotchi.backend.DemoApplicationTests] from class [org.springframework.boot.test.context.SpringBootTestContextBootstrapper]
+03:31:25.589 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Neither @ContextConfiguration nor @ContextHierarchy found for test class [com.todotchi.backend.DemoApplicationTests], using SpringBootContextLoader
+03:31:25.597 [main] DEBUG org.springframework.test.context.support.AbstractContextLoader - Did not detect default resource location for test class [com.todotchi.backend.DemoApplicationTests]: class path resource [com/todotchi/backend/DemoApplicationTests-context.xml] does not exist
+03:31:25.598 [main] DEBUG org.springframework.test.context.support.AbstractContextLoader - Did not detect default resource location for test class [com.todotchi.backend.DemoApplicationTests]: class path resource [com/todotchi/backend/DemoApplicationTestsContext.groovy] does not exist
+03:31:25.598 [main] INFO org.springframework.test.context.support.AbstractContextLoader - Could not detect default resource locations for test class [com.todotchi.backend.DemoApplicationTests]: no resource found for suffixes {-context.xml, Context.groovy}.
+03:31:25.599 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.todotchi.backend.DemoApplicationTests]: DemoApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+03:31:25.682 [main] DEBUG org.springframework.test.context.support.ActiveProfilesUtils - Could not find an 'annotation declaring class' for annotation type [org.springframework.test.context.ActiveProfiles] and class [com.todotchi.backend.DemoApplicationTests]
+03:31:25.847 [main] DEBUG org.springframework.context.annotation.ClassPathScanningCandidateComponentProvider - Identified candidate component class: file [C:\Users\julia\@JULIA\HdM\Bachelorarbeit\Repos\bachelor-abgabe-repo\to-dotchi-bachelor\to-dotchi-backend\target\classes\com\todotchi\backend\DemoApplication.class]
+03:31:25.853 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.todotchi.backend.DemoApplication for test class com.todotchi.backend.DemoApplicationTests
+03:31:26.070 [main] DEBUG org.springframework.boot.test.context.SpringBootTestContextBootstrapper - @TestExecutionListeners is not present for class [com.todotchi.backend.DemoApplicationTests]: using defaults.
+03:31:26.070 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+03:31:26.104 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@1583741e, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@5b367418, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@36060e, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@481ba2cf, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@46b61c56, org.springframework.test.context.support.DirtiesContextTestExecutionListener@2e48362c, org.springframework.test.context.transaction.TransactionalTestExecutionListener@1efe439d, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@be68757, org.springframework.test.context.event.EventPublishingTestExecutionListener@7d446ed1, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@12d2ce03, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@7e5c856f, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@413f69cc, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@1f53a5dc, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@1b75c2e3, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@1984b1f]
+03:31:26.111 [main] DEBUG org.springframework.test.context.support.AbstractDirtiesContextTestExecutionListener - Before test class: context [DefaultTestContext@68702e03 testClass = DemoApplicationTests, testInstance = [null], testMethod = [null], testException = [null], mergedContextConfiguration = [WebMergedContextConfiguration@7a220c9a testClass = DemoApplicationTests, locations = '{}', classes = '{class com.todotchi.backend.DemoApplication}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true, server.port=0}', contextCustomizers = set[org.springframework.boot.test.context.filter.ExcludeFilterContextCustomizer@5ace1ed4, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@4e096385, org.springframework.boot.test.mock.mockito.MockitoContextCustomizer@0, org.springframework.boot.test.web.client.TestRestTemplateContextCustomizer@932bc4a, org.springframework.boot.test.autoconfigure.actuate.metrics.MetricsExportContextCustomizerFactory$DisableMetricExportContextCustomizer@15aab8c6, org.springframework.boot.test.autoconfigure.properties.PropertyMappingContextCustomizer@0, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverContextCustomizerFactory$Customizer@581ac8a8, org.springframework.boot.test.context.SpringBootTestArgs@1, org.springframework.boot.test.context.SpringBootTestWebEnvironment@38bc8ab5], resourceBasePath = 'src/main/webapp', contextLoader = 'org.springframework.boot.test.context.SpringBootContextLoader', parent = [null]], attributes = map['org.springframework.test.context.web.ServletTestExecutionListener.activateListener' -> false]], class annotated with @DirtiesContext [false] with mode [null].
+03:31:26.141 [main] DEBUG org.springframework.test.context.support.DependencyInjectionTestExecutionListener - Performing dependency injection for test context [[DefaultTestContext@68702e03 testClass = DemoApplicationTests, testInstance = com.todotchi.backend.DemoApplicationTests@1c93f6e1, testMethod = [null], testException = [null], mergedContextConfiguration = [WebMergedContextConfiguration@7a220c9a testClass = DemoApplicationTests, locations = '{}', classes = '{class com.todotchi.backend.DemoApplication}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true, server.port=0}', contextCustomizers = set[org.springframework.boot.test.context.filter.ExcludeFilterContextCustomizer@5ace1ed4, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@4e096385, org.springframework.boot.test.mock.mockito.MockitoContextCustomizer@0, org.springframework.boot.test.web.client.TestRestTemplateContextCustomizer@932bc4a, org.springframework.boot.test.autoconfigure.actuate.metrics.MetricsExportContextCustomizerFactory$DisableMetricExportContextCustomizer@15aab8c6, org.springframework.boot.test.autoconfigure.properties.PropertyMappingContextCustomizer@0, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverContextCustomizerFactory$Customizer@581ac8a8, org.springframework.boot.test.context.SpringBootTestArgs@1, org.springframework.boot.test.context.SpringBootTestWebEnvironment@38bc8ab5], resourceBasePath = 'src/main/webapp', contextLoader = 'org.springframework.boot.test.context.SpringBootContextLoader', parent = [null]], attributes = map['org.springframework.test.context.web.ServletTestExecutionListener.activateListener' -> false, 'org.springframework.test.context.event.ApplicationEventsTestExecutionListener.recordApplicationEvents' -> false]]].
+03:31:26.199 [main] DEBUG org.springframework.test.context.support.TestPropertySourceUtils - Adding inlined properties to environment: {spring.jmx.enabled=false, org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true, server.port=0}
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v2.5.5)
+
+2026-12-13 03:31:26.935  INFO 6796 --- [           main] c.todotchi.backend.DemoApplicationTests  : Starting DemoApplicationTests using Java 22.0.2 on Julia-HP with PID 6796 (started by julia in C:\Users\julia\@JULIA\HdM\Bachelorarbeit\Repos\bachelor-abgabe-repo\to-dotchi-bachelor\to-dotchi-backend)
+2026-12-13 03:31:26.939  INFO 6796 --- [           main] c.todotchi.backend.DemoApplicationTests  : No active profile set, falling back to default profiles: default
+2026-12-13 03:31:34.201  INFO 6796 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-13 03:31:35.498  INFO 6796 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 1146 ms. Found 5 JPA repository interfaces.
+2026-12-13 03:31:38.759  INFO 6796 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 0 (http)
+2026-12-13 03:31:38.795  INFO 6796 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-13 03:31:38.797  INFO 6796 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.53]
+2026-12-13 03:31:39.121  INFO 6796 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-13 03:31:39.122  INFO 6796 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 12132 ms
+2026-12-13 03:31:40.261  INFO 6796 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-13 03:31:40.493  INFO 6796 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 5.4.32.Final
+2026-12-13 03:31:41.310  INFO 6796 --- [           main] o.hibernate.annotations.common.Version   : HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2026-12-13 03:31:41.855  INFO 6796 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-13 03:31:42.436  INFO 6796 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-13 03:31:42.550  INFO 6796 --- [           main] org.hibernate.dialect.Dialect            : HHH000400: Using dialect: org.hibernate.dialect.H2Dialect
+2026-12-13 03:31:45.538  INFO 6796 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2026-12-13 03:31:45.565  INFO 6796 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-13 03:31:47.658  INFO 6796 --- [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 3890f4ed-f7a1-402c-a37a-1cd9319c4572
+
+2026-12-13 03:31:48.242  WARN 6796 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-13 03:31:49.175  INFO 6796 --- [           main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@11ad327f, org.springframework.security.web.context.SecurityContextPersistenceFilter@15c3585, org.springframework.security.web.header.HeaderWriterFilter@254d8ef6, org.springframework.web.filter.CorsFilter@4b808427, org.springframework.security.web.authentication.logout.LogoutFilter@5c0d3715, com.todotchi.backend.security.JwtAuthenticationFilter@b63365c, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@4056cdb2, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@4e826fd4, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@167f9043, org.springframework.security.web.session.SessionManagementFilter@752ffce3, org.springframework.security.web.access.ExceptionTranslationFilter@79ae3fb1, org.springframework.security.web.access.intercept.AuthorizationFilter@64f2b1b4]
+2026-12-13 03:31:50.450  INFO 6796 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 55839 (http) with context path ''
+2026-12-13 03:31:50.473  INFO 6796 --- [           main] c.todotchi.backend.DemoApplicationTests  : Started DemoApplicationTests in 24.269 seconds (JVM running for 26.117)
+2026-12-13 03:31:50.990  INFO 6796 --- [           main] c.t.backend.initializer.DataInitializer  : shop data initialized.
+2026-12-13 03:31:51.652  INFO 6796 --- [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-13 03:31:51.653  INFO 6796 --- [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-13 03:31:51.656  INFO 6796 --- [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 26.511 s - in com.todotchi.backend.DemoApplicationTests
+2026-12-13 03:31:52.147  INFO 6796 --- [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-13 03:31:52.153  INFO 6796 --- [ionShutdownHook] .SchemaDropperImpl$DelayedDropActionImpl : HHH000477: Starting delayed evictData of schema as part of SessionFactory shut-down'
+2026-12-13 03:31:52.355  INFO 6796 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-13 03:31:52.360  INFO 6796 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 49.590 s
+[INFO] Finished at: 2026-12-13T03:31:52+01:00
+[INFO] ------------------------------------------------------------------------

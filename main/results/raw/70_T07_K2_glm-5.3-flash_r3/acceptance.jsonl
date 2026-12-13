@@ -1,0 +1,3 @@
+{"task":"T07","criterion":1,"passed":true,"check":"http","description":"GET /api/todos/done as A returns only A's 8 done to-dos"}
+{"task":"T07","criterion":2,"passed":true,"check":"http","description":"GET /api/todos/done as B returns only B's 2 done to-dos"}
+{"task":"T07","criterion":3,"passed":true,"check":"static","description":"frontend requests /api/todos/done with the base URL (no relative URL)"}

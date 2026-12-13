@@ -1,0 +1,6 @@
+{"event": "launched", "properties": {}, "user_id": "bf5faf4b-ee51-48f9-86e7-4676a425e6a6", "time": 1797128706}
+{"event": "repo", "properties": {"num_files": 147}, "user_id": "bf5faf4b-ee51-48f9-86e7-4676a425e6a6", "time": 1797128718}
+{"event": "auto_commits", "properties": {"enabled": true}, "user_id": "bf5faf4b-ee51-48f9-86e7-4676a425e6a6", "time": 1797128718}
+{"event": "message_send_starting", "properties": {}, "user_id": "bf5faf4b-ee51-48f9-86e7-4676a425e6a6", "time": 1797128719}
+{"event": "message_send", "properties": {"main_model": "openai/REDACTED", "weak_model": "openai/REDACTED", "editor_model": "openai/REDACTED", "edit_format": "diff", "prompt_tokens": 3708, "completion_tokens": 468, "total_tokens": 4176, "cost": 0, "total_cost": 0.0}, "user_id": "bf5faf4b-ee51-48f9-86e7-4676a425e6a6", "time": 1797128731}
+{"event": "exit", "properties": {"reason": "Completed --message-file"}, "user_id": "bf5faf4b-ee51-48f9-86e7-4676a425e6a6", "time": 1797128739}

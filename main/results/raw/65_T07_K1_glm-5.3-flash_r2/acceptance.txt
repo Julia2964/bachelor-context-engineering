@@ -1,0 +1,12 @@
+== Acceptance checks T07
+-- HTTP/SQL checks
+     GET /api/todos/done -> 200
+  [PASS] C1 GET /api/todos/done as A returns only A's 8 done to-dos
+     GET /api/todos/done -> 200
+  [PASS] C2 GET /api/todos/done as B returns only B's 2 done to-dos
+     files with /api/todos/done:
+       /c/Users/julia/@JULIA/HdM/Bachelorarbeit/Repos/bachelor-abgabe-repo/to-dotchi-bachelor/to-dotchi-frontend/src/components/HistoryModal.tsx
+     lines:
+                   const response = await fetch(`${env.VITE_API_BASE_URL}/api/todos/done`, {
+  [PASS] C3 frontend requests /api/todos/done with the base URL (no relative URL)
+SCORE T07: 3/3

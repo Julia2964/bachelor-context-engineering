@@ -1,0 +1,1 @@
+edd901f feat: store completion time of to-dos in completedAt column

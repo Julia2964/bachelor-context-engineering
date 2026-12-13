@@ -1,0 +1,12 @@
+== Acceptance checks T05
+-- HTTP/SQL checks
+     completed_at: timestamp without time zone
+  [PASS] C1 column todo.completed_at exists (date and time)
+     to-dos with completed_at before marking: 0
+  [PASS] C2 completed_at is null for open and for already completed (seed) to-dos
+     PUT /api/todos/3/done -> 200
+     to-do 3: status 200, completed_at 2026-12-13 03:23:53.79791
+  [PASS] C3 PUT /api/todos/{id}/done returns 200 and sets completed_at
+     window: 2026-12-13 03:23:43.138746 .. 2026-12-13 03:24:04.683337 -> t
+  [PASS] C4 completed_at lies between request start and end (±10 s)
+SCORE T05: 4/4

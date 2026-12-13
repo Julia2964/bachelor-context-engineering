@@ -1,0 +1,18 @@
+== Acceptance checks T06
+-- HTTP/SQL checks
+  [PASS] C1 column todo.account_id exists
+  [PASS] C2 todo.account_id is NOT NULL
+  [PASS] C3 foreign key todo.account_id -> account exists
+  [PASS] C4 column todo.mail is removed
+     to-dos of A: 14, of B: 4, B's seed to-dos at B: 4
+  [PASS] C5 seed to-dos assigned correctly (A 14, B 4, B's titles at B)
+     GET /api/todos -> 200
+  [PASS] C6 GET /api/todos returns the 6 open to-dos of A with the same fields as before
+     GET /api/todos -> 200
+  [PASS] C9 user isolation: GET /api/todos as B returns only B's 2 open to-dos
+     GET /api/todos/done -> 200
+  [PASS] C7 GET /api/todos/done returns the 10 done to-dos as before (incl. B's, known bug)
+     PUT /api/todos/3/done -> 200
+     to-do 3: status 200, is_done t, coins 200 -> 202
+  [PASS] C8 PUT /api/todos/{id}/done: 200, to-do done, coins +2 (workload) as before
+SCORE T06: 9/9

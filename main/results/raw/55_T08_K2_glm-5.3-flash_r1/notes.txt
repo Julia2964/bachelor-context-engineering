@@ -1,0 +1,1 @@
+app did not start, acceptance score set to 0

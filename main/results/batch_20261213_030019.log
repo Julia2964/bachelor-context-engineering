@@ -1,0 +1,126 @@
+[03:00:19] Batch start: study=main block=5 run=all dry_run=0
+[03:00:29] === Run 37: T06 K3 glm-5.3-flash r1 -> main-exp/T06/K3/glm-5.3-flash/r1
+[03:03:32] Agent finished (exit 0)
+[03:03:39] Check: ./mvnw test
+[03:04:11] Starting app
+[03:06:09] Acceptance tests
+[03:06:30] SCORE T06: 9/9
+Appended run 37: 37,T06,K3,glm-5.3-flash,1,main-exp/T06/K3/glm-5.3-flash/r1,2026-12-13T03:00:30+01:00,2026-12-13T03:03:32+01:00,182,1,50049,2417,1,5,1,1,1,NA,9,9,0,
+remote: 
+remote: Create a pull request for 'main-exp/T06/K3/glm-5.3-flash/r1' on GitHub by visiting:        
+remote:      https://github.com/Julia2964/to-dotchi-bachelor/pull/new/main-exp/T06/K3/glm-5.3-flash/r1        
+remote: 
+[03:06:42] Pushed main-exp/T06/K3/glm-5.3-flash/r1
+[03:06:45] Run 37 done
+[03:06:46] === Run 38: T05 K2 glm-5.3-flash r1 -> main-exp/T05/K2/glm-5.3-flash/r1
+[03:07:16] Agent finished (exit 0)
+[03:07:17] Check: ./mvnw test
+[03:07:40] Starting app
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copying
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copied
+[03:09:34] Acceptance tests
+[03:09:47] SCORE T05: 4/4
+Appended run 38: 38,T05,K2,glm-5.3-flash,1,main-exp/T05/K2/glm-5.3-flash/r1,2026-12-13T03:06:46+01:00,2026-12-13T03:07:16+01:00,30,1,6836,442,1,2,1,1,1,NA,4,4,0,
+remote: 
+remote: Create a pull request for 'main-exp/T05/K2/glm-5.3-flash/r1' on GitHub by visiting:        
+remote:      https://github.com/Julia2964/to-dotchi-bachelor/pull/new/main-exp/T05/K2/glm-5.3-flash/r1        
+remote: 
+[03:09:57] Pushed main-exp/T05/K2/glm-5.3-flash/r1
+[03:09:59] Run 38 done
+[03:09:59] === Run 39: T06 K1 glm-5.3-flash r1 -> main-exp/T06/K1/glm-5.3-flash/r1
+[03:11:58] Agent finished (exit 0)
+[03:11:59] Check: ./mvnw test
+[03:12:51] Starting app
+[03:14:46] Acceptance tests
+[03:15:00] SCORE T06: 9/9
+Appended run 39: 39,T06,K1,glm-5.3-flash,1,main-exp/T06/K1/glm-5.3-flash/r1,2026-12-13T03:10:00+01:00,2026-12-13T03:11:58+01:00,118,1,5510,1777,1,5,1,1,1,NA,9,9,0,
+remote: 
+remote: Create a pull request for 'main-exp/T06/K1/glm-5.3-flash/r1' on GitHub by visiting:        
+remote:      https://github.com/Julia2964/to-dotchi-bachelor/pull/new/main-exp/T06/K1/glm-5.3-flash/r1        
+remote: 
+[03:15:09] Pushed main-exp/T06/K1/glm-5.3-flash/r1
+[03:15:13] Run 39 done
+[03:15:21] === Run 40: T05 K3 glm-5.3-flash r1 -> main-exp/T05/K3/glm-5.3-flash/r1
+[03:16:18] Agent finished (exit 0)
+[03:16:23] Check: ./mvnw test
+[03:17:15] Starting app
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copying
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copied
+[03:19:01] Acceptance tests
+[03:19:09] SCORE T05: 4/4
+Appended run 40: 40,T05,K3,glm-5.3-flash,1,main-exp/T05/K3/glm-5.3-flash/r1,2026-12-13T03:15:21+01:00,2026-12-13T03:16:17+01:00,56,1,49875,424,1,2,1,1,1,NA,4,4,0,
+remote: 
+remote: Create a pull request for 'main-exp/T05/K3/glm-5.3-flash/r1' on GitHub by visiting:        
+remote:      https://github.com/Julia2964/to-dotchi-bachelor/pull/new/main-exp/T05/K3/glm-5.3-flash/r1        
+remote: 
+[03:19:18] Pushed main-exp/T05/K3/glm-5.3-flash/r1
+[03:19:20] Run 40 done
+[03:19:21] === Run 41: T06 K2 glm-5.3-flash r1 -> main-exp/T06/K2/glm-5.3-flash/r1
+[03:21:58] Agent finished (exit 0)
+[03:21:59] Check: ./mvnw test
+[03:22:43] Starting app
+[03:24:35] Acceptance tests
+[03:24:49] SCORE T06: 4/9
+Appended run 41: 41,T06,K2,glm-5.3-flash,1,main-exp/T06/K2/glm-5.3-flash/r1,2026-12-13T03:19:21+01:00,2026-12-13T03:21:58+01:00,157,3,33142,2831,0,0,1,1,1,NA,4,9,0,migration script missing
+remote: 
+remote: Create a pull request for 'main-exp/T06/K2/glm-5.3-flash/r1' on GitHub by visiting:        
+remote:      https://github.com/Julia2964/to-dotchi-bachelor/pull/new/main-exp/T06/K2/glm-5.3-flash/r1        
+remote: 
+[03:24:59] Pushed main-exp/T06/K2/glm-5.3-flash/r1
+[03:25:01] Run 41 done
+[03:25:02] === Run 42: T05 K1 glm-5.3-flash r1 -> main-exp/T05/K1/glm-5.3-flash/r1
+[03:25:41] Agent finished (exit 0)
+[03:25:41] Check: ./mvnw test
+[03:26:29] Starting app
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copying
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copied
+[03:28:10] Acceptance tests
+[03:28:18] SCORE T05: 4/4
+Appended run 42: 42,T05,K1,glm-5.3-flash,1,main-exp/T05/K1/glm-5.3-flash/r1,2026-12-13T03:25:02+01:00,2026-12-13T03:25:40+01:00,38,1,3708,468,1,2,1,1,1,NA,4,4,0,
+remote: 
+remote: Create a pull request for 'main-exp/T05/K1/glm-5.3-flash/r1' on GitHub by visiting:        
+remote:      https://github.com/Julia2964/to-dotchi-bachelor/pull/new/main-exp/T05/K1/glm-5.3-flash/r1        
+remote: 
+[03:28:27] Pushed main-exp/T05/K1/glm-5.3-flash/r1
+[03:28:30] Run 42 done
+[03:28:30] === Run 43: T06 K1 glm-5.3-flash r2 -> main-exp/T06/K1/glm-5.3-flash/r2
+[03:30:57] Agent finished (exit 0)
+[03:30:58] Check: ./mvnw test
+[03:31:53] Starting app
+[03:33:52] Acceptance tests
+[03:34:06] SCORE T06: 9/9
+Appended run 43: 43,T06,K1,glm-5.3-flash,2,main-exp/T06/K1/glm-5.3-flash/r2,2026-12-13T03:28:31+01:00,2026-12-13T03:30:56+01:00,145,1,5510,1879,1,5,1,1,1,NA,9,9,0,
+remote: 
+remote: Create a pull request for 'main-exp/T06/K1/glm-5.3-flash/r2' on GitHub by visiting:        
+remote:      https://github.com/Julia2964/to-dotchi-bachelor/pull/new/main-exp/T06/K1/glm-5.3-flash/r2        
+remote: 
+[03:34:15] Pushed main-exp/T06/K1/glm-5.3-flash/r2
+[03:34:18] Run 43 done
+[03:34:19] === Run 44: T05 K2 glm-5.3-flash r2 -> main-exp/T05/K2/glm-5.3-flash/r2
+[03:34:59] Agent finished (exit 0)
+[03:35:02] Check: ./mvnw test
+[03:36:00] Starting app
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copying
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copied
+[03:38:04] Acceptance tests
+[03:38:18] SCORE T05: 4/4
+Appended run 44: 44,T05,K2,glm-5.3-flash,2,main-exp/T05/K2/glm-5.3-flash/r2,2026-12-13T03:34:19+01:00,2026-12-13T03:34:59+01:00,40,1,6836,396,1,2,1,1,1,NA,4,4,0,
+remote: 
+remote: Create a pull request for 'main-exp/T05/K2/glm-5.3-flash/r2' on GitHub by visiting:        
+remote:      https://github.com/Julia2964/to-dotchi-bachelor/pull/new/main-exp/T05/K2/glm-5.3-flash/r2        
+remote: 
+[03:38:32] Pushed main-exp/T05/K2/glm-5.3-flash/r2
+[03:38:37] Run 44 done
+[03:38:53] === Run 45: T06 K3 glm-5.3-flash r2 -> main-exp/T06/K3/glm-5.3-flash/r2
+[03:40:48] Agent finished (exit 0)
+[03:41:05] Check: ./mvnw test
+[03:41:30] Starting app
+[03:43:37] App did not start, acceptance score set to 0
+Appended run 45: 45,T06,K3,glm-5.3-flash,2,main-exp/T06/K3/glm-5.3-flash/r2,2026-12-13T03:38:54+01:00,2026-12-13T03:40:48+01:00,114,1,50049,1770,1,5,1,0,0,NA,0,9,0,app did not start; acceptance score set to 0
+remote: 
+remote: Create a pull request for 'main-exp/T06/K3/glm-5.3-flash/r2' on GitHub by visiting:        
+remote:      https://github.com/Julia2964/to-dotchi-bachelor/pull/new/main-exp/T06/K3/glm-5.3-flash/r2        
+remote: 
+[03:43:50] Pushed main-exp/T06/K3/glm-5.3-flash/r2
+[03:43:52] Run 45 done
+[03:43:53] Batch end

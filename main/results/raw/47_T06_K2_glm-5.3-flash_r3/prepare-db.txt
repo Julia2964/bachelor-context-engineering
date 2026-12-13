@@ -1,0 +1,17 @@
+-- start database
+ Network to-dotchi-bachelor_default  Creating
+ Network to-dotchi-bachelor_default  Created
+ Volume "to-dotchi-bachelor_postgres_data"  Creating
+ Volume "to-dotchi-bachelor_postgres_data"  Created
+ Container to-dotchi-bachelor-db-1  Creating
+ Container to-dotchi-bachelor-db-1  Created
+ Container to-dotchi-bachelor-db-1  Starting
+ Container to-dotchi-bachelor-db-1  Started
+-- baseline schema
+ set_config 
+------------
+ 
+(1 row)
+
+-- seed
+-- migration script of the code under test
