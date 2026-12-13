@@ -1,0 +1,19 @@
+{
+  "task": "T08",
+  "score": 7,
+  "max_score": 9,
+  "passed_criteria": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9
+  ],
+  "failed_criteria": [
+    6,
+    8
+  ],
+  "infrastructure_error": false
+}

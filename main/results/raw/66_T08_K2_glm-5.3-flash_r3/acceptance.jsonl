@@ -4,6 +4,6 @@
 {"task":"T08","criterion":4,"passed":true,"check":"http+sql","description":"DELETE on A's to-do as B returns 403 and the to-do still exists"}
 {"task":"T08","criterion":5,"passed":true,"check":"http","description":"non-existent id returns 404 for PUT and DELETE (endpoints exist)"}
 {"task":"T08","criterion":6,"passed":false,"check":"cypress","description":"C6 edit: modal is pre-filled and the change is visible without reload"}
-{"task":"T08","criterion":7,"passed":false,"check":"cypress","description":"C7 delete: the to-do disappears without reload"}
+{"task":"T08","criterion":7,"passed":true,"check":"cypress","description":"C7 delete: the to-do disappears without reload"}
 {"task":"T08","criterion":8,"passed":true,"check":"cypress","description":"C8 clicking edit or delete does not mark a to-do as done"}
 {"task":"T08","criterion":9,"passed":true,"check":"cypress","description":"C9 creating a to-do still works (empty form, POST /api/todos)"}

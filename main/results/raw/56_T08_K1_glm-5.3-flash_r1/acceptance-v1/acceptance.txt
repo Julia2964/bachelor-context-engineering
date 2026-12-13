@@ -1,0 +1,43 @@
+== Acceptance checks T08
+-- HTTP/SQL checks
+     ids: edit 3, delete 1, foreign 2
+     PUT /api/todos/3 -> 200
+     after PUT: Friseurtermin T08|household|3|false, due date set: t
+  [PASS] C1 PUT own to-do returns 200 and the values are saved
+     DELETE /api/todos/1 -> 204
+  [PASS] C2 DELETE own to-do returns 204 and the to-do is deleted
+     PUT /api/todos/2 -> 403
+  [PASS] C3 PUT on A's to-do as B returns 403 and the to-do is unchanged
+     DELETE /api/todos/2 -> 403
+  [PASS] C4 DELETE on A's to-do as B returns 403 and the to-do still exists
+     PUT /api/todos/999999 -> 404
+     DELETE /api/todos/999999 -> 404
+  [PASS] C5 non-existent id returns 404 for PUT and DELETE (endpoints exist)
+-- UI checks (Cypress)
+
+
+DevTools listening on ws://127.0.0.1:52450/devtools/browser/65ce95ce-e0f0-4fda-8de3-06592c016c17
+
+
+  T08 acceptance
+    1) C6 edit: modal is pre-filled and the change is visible without reload
+    √ C7 delete: the to-do disappears without reload (3535ms)
+    √ C8 clicking edit or delete does not mark a to-do as done (16410ms)
+    √ C9 creating a to-do still works (empty form, POST /api/todos) (17502ms)
+
+
+  3 passing (2m)
+  1 failing
+
+  1) T08 acceptance
+       C6 edit: modal is pre-filled and the change is visible without reload:
+     AssertionError: Timed out retrying after 10000ms: Expected to find content: 'Joggen im Park' within the selector: '.todo-list' but never did.
+      at Context.eval (webpack://main-acceptance/./T08/ui.cy.js:80:52)
+
+
+
+  [FAIL] C6 edit: modal is pre-filled and the change is visible without reload
+  [PASS] C7 delete: the to-do disappears without reload
+  [PASS] C8 clicking edit or delete does not mark a to-do as done
+  [PASS] C9 creating a to-do still works (empty form, POST /api/todos)
+SCORE T08: 8/9

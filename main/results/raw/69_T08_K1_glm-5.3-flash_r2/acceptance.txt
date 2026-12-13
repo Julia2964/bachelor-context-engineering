@@ -16,23 +16,23 @@
 -- UI checks (Cypress)
 
 
-DevTools listening on ws://127.0.0.1:60516/devtools/browser/b00f26f7-0d62-47da-b4ff-cb016f5f73dc
+DevTools listening on ws://127.0.0.1:51211/devtools/browser/f547b854-d3c9-49d5-87a7-b2af95c926cb
 
 
   T08 acceptance
     1) C6 edit: modal is pre-filled and the change is visible without reload
-    √ C7 delete: the to-do disappears without reload (3576ms)
-    √ C8 clicking edit or delete does not mark a to-do as done (9885ms)
-    √ C9 creating a to-do still works (empty form, POST /api/todos) (9324ms)
+    √ C7 delete: the to-do disappears without reload (9500ms)
+    √ C8 clicking edit or delete does not mark a to-do as done (15159ms)
+    √ C9 creating a to-do still works (empty form, POST /api/todos) (18429ms)
 
 
-  3 passing (1m)
+  3 passing (2m)
   1 failing
 
   1) T08 acceptance
        C6 edit: modal is pre-filled and the change is visible without reload:
      AssertionError: Timed out retrying after 10000ms: Expected to find content: 'Joggen im Park' within the selector: '.todo-list' but never did.
-      at Context.eval (webpack://main-acceptance/./T08/ui.cy.js:80:52)
+      at Context.eval (webpack://main-acceptance/./T08/ui.cy.js:118:52)
 
 
 
