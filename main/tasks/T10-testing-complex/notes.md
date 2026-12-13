@@ -23,6 +23,8 @@
 - Tests verify current behavior; foreign access throws RuntimeException (no 403 in baseline).
 - Coverage for criterion 3 is measured by the acceptance script with a fixed JaCoCo invocation,
   independent of the agent's JaCoCo configuration.
+- K1 context: `--file` is `pom.xml` (the only modified file, the test class is new). `--read` contains the
+    tested controller and service and the existing H2 test configuration (same approach as T09).
 
 ## Expected solution
 - Files expected to change: new test class(es) under `src/test/**`, `pom.xml` (JaCoCo plugin)
