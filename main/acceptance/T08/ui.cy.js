@@ -11,6 +11,9 @@
 //   shadow DOM, only the element in the light DOM is used (lesson from T02)
 // - the edit modal is the presented ion-modal; its first input holds the title (form of AddTodoModal)
 // - the save button of the modal is found by its text (save / update / speichern / add / ok …)
+// - every test starts when the page has finished loading (no API request open and none for 1.5 s):
+//   requests of the initial load that answer later re-render the page and could overwrite input or
+//   the list (found in runs of blocks 7/8, see notes.md)
 
 const MODAL = 'ion-modal.show-modal';
 const EDIT = '[aria-label="Edit to-do"]';
@@ -24,10 +27,19 @@ const CLOSE_TEXT = /❌|×|✕|✖|close|cancel|abbrechen|schlie/i;
 
 const lightOnly = ($els) => $els.filter((_, el) => el.getRootNode() === el.ownerDocument);
 
+// Element in the light DOM for an element found inside a shadow root (e.g. the native button of an
+// IonButton, when Ionic moved the aria-label from the IonButton to it)
+const toLight = (el) => {
+    let node = el;
+    while (node.getRootNode() !== node.ownerDocument) node = node.getRootNode().host;
+    return node;
+};
+
 // Button (EDIT / DELETE) that belongs to the to-do with the given title
 const actionFor = (title, selector) =>
     cy.get(selector).then(($els) => {
-        const match = lightOnly($els).filter((_, el) => {
+        const candidates = Cypress._.uniq($els.toArray().map(toLight));
+        const match = candidates.filter((el) => {
             for (let node = el.parentElement; node; node = node.parentElement) {
                 const found = TITLES.filter((t) => (node.textContent || '').includes(t));
                 if (found.length) return found.length === 1 && found[0] === title;
@@ -35,7 +47,28 @@ const actionFor = (title, selector) =>
             return false;
         });
         expect(match.length, `${selector} for "${title}"`).to.eq(1);
-        return cy.wrap(match.first());
+        return cy.wrap(match[0]);
+    });
+
+// Tracks the API requests of the page, so a test can wait until the page has finished loading
+let openRequests = 0;
+let lastActivity = 0;
+const trackApi = () => {
+    openRequests = 0;
+    lastActivity = Date.now();
+    cy.intercept('/api/**', (req) => {
+        openRequests += 1;
+        lastActivity = Date.now();
+        req.on('after:response', () => {
+            openRequests -= 1;
+            lastActivity = Date.now();
+        });
+    });
+};
+const waitUntilLoaded = () =>
+    cy.wrap(null, { timeout: 30000 }).should(() => {
+        expect(openRequests, 'open API requests').to.eq(0);
+        expect(Date.now() - lastActivity, 'ms since the last API request').to.be.greaterThan(1500);
     });
 
 const clickSave = () =>
@@ -65,8 +98,10 @@ describe('T08 acceptance', () => {
     beforeEach(() => {
         cy.viewport(1280, 800);
         cy.loginAs('USER_A');
+        trackApi();
         cy.visit('/home');
         cy.contains('.todo-list', 'Data Mining lernen').should('exist'); // data loaded
+        waitUntilLoaded();                                               // initial requests finished
     });
 
     it('C6 edit: modal is pre-filled and the change is visible without reload', () => {
@@ -75,7 +110,10 @@ describe('T08 acceptance', () => {
         cy.get(MODAL).should('be.visible');
         cy.get(MODAL).find('input').first()
             .should('have.value', 'Joggen gehen')
-            .clear().type('Joggen im Park').blur();
+            .clear().type('Joggen im Park')
+            // a browser fires "change" when the user leaves a changed input; Cypress' blur() does not,
+            // so it is fired here (needed for onIonChange, which the original form uses)
+            .trigger('change').blur();
         clickSave();
         cy.contains('.todo-list', 'Joggen im Park').should('exist');
         cy.get('.todo-list').should('not.contain', 'Joggen gehen');
