@@ -1,0 +1,1 @@
+8c858f9 test: add to-do coin flow integration tests with JaCoCo coverage check

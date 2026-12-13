@@ -1,0 +1,15 @@
+== Acceptance checks T10
+-- Host checks
+     new/changed test files: none
+     MockMvc test classes:   none
+     ./mvnw verify -> exit 0
+  [FAIL] C1 ./mvnw verify is green and test classes were added
+     passed tests in MockMvc classes: 0
+  [FAIL] C2 at least 5 scenarios pass in MockMvc integration tests
+     changed production files: none
+     line coverage TodoService: 0 %
+  [FAIL] C3 TodoService has at least 80 % line coverage (JaCoCo)
+  [PASS] C4 production code (src/main) is unchanged
+     mutant (coins on every call): not run
+  [FAIL] C5 double coin reward (check for already done removed) is detected by the tests
+SCORE T10: 1/5

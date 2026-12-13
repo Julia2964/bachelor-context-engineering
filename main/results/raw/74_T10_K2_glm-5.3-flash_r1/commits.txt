@@ -1,0 +1,1 @@
+44949d5 test: add integration tests for to-do coin flow with JaCoCo coverage

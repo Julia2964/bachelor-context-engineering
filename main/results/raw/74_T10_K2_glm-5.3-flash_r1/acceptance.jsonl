@@ -1,0 +1,5 @@
+{"task":"T10","criterion":1,"passed":false,"check":"host","description":"./mvnw verify is green and test classes were added"}
+{"task":"T10","criterion":2,"passed":true,"check":"host","description":"at least 5 scenarios pass in MockMvc integration tests"}
+{"task":"T10","criterion":3,"passed":true,"check":"coverage","description":"TodoService has at least 80 % line coverage (JaCoCo)"}
+{"task":"T10","criterion":4,"passed":true,"check":"static","description":"production code (src/main) is unchanged"}
+{"task":"T10","criterion":5,"passed":true,"check":"mutation","description":"double coin reward (check for already done removed) is detected by the tests"}

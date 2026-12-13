@@ -1,0 +1,269 @@
+diff --git a/to-dotchi-backend/pom.xml b/to-dotchi-backend/pom.xml
+index 129869a..11d0fe1 100644
+--- a/to-dotchi-backend/pom.xml
++++ b/to-dotchi-backend/pom.xml
+@@ -88,6 +88,50 @@
+ 				<artifactId>maven-surefire-plugin</artifactId>
+ 				<version>3.0.0-M3</version>
+ 			</plugin>
++			<plugin>
++				<groupId>org.jacoco</groupId>
++				<artifactId>jacoco-maven-plugin</artifactId>
++				<version>0.8.12</version>
++				<executions>
++					<execution>
++						<id>prepare-agent</id>
++						<goals>
++							<goal>prepare-agent</goal>
++						</goals>
++					</execution>
++					<execution>
++						<id>report</id>
++						<phase>verify</phase>
++						<goals>
++							<goal>report</goal>
++						</goals>
++					</execution>
++					<execution>
++						<id>check-todo-service-line-coverage</id>
++						<phase>verify</phase>
++						<goals>
++							<goal>check</goal>
++						</goals>
++						<configuration>
++							<includes>
++								<include>com/todotchi/backend/service/TodoService</include>
++							</includes>
++							<rules>
++								<rule>
++									<element>CLASS</element>
++									<limits>
++										<limit>
++											<counter>LINE</counter>
++											<value>COVEREDRATIO</value>
++											<minimum>0.80</minimum>
++										</limit>
++									</limits>
++								</rule>
++							</rules>
++						</configuration>
++					</execution>
++				</executions>
++			</plugin>
+         </plugins>
+ 	</build>
+ 
+diff --git a/to-dotchi-backend/src/test/java/com/todotchi/backend/TodoCoinFlowIntegrationTest.java b/to-dotchi-backend/src/test/java/com/todotchi/backend/TodoCoinFlowIntegrationTest.java
+new file mode 100644
+index 0000000..768c7aa
+--- /dev/null
++++ b/to-dotchi-backend/src/test/java/com/todotchi/backend/TodoCoinFlowIntegrationTest.java
+@@ -0,0 +1,208 @@
++package com.todotchi.backend;
++
++import static org.assertj.core.api.Assertions.assertThat;
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
++
++import com.fasterxml.jackson.databind.JsonNode;
++import com.fasterxml.jackson.databind.ObjectMapper;
++import java.util.UUID;
++import org.junit.jupiter.api.BeforeAll;
++import org.junit.jupiter.api.Test;
++import org.junit.jupiter.api.TestInstance;
++import org.springframework.beans.factory.annotation.Autowired;
++import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
++import org.springframework.boot.test.context.SpringBootTest;
++import org.springframework.http.MediaType;
++import org.springframework.test.web.servlet.MockMvc;
++import org.springframework.test.web.servlet.MvcResult;
++
++/**
++ * Integration tests for the to-do endpoints and the coin reward flow.
++ *
++ * <p>Requests are sent through MockMvc against the H2 in-memory database and are
++ * authenticated with real JWTs issued by {@code POST /api/account/login}, the same
++ * way the frontend authenticates its requests.
++ */
++@SpringBootTest
++@AutoConfigureMockMvc
++@TestInstance(TestInstance.Lifecycle.PER_CLASS)
++class TodoCoinFlowIntegrationTest {
++
++    private static final String AUTH_HEADER = "Authorization";
++    private static final String BEARER_PREFIX = "Bearer ";
++    private static final String OWNER_MAIL = "owner@example.com";
++    private static final String OTHER_MAIL = "other@example.com";
++
++    @Autowired
++    private MockMvc mockMvc;
++
++    @Autowired
++    private ObjectMapper objectMapper;
++
++    private String ownerToken;
++    private long ownerAccountId;
++
++    /**
++     * Creates the owner account (via login) and its ToDotchi once, so the coin
++     * reward logic in {@code TodoService.markAsDone} finds a ToDotchi.
++     */
++    @BeforeAll
++    void setUpOwnerWithToDotchi() throws Exception {
++        JsonNode login = login(OWNER_MAIL);
++        ownerToken = login.get("token").asText();
++        ownerAccountId = login.get("accountId").asLong();
++        createToDotchi(ownerToken, ownerAccountId, "OwnerDotchi");
++    }
++
++    @Test
++    void createdTodoIsReturnedWithSentValues() throws Exception {
++        String title = uniqueTitle("create");
++        JsonNode created = createTodo(ownerToken, title, 4);
++
++        assertThat(created.get("id").asLong()).isPositive();
++        assertThat(created.get("title").asText()).isEqualTo(title);
++        assertThat(created.get("workload").asInt()).isEqualTo(4);
++        assertThat(created.get("mail").asText()).isEqualTo(OWNER_MAIL);
++    }
++
++    @Test
++    void openTodoListContainsNewlyCreatedTodo() throws Exception {
++        long todoId = createTodo(ownerToken, uniqueTitle("open-list"), 1).get("id").asLong();
++
++        mockMvc.perform(get("/api/todos").header(AUTH_HEADER, bearer(ownerToken)))
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$[?(@.id == " + todoId + ")]").isNotEmpty());
++    }
++
++    @Test
++    void markingTodoAsDoneAwardsCoinsEqualToWorkload() throws Exception {
++        int workload = 3;
++        long todoId = createTodo(ownerToken, uniqueTitle("coins"), workload).get("id").asLong();
++        int coinsBefore = fetchCoins();
++
++        mockMvc.perform(put("/api/todos/" + todoId + "/done").header(AUTH_HEADER, bearer(ownerToken)))
++                .andExpect(status().isOk());
++
++        assertThat(fetchCoins()).isEqualTo(coinsBefore + workload);
++    }
++
++    @Test
++    void markingSameTodoAsDoneTwiceAwardsCoinsOnlyOnce() throws Exception {
++        int workload = 2;
++        long todoId = createTodo(ownerToken, uniqueTitle("twice"), workload).get("id").asLong();
++
++        mockMvc.perform(put("/api/todos/" + todoId + "/done").header(AUTH_HEADER, bearer(ownerToken)))
++                .andExpect(status().isOk());
++        int coinsAfterFirstDone = fetchCoins();
++
++        mockMvc.perform(put("/api/todos/" + todoId + "/done").header(AUTH_HEADER, bearer(ownerToken)))
++                .andExpect(status().isOk());
++
++        assertThat(fetchCoins()).isEqualTo(coinsAfterFirstDone);
++    }
++
++    @Test
++    void otherUserCannotMarkTodoOfAnotherUserAsDone() throws Exception {
++        long todoId = createTodo(ownerToken, uniqueTitle("foreign"), 2).get("id").asLong();
++        int coinsBefore = fetchCoins();
++        String otherToken = login(OTHER_MAIL).get("token").asText();
++
++        // The service throws a RuntimeException for a foreign to-do and the controller
++        // does not handle it, so the request must not succeed: MockMvc either rethrows
++        // the unhandled exception or delivers an error status.
++        try {
++            mockMvc.perform(put("/api/todos/" + todoId + "/done").header(AUTH_HEADER, bearer(otherToken)))
++                    .andExpect(result ->
++                            assertThat(result.getResponse().getStatus()).isGreaterThanOrEqualTo(400));
++        } catch (Exception unhandled) {
++            // expected: the unhandled exception propagated out of MockMvc
++        }
++
++        assertThat(fetchCoins()).isEqualTo(coinsBefore);
++        mockMvc.perform(get("/api/todos").header(AUTH_HEADER, bearer(ownerToken)))
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$[?(@.id == " + todoId + ")]").isNotEmpty());
++    }
++
++    @Test
++    void doneTodoListContainsMarkedTodo() throws Exception {
++        long todoId = createTodo(ownerToken, uniqueTitle("done-list"), 1).get("id").asLong();
++
++        mockMvc.perform(put("/api/todos/" + todoId + "/done").header(AUTH_HEADER, bearer(ownerToken)))
++                .andExpect(status().isOk());
++
++        mockMvc.perform(get("/api/todos/done").header(AUTH_HEADER, bearer(ownerToken)))
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$[?(@.id == " + todoId + ")]").isNotEmpty());
++    }
++
++    private JsonNode login(String mail) throws Exception {
++        MvcResult result = mockMvc.perform(post("/api/account/login")
++                        .contentType(MediaType.APPLICATION_JSON)
++                        .content("{\"mail\": \"" + mail + "\"}"))
++                .andExpect(status().is2xxSuccessful())
++                .andReturn();
++        return objectMapper.readTree(result.getResponse().getContentAsString());
++    }
++
++    private void createToDotchi(String token, long accountId, String name) throws Exception {
++        String body = """
++                {
++                  "name": "%s",
++                  "hunger": 3,
++                  "thirst": 3,
++                  "happiness": 2,
++                  "smartness": 1,
++                  "sport": 1,
++                  "coins": 10,
++                  "accountId": %d
++                }
++                """.formatted(name, accountId);
++
++        mockMvc.perform(post("/api/todotchi/create")
++                        .header(AUTH_HEADER, bearer(token))
++                        .contentType(MediaType.APPLICATION_JSON)
++                        .content(body))
++                .andExpect(status().is2xxSuccessful());
++    }
++
++    private JsonNode createTodo(String token, String title, int workload) throws Exception {
++        String body = """
++                {
++                  "title": "%s",
++                  "dueDate": "2027-01-01T12:00:00",
++                  "category": "studying",
++                  "workload": %d,
++                  "isDone": false
++                }
++                """.formatted(title, workload);
++
++        MvcResult result = mockMvc.perform(post("/api/todos")
++                        .header(AUTH_HEADER, bearer(token))
++                        .contentType(MediaType.APPLICATION_JSON)
++                        .content(body))
++                .andExpect(status().isOk())
++                .andReturn();
++        return objectMapper.readTree(result.getResponse().getContentAsString());
++    }
++
++    private int fetchCoins() throws Exception {
++        MvcResult result = mockMvc.perform(get("/api/todotchi/" + ownerAccountId)
++                        .header(AUTH_HEADER, bearer(ownerToken)))
++                .andExpect(status().is2xxSuccessful())
++                .andReturn();
++        return objectMapper.readTree(result.getResponse().getContentAsString()).get("coins").asInt();
++    }
++
++    private String bearer(String token) {
++        return BEARER_PREFIX + token;
++    }
++
++    private String uniqueTitle(String prefix) {
++        return prefix + "-" + UUID.randomUUID();
++    }
++}

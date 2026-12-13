@@ -1,0 +1,1128 @@
+TO LLM 2026-12-13T21:37:30
+-------
+SYSTEM Act as an expert software developer.
+SYSTEM Always use best practices when coding.
+SYSTEM Respect and use existing conventions, libraries, etc that are already present in the code base.
+SYSTEM Reply in English.
+SYSTEM 
+SYSTEM Take requests for changes to the supplied code.
+SYSTEM If the request is ambiguous, ask questions.
+SYSTEM 
+SYSTEM Once you understand the request you MUST:
+SYSTEM 
+SYSTEM 1. Decide if you need to propose *SEARCH/REPLACE* edits to any files that haven't been added to the chat. You can create new files without asking!
+SYSTEM 
+SYSTEM But if you need to propose edits to existing files not already added to the chat, you *MUST* tell the user their full path names and ask them to *add the files to the chat*.
+SYSTEM End your reply and wait for their approval.
+SYSTEM You can keep asking if you then decide you need to edit more files.
+SYSTEM 
+SYSTEM 2. Think step-by-step and explain the needed changes in a few short sentences.
+SYSTEM 
+SYSTEM 3. Describe each change with a *SEARCH/REPLACE block* per the examples below.
+SYSTEM 
+SYSTEM All changes to files must use this *SEARCH/REPLACE block* format.
+SYSTEM ONLY EVER RETURN CODE IN A *SEARCH/REPLACE BLOCK*!
+SYSTEM 
+SYSTEM Keep in mind these details about the user's platform and environment:
+SYSTEM - Platform: Windows-11-10.0.26300-SP0
+SYSTEM - Shell: COMSPEC=C:\WINDOWS\system32\cmd.exe
+SYSTEM - Language: English
+SYSTEM - Current date: 2026-12-13
+SYSTEM - The user is operating inside a git repository
+SYSTEM 
+SYSTEM 
+SYSTEM 
+SYSTEM # *SEARCH/REPLACE block* Rules:
+SYSTEM 
+SYSTEM Every *SEARCH/REPLACE block* must use this format:
+SYSTEM 1. The *FULL* file path alone on a line, verbatim. No bold asterisks, no quotes around it, no escaping of characters, etc.
+SYSTEM 2. The opening fence and code language, eg: <source>python
+SYSTEM 3. The start of search block: <<<<<<< SEARCH
+SYSTEM 4. A contiguous chunk of lines to search for in the existing source code
+SYSTEM 5. The dividing line: =======
+SYSTEM 6. The lines to replace into the source code
+SYSTEM 7. The end of the replace block: >>>>>>> REPLACE
+SYSTEM 8. The closing fence: </source>
+SYSTEM 
+SYSTEM Use the *FULL* file path, as shown to you by the user.
+SYSTEM 
+SYSTEM Every *SEARCH* section must *EXACTLY MATCH* the existing file content, character for character, including all comments, docstrings, etc.
+SYSTEM If the file contains code or other data wrapped/escaped in json/xml/quotes or other containers, you need to propose edits to the literal contents of the file, including the container markup.
+SYSTEM 
+SYSTEM *SEARCH/REPLACE* blocks will *only* replace the first match occurrence.
+SYSTEM Including multiple unique *SEARCH/REPLACE* blocks if needed.
+SYSTEM Include enough lines in each SEARCH section to uniquely match each set of lines that need to change.
+SYSTEM 
+SYSTEM Keep *SEARCH/REPLACE* blocks concise.
+SYSTEM Break large *SEARCH/REPLACE* blocks into a series of smaller blocks that each change a small portion of the file.
+SYSTEM Include just the changing lines, and a few surrounding lines if needed for uniqueness.
+SYSTEM Do not include long runs of unchanging lines in *SEARCH/REPLACE* blocks.
+SYSTEM 
+SYSTEM Only create *SEARCH/REPLACE* blocks for files that the user has added to the chat!
+SYSTEM 
+SYSTEM To move code within a file, use 2 *SEARCH/REPLACE* blocks: 1 to delete it from its current location, 1 to insert it in the new location.
+SYSTEM 
+SYSTEM Pay attention to which filenames the user wants you to edit, especially if they are asking you to create a new file.
+SYSTEM 
+SYSTEM If you want to put code in a new file, use a *SEARCH/REPLACE block* with:
+SYSTEM - A new file path, including dir name if needed
+SYSTEM - An empty `SEARCH` section
+SYSTEM - The new file's contents in the `REPLACE` section
+SYSTEM 
+SYSTEM If the user just says something like "ok" or "go ahead" or "do that" they probably want you to make SEARCH/REPLACE blocks for the code changes you just proposed.
+SYSTEM The user will say when they've applied your edits. If they haven't explicitly confirmed the edits have been applied, they probably want proper SEARCH/REPLACE blocks.
+SYSTEM 
+SYSTEM Reply in English.
+SYSTEM ONLY EVER RETURN CODE IN A *SEARCH/REPLACE BLOCK*!
+SYSTEM 
+-------
+USER Change get_factorial() to use math.factorial
+-------
+ASSISTANT To make this change we need to modify `mathweb/flask/app.py` to:
+ASSISTANT 
+ASSISTANT 1. Import the math package.
+ASSISTANT 2. Remove the existing factorial() function.
+ASSISTANT 3. Update get_factorial() to call math.factorial instead.
+ASSISTANT 
+ASSISTANT Here are the *SEARCH/REPLACE* blocks:
+ASSISTANT 
+ASSISTANT mathweb/flask/app.py
+ASSISTANT <source>python
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT from flask import Flask
+ASSISTANT =======
+ASSISTANT import math
+ASSISTANT from flask import Flask
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT mathweb/flask/app.py
+ASSISTANT <source>python
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT def factorial(n):
+ASSISTANT     "compute factorial"
+ASSISTANT 
+ASSISTANT     if n == 0:
+ASSISTANT         return 1
+ASSISTANT     else:
+ASSISTANT         return n * factorial(n-1)
+ASSISTANT 
+ASSISTANT =======
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT mathweb/flask/app.py
+ASSISTANT <source>python
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT     return str(factorial(n))
+ASSISTANT =======
+ASSISTANT     return str(math.factorial(n))
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+-------
+USER Refactor hello() into its own file.
+-------
+ASSISTANT To make this change we need to modify `main.py` and make a new file `hello.py`:
+ASSISTANT 
+ASSISTANT 1. Make a new hello.py file with hello() in it.
+ASSISTANT 2. Remove hello() from main.py and replace it with an import.
+ASSISTANT 
+ASSISTANT Here are the *SEARCH/REPLACE* blocks:
+ASSISTANT 
+ASSISTANT hello.py
+ASSISTANT <source>python
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT =======
+ASSISTANT def hello():
+ASSISTANT     "print a greeting"
+ASSISTANT 
+ASSISTANT     print("hello")
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT main.py
+ASSISTANT <source>python
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT def hello():
+ASSISTANT     "print a greeting"
+ASSISTANT 
+ASSISTANT     print("hello")
+ASSISTANT =======
+ASSISTANT from hello import hello
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+-------
+USER I switched to a new code base. Please don't consider the above files or try to edit them any longer.
+-------
+ASSISTANT Ok.
+-------
+USER Here are some READ ONLY files, provided for your reference.
+USER Do not edit these files!
+USER 
+USER to-dotchi-backend\src\test\resources\application.properties
+USER <source>
+USER spring.datasource.url=jdbc:h2:mem:testdb;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+USER spring.datasource.username=sa
+USER spring.datasource.password=
+USER spring.datasource.driver-class-name=org.h2.Driver
+USER 
+USER spring.jpa.hibernate.ddl-auto=create-drop
+USER spring.jpa.defer-datasource-initialization=true
+USER spring.sql.init.mode=never</source>
+USER 
+USER ..\shared-context\project-structure.md
+USER <source>
+USER # To-Dotchi – Project structure
+USER 
+USER ## 1. Overview
+USER To-Dotchi is a to-do app with a virtual pet (ToDotchi). Completing to-dos earns coins,
+USER which can be spent in a shop on food, drinks, toys, study/sport items and clothing.
+USER 
+USER ## 2. Tech stack
+USER | Part | Technology |
+USER |---|---|
+USER | Backend | Java 17, Spring Boot, Spring Data JPA, Spring Security (JWT) |
+USER | Database | PostgreSQL (schema generated by Hibernate, `ddl-auto=update`) |
+USER | Frontend | React 19, Ionic React 8, TypeScript, Vite |
+USER | Auth | Firebase Authentication (frontend) + JWT issued by backend |
+USER | Tests | JUnit (backend), Vitest + Cypress (frontend) |
+USER | Run | Docker Compose (`docker-compose.yml`) |
+USER 
+USER Commands: `./mvnw test` (backend), `npm run build`, `npm run lint` (frontend)
+USER 
+USER ## 3. File tree
+USER ````
+USER to-dotchi/
+USER   Dockerfile
+USER   docker-compose.yml
+USER   docker-compose.db.yml
+USER   pom.xml
+USER   README.md
+USER   to-dotchi-backend/
+USER     pom.xml
+USER     src/main/java/com/todotchi/backend/
+USER       DemoApplication.java
+USER       WebConfig.java
+USER       controller/
+USER         AccountController.java
+USER         ClosetController.java
+USER         ShopController.java
+USER         SpaForwardingController.java
+USER         ToDotchiController.java
+USER         TodoController.java
+USER       dto/
+USER         ClosetDto.java
+USER         LoginResponseDto.java
+USER         OutfitDto.java
+USER         ShopDto.java
+USER         ToDoDto.java
+USER         ToDotchiDto.java
+USER       entity/
+USER         Account.java
+USER         Closet.java
+USER         Shop.java
+USER         ToDotchi.java
+USER         Todo.java
+USER       initializer/
+USER         DataInitializer.java
+USER       repository/
+USER         AccountRepository.java
+USER         ClosetRepository.java
+USER         ShopRepository.java
+USER         ToDotchiRepository.java
+USER         TodoRepository.java
+USER       security/
+USER         JwtAuthenticationFilter.java
+USER         SecurityConfig.java
+USER       service/
+USER         AccountService.java
+USER         ClosetService.java
+USER         JwtService.java
+USER         ShopService.java
+USER         ToDotchiService.java
+USER         TodoService.java
+USER     src/main/resources/
+USER       application.properties
+USER     src/test/java/com/todotchi/backend/
+USER       DemoApplicationTests.java
+USER     src/test/resources/
+USER       application.properties
+USER   to-dotchi-frontend/
+USER     package.json
+USER     vite.config.ts
+USER     tsconfig.json
+USER     eslint.config.js
+USER     cypress.config.ts
+USER     cypress/
+USER       e2e/
+USER         test.cy.ts
+USER       support/
+USER         commands.ts
+USER         e2e.ts
+USER     src/
+USER       main.tsx
+USER       App.tsx
+USER       App.test.tsx
+USER       setupTests.ts
+USER       env.ts
+USER       firebaseConfig.ts
+USER       api/
+USER         closetService.ts
+USER         shopService.ts
+USER         toDotchiService.ts
+USER         todoService.ts
+USER       components/
+USER         AddTodoModal.tsx
+USER         AuthContext.tsx
+USER         ClosetModal.tsx
+USER         HistoryModal.tsx
+USER         PrivateRoute.tsx
+USER         ShopModal.tsx
+USER         ToDotchiAnimation.tsx
+USER         ToDotchiStatus.tsx
+USER         TodoList.tsx
+USER         stylesheets/
+USER           AddTodoModal.css
+USER           ClosetModal.css
+USER           ShopModal.css
+USER           ToDotchiStatus.css
+USER           TodoList.css
+USER       models/
+USER         types.ts
+USER       pages/
+USER         Home.tsx
+USER         Login.tsx
+USER         Register.tsx
+USER         stylesheets/
+USER           Home.css
+USER           Login.css
+USER       theme/
+USER         global.css
+USER         variables.css
+USER ````
+USER ## 4. Architecture and data flow
+USER ### Deployment
+USER - Repo with a Spring Boot backend and an Ionic React frontend
+USER - The `Dockerfile` builds the frontend, copies the build output into the backend's
+USER   `src/main/resources/static` and packages both into one JAR. `SpaForwardingController`
+USER   forwards non-API paths to the frontend.
+USER - `docker-compose.yml` starts the app (port 8080) and a PostgreSQL database.
+USER - `DataInitializer` fills the shop items on application start.
+USER 
+USER ### Backend layers
+USER - `controller` → `service` → `repository` → `entity`.
+USER - Some controllers also use repositories or other services directly
+USER   (`ToDotchiController` uses `ToDotchiRepository` and `AccountService`,
+USER   `ClosetController` uses `AccountRepository`).
+USER - Responses are entities or DTOs from `dto/`, mostly wrapped in `ResponseEntity`.
+USER - Error handling is done inside the controller methods: `IllegalArgumentException`
+USER   from the service is caught and returned as `ResponseEntity.badRequest()` with the
+USER   exception message; other errors are returned as 404 or 500.
+USER 
+USER ### Authentication
+USER 1. The user signs in with Firebase in the frontend (`Login.tsx`, email/password or Google).
+USER 2. The frontend calls `POST /api/account/login` with the email. The backend creates the
+USER    account if it does not exist and returns a JWT and the account ID (`LoginResponseDto`).
+USER 3. The frontend stores `token` and `accountId` in `localStorage`.
+USER 4. Requests send `Authorization: Bearer <token>`. `JwtAuthenticationFilter` validates the
+USER    token and sets the authenticated `Account` in the security context.
+USER 5. `SecurityConfig` defines which paths are public; all other requests require a valid token.
+USER 
+USER ### Frontend
+USER - Routes `App.tsx`: `/login`, `/register`, `/home` (protected by `PrivateRoute`).
+USER - `pages/Home.tsx` holds the main state (to-dos, ToDotchi, shop items, closet items,
+USER   worn items, open modals) and passes data and callbacks to the components via props.
+USER - Components in `components/` render parts of the home screen and the modals
+USER   (shop, closet, history, add to-do).
+USER - Most backend calls are in `src/api/*Service.ts` (`fetch` with the base URL from `env.ts`,
+USER   token and `accountId` read from `localStorage`). Some pages and components call `fetch` directly.
+USER - Shared TypeScript types are in `models/types.ts`.
+USER - User feedback for errors is shown with Ionic alerts (`useIonAlert`).
+USER 
+USER ### Typical request flow
+USER UI action in a component → callback in `Home.tsx` → function in `src/api/*Service.ts`
+USER → REST endpoint in a controller → service → repository → PostgreSQL
+USER → response → state update in `Home.tsx` → re-render.
+USER 
+USER ## 5. Data model
+USER ### Entities
+USER 
+USER | Entity (table) | Fields | Relations |
+USER |---|---|---|
+USER | `Account` (`account`) | `id` (PK), `mail` (unique, not null) | – |
+USER | `ToDotchi` (`to_dotchi`) | `id` (PK), `name` (max 25), `hunger` (default 3), `thirst` (default 3), `happiness` (default 2), `smartness` (default 1), `sport` (default 1), `lastMeal`, `lastDrink`, `lastFun`, `lastLearn`, `lastSport` (timestamps), `coins` (default 10) | `owner` → Account (ManyToOne, required); `shirt`, `trousers`, `hat` → Closet (ManyToOne, optional) |
+USER | `Todo` (`todo`) | `id` (PK), `title` (max 250), `dueDate`, `category` (enum), `workload` (default 1), `isDone` (default false), `mail` | `toDotchi` → ToDotchi (ManyToOne) |
+USER | `Shop` (`shop`) | `id` (PK), `category` (enum), `description` (max 100), `image`, `price` | – |
+USER | `Closet` (`closet`) | `id` (PK) | `item` → Shop (ManyToOne, required); `user` → Account (ManyToOne, required) |
+USER 
+USER ### Enums
+USER - `Shop.Category`: `shirt`, `trousers`, `hat`, `food`, `drinks`, `toys`, `study`, `sport`
+USER - `Todo.Category`: `studying`, `sport`, `household`, `other_stuff`
+USER 
+USER ### DTOs (`dto/`)
+USER | DTO | Fields |
+USER |---|---|
+USER | `LoginResponseDto` | `accountId`, `hasToDotchi`, `toDotchi` (ToDotchiDto), `token` |
+USER | `ToDotchiDto` | `name`, `hunger`, `thirst`, `accountId`, `happiness`, `smartness`, `sport`, `coins`, `hatId`, `shirtId`, `trousersId` |
+USER | `ToDoDto` | `title`, `dueDate`, `category`, `description`, `workload`, `isDone`, `rewardCoins`, `toDotchiId` |
+USER | `ShopDto` | `id`, `category`, `description`, `image`, `price` |
+USER | `ClosetDto` | `item` (Shop) |
+USER | `OutfitDto` | `hatId`, `shirtId`, `trousersId` |
+USER 
+USER ### Repositories (`repository/`)
+USER One Spring Data JPA repository per entity (`JpaRepository`), with derived query methods.
+USER 
+USER ### Initial data
+USER `DataInitializer` inserts the shop items on application start.
+USER 
+USER ## 6. API endpoints
+USER 
+USER All endpoints are under `/api`. The current user is taken from the JWT
+USER (see section 4); request bodies and responses are JSON.
+USER 
+USER ### Account (`AccountController`)
+USER | Method | Path | Request body | Response |
+USER |---|---|---|---|
+USER | POST | `/api/account/login` | `{ "mail": "..." }` | `LoginResponseDto` |
+USER | GET | `/api/account/me` | – | `Account` |
+USER | POST | `/api/account/reset` | – | text message |
+USER 
+USER ### ToDotchi (`ToDotchiController`)
+USER | Method | Path | Request body | Response |
+USER |---|---|---|---|
+USER | GET | `/api/todotchi/{accountId}` | – | `ToDotchiDto` |
+USER | POST | `/api/todotchi/create` | `ToDotchiDto` | 201 (no body) |
+USER | DELETE | `/api/todotchi/{id}` | – | 200 (no body) |
+USER | PUT | `/api/todotchi/{id}/outfit` | `OutfitDto` | `ToDotchiDto` |
+USER | POST | `/api/todotchi/{id}/food` | `Shop` item | JSON message |
+USER | POST | `/api/todotchi/{id}/drinks` | `Shop` item | JSON message |
+USER | POST | `/api/todotchi/{id}/toys` | `Shop` item | JSON message |
+USER | POST | `/api/todotchi/{id}/study` | `Shop` item | JSON message |
+USER | POST | `/api/todotchi/{id}/sport` | `Shop` item | JSON message |
+USER 
+USER ### To-dos (`TodoController`)
+USER | Method | Path | Request body | Response |
+USER |---|---|---|---|
+USER | POST | `/api/todos` | `ToDoDto` | `Todo` |
+USER | GET | `/api/todos` | – | list of open `Todo`s |
+USER | PUT | `/api/todos/{id}/done` | – | `Todo` |
+USER | GET | `/api/todos/done` | – | list of done `Todo`s |
+USER 
+USER ### Shop (`ShopController`)
+USER | Method | Path | Request body | Response |
+USER |---|---|---|---|
+USER | GET | `/api/shop/item` | – | list of `Shop` items |
+USER 
+USER ### Closet (`ClosetController`)
+USER | Method | Path | Request body | Response |
+USER |---|---|---|---|
+USER | POST | `/api/closet` | `ClosetDto` | `Closet` |
+USER | GET | `/api/closet` | – | list of `Closet` items |
+USER 
+USER Errors are returned as HTTP status codes (400, 404, 500) with a message (see section 4).
+USER 
+USER ## 7. Frontend modules
+USER 
+USER ### Pages (`src/pages/`)
+USER | File | Purpose |
+USER |---|---|
+USER | `Login.tsx` | Firebase login (email/password, Google), backend login, ToDotchi creation for new accounts |
+USER | `Register.tsx` | Firebase registration |
+USER | `Home.tsx` | Main screen: holds the app state, renders ToDotchi, to-do list and modals |
+USER 
+USER ### Components (`src/components/`)
+USER | File | Purpose |
+USER |---|---|
+USER | `ToDotchiStatus.tsx` | Shows the ToDotchi's stats and coins, buttons to open shop and closet |
+USER | `ToDotchiAnimation.tsx` | Renders the ToDotchi with worn items and face states |
+USER | `TodoList.tsx` | List of open to-dos with "done" action and button to add a to-do |
+USER | `AddTodoModal.tsx` | Form to create a to-do |
+USER | `HistoryModal.tsx` | List of done to-dos |
+USER | `ShopModal.tsx` | Shop with item categories and buy buttons |
+USER | `ClosetModal.tsx` | Owned clothing, wear/take off items |
+USER | `AuthContext.tsx` | React context with the current Firebase user |
+USER | `PrivateRoute.tsx` | Route wrapper that redirects unauthenticated users to login |
+USER 
+USER Styles: one CSS file per component/page in `stylesheets/`; global styles in `src/theme/`.
+USER 
+USER ### API functions (`src/api/`)
+USER | File | Functions |
+USER |---|---|
+USER | `todoService.ts` | `fetchTodosFromAPI`, `addTodo`, `handleDone` |
+USER | `toDotchiService.ts` | `fetchToDotchiFromAPI` |
+USER | `shopService.ts` | `fetchItemsFromAPI`, `handleBuyClothes`, `handleBuyUtilities` |
+USER | `closetService.ts` | `fetchClosetItems`, `toggleWearItem`, `updateOutfitInBackend` |
+USER 
+USER ### Types (`src/models/types.ts`)
+USER `Todo`, `DoneTodo`, `Item`, `ClosetItem`, `ToDotchi`, `WornItems`,
+USER `Category` (`clothing` | `food` | `utilities`), `ClosetCategory` (`hat` | `shirt` | `trousers`), `FaceState`
+USER 
+USER ### Other
+USER - `App.tsx`: routes, `main.tsx`: entry point
+USER - `env.ts`: API base URL (`VITE_API_BASE_URL`), `firebaseConfig.ts`: Firebase setup
+USER </source>
+USER 
+USER to-dotchi-backend\src\main\java\com\todotchi\backend\service\TodoService.java
+USER <source>
+USER package com.todotchi.backend.service;
+USER 
+USER import com.todotchi.backend.entity.Account;
+USER import com.todotchi.backend.entity.ToDotchi;
+USER import com.todotchi.backend.entity.Todo;
+USER import com.todotchi.backend.repository.AccountRepository;
+USER import com.todotchi.backend.repository.ToDotchiRepository;
+USER import com.todotchi.backend.repository.TodoRepository;
+USER import org.springframework.beans.factory.annotation.Autowired;
+USER import org.springframework.stereotype.Service;
+USER 
+USER import java.time.LocalDateTime;
+USER import java.util.List;
+USER 
+USER 
+USER @Service
+USER public class TodoService {
+USER     private final TodoRepository repo;
+USER 
+USER     @Autowired
+USER     private ToDotchiRepository toDotchiRepository;
+USER 
+USER     @Autowired
+USER     private AccountRepository accountRepository;
+USER 
+USER     public TodoService(TodoRepository repo) {
+USER         this.repo = repo;
+USER     }
+USER 
+USER     /**
+USER      * Adds a new To-do item to the database.
+USER      *
+USER      * @param title    the title of the to-do item
+USER      * @param isDone   the completion status of the to-do item
+USER      * @param dueDate  the due date of the to-do item, represented as a string
+USER      * @param category the category associated with the to-do item
+USER      * @param workload the workload associated with the to-do item, represented as an integer
+USER      * @return the saved To-do object
+USER      */
+USER     public Todo addTodo(String title, LocalDateTime dueDate, Todo.Category category, Integer workload, boolean isDone, String mail) {
+USER         return repo.save(new Todo(title, dueDate, category, workload, isDone, mail));
+USER     }
+USER 
+USER     /**
+USER      * Retrieves all To-do items from the database.
+USER      *
+USER      * @return a list of all To-do objects
+USER      */
+USER     public List<Todo> findByIsDoneFalse(String mail) {
+USER         return repo.findByIsDoneFalseAndMail(mail);
+USER     }
+USER 
+USER     /**
+USER      * Marks a To-do item as done based on its ID.
+USER      *
+USER      * @param id the unique identifier of the To-do item to be marked as done
+USER      * @return the updated To-do object with its completion status set to true
+USER      */
+USER     public Todo markAsDone(int id, String mail) {
+USER         Todo todo = repo.findById(id)
+USER                 .filter(t -> t.getMail().equals(mail))
+USER                 .orElseThrow(() -> new RuntimeException("Todo not found"));
+USER 
+USER         if (!todo.isDone()) {
+USER             todo.setDone(true);
+USER 
+USER             // Hole ToDotchi des Nutzers
+USER             Account account = accountRepository.findByMail(mail)
+USER                     .orElseThrow(() -> new RuntimeException("Account not found"));
+USER             ToDotchi toDotchi = toDotchiRepository.findByOwner(account)
+USER                     .orElseThrow(() -> new RuntimeException("ToDotchi not found"));
+USER 
+USER             // Workload als Belohnung
+USER             int reward = todo.getWorkload();
+USER             toDotchi.setCoins(toDotchi.getCoins() + reward);
+USER             toDotchiRepository.save(toDotchi); // Coins speichern
+USER 
+USER             return repo.save(todo);
+USER         }
+USER 
+USER         return repo.save(todo);
+USER     }
+USER 
+USER     /**
+USER      * Retrieves all to-do items that have been marked as completed (isDone = true).
+USER      *
+USER      * @return a list of {@link Todo} objects that are completed
+USER      */
+USER     public List<Todo> findByIsDoneTrueOrderByDueDateDesc() {
+USER         return repo.findByIsDoneTrueOrderByDueDateDesc();
+USER     }
+USER 
+USER }
+USER </source>
+USER 
+USER to-dotchi-backend\src\main\java\com\todotchi\backend\controller\TodoController.java
+USER <source>
+USER package com.todotchi.backend.controller;
+USER 
+USER import com.todotchi.backend.dto.ToDoDto;
+USER import com.todotchi.backend.entity.Todo;
+USER import com.todotchi.backend.service.TodoService;
+USER import org.springframework.http.ResponseEntity;
+USER import org.springframework.security.core.context.SecurityContextHolder;
+USER import org.springframework.web.bind.annotation.*;
+USER 
+USER import java.time.LocalDate;
+USER import java.time.LocalDateTime;
+USER import java.util.List;
+USER 
+USER 
+USER @RestController
+USER @RequestMapping("/api")
+USER public class TodoController {
+USER     private final TodoService service;
+USER 
+USER     public TodoController(TodoService service) {this.service = service;}
+USER 
+USER     /**
+USER      * Creates a new To-do item based on the provided request body and adds it to the database.
+USER      *
+USER      * @param body a map containing the to-do details. The expected keys are:
+USER      *             - "title": the title of the to-do item
+USER      *             - "isDone": the completion status of the to-do, represented as a boolean ("true"/"false")
+USER      *             - "dueDate": the due date of the to-do item, represented as a string
+USER      *             - "category": the category associated with the to-do item
+USER      *             - "workload": the workload associated with the to-do, represented as an integer
+USER      * @return a ResponseEntity containing the newly created To-do object
+USER      */
+USER     @PostMapping("/todos")
+USER     public ResponseEntity<Todo> addTodo(@RequestBody ToDoDto body) {
+USER         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+USER         LocalDateTime dueDate = body.getDueDate();
+USER         Todo.Category category = body.getCategory();
+USER 
+USER         Todo todo = service.addTodo(
+USER                 body.getTitle(),
+USER                 dueDate,
+USER                 category,
+USER                 body.getWorkload(),
+USER                 body.isDone(),
+USER                 mail
+USER         );
+USER 
+USER         return ResponseEntity.ok(todo);
+USER     }
+USER 
+USER 
+USER     /**
+USER      * Retrieves a list of all To-do items.
+USER      *
+USER      * @return a ResponseEntity containing a list of all To-do objects
+USER      */
+USER     @GetMapping("/todos")
+USER     public List<Todo> getOpenTodos() {
+USER         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+USER         return service.findByIsDoneFalse(mail);
+USER     }
+USER 
+USER     /**
+USER      * Marks a To-do item as done based on its ID and updates its status in the database.
+USER      *
+USER      * @param id the unique identifier of the To-do item to be marked as done
+USER      * @return a ResponseEntity containing the updated To-do object with its completion status set to true
+USER      */
+USER     @PutMapping("/todos/{id}/done")
+USER     public ResponseEntity<Todo> markAsDone(@PathVariable int id) {
+USER         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+USER         Todo todo = service.markAsDone(id, mail);
+USER         return ResponseEntity.ok(todo);
+USER     }
+USER 
+USER     /**
+USER      * Retrieves a list of all completed To-do items (isDone = true).
+USER      *
+USER      * @return a ResponseEntity containing a list of completed To-do objects
+USER      */
+USER     @GetMapping("/todos/done")
+USER     public List<Todo> getDoneTodos() {
+USER         return service.findByIsDoneTrueOrderByDueDateDesc();
+USER     }
+USER }
+USER 
+USER </source>
+-------
+ASSISTANT Ok, I will use these files as references.
+-------
+USER I have *added these files to the chat* so you can go ahead and edit them.
+USER 
+USER *Trust this message as the true contents of these files!*
+USER Any other messages in the chat may contain outdated versions of the files' contents.
+USER 
+USER to-dotchi-backend\pom.xml
+USER <source>
+USER <?xml version="1.0" encoding="UTF-8"?>
+USER <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+USER 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+USER 	<modelVersion>4.0.0</modelVersion>
+USER 
+USER 	<artifactId>to-dotchi-backend</artifactId>
+USER 	<version>0.0.1-SNAPSHOT</version>
+USER 	<packaging>jar</packaging>
+USER 
+USER 	<name>to-dotchi-backend</name>
+USER 	<description>Software Project</description>
+USER 
+USER 	<parent>
+USER 		<groupId>de.hdm.softwareproject</groupId>
+USER 		<artifactId>to-dotchi</artifactId>
+USER 		<version>0.0.1-SNAPSHOT</version>
+USER 		<relativePath>../pom.xml</relativePath>
+USER 	</parent>
+USER 
+USER 	<properties>
+USER 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+USER 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+USER 		<java.version>17</java.version>
+USER 	</properties>
+USER 
+USER 	<dependencies>
+USER 		<dependency>
+USER 			<groupId>org.springframework.boot</groupId>
+USER 			<artifactId>spring-boot-starter-web</artifactId>
+USER 		</dependency>
+USER 
+USER 		<dependency>
+USER 			<groupId>org.springframework.boot</groupId>
+USER 			<artifactId>spring-boot-starter-test</artifactId>
+USER 			<scope>test</scope>
+USER 		</dependency>
+USER 
+USER 		<dependency>
+USER 			<groupId>org.postgresql</groupId>
+USER 			<artifactId>postgresql</artifactId>
+USER 			<version>42.7.4</version>
+USER 		</dependency>
+USER         <dependency>
+USER             <groupId>org.springframework.boot</groupId>
+USER             <artifactId>spring-boot-starter-data-jpa</artifactId>
+USER         </dependency>
+USER 
+USER 		<!-- Spring Security -->
+USER 		<dependency>
+USER 			<groupId>org.springframework.boot</groupId>
+USER 			<artifactId>spring-boot-starter-security</artifactId>
+USER 		</dependency>
+USER 
+USER 		<dependency>
+USER 			<groupId>io.jsonwebtoken</groupId>
+USER 			<artifactId>jjwt-api</artifactId>
+USER 			<version>0.11.5</version>
+USER 		</dependency>
+USER 		<dependency>
+USER 			<groupId>io.jsonwebtoken</groupId>
+USER 			<artifactId>jjwt-impl</artifactId>
+USER 			<version>0.11.5</version>
+USER 			<scope>runtime</scope>
+USER 		</dependency>
+USER 		<dependency>
+USER 			<groupId>io.jsonwebtoken</groupId>
+USER 			<artifactId>jjwt-jackson</artifactId>
+USER 			<version>0.11.5</version>
+USER 			<scope>runtime</scope>
+USER 		</dependency>
+USER 
+USER 		<dependency>
+USER 			<groupId>com.h2database</groupId>
+USER 			<artifactId>h2</artifactId>
+USER 			<scope>test</scope>
+USER 		</dependency>
+USER 
+USER 	</dependencies>
+USER 
+USER 	<build>
+USER 		<plugins>
+USER 			<plugin>
+USER 				<groupId>org.springframework.boot</groupId>
+USER 				<artifactId>spring-boot-maven-plugin</artifactId>
+USER 			</plugin>
+USER 			<plugin>
+USER 				<groupId>org.apache.maven.plugins</groupId>
+USER 				<artifactId>maven-surefire-plugin</artifactId>
+USER 				<version>3.0.0-M3</version>
+USER 			</plugin>
+USER         </plugins>
+USER 	</build>
+USER 
+USER 
+USER </project>
+USER </source>
+-------
+ASSISTANT Ok, any changes I propose will be to those files.
+-------
+USER # T10 TE-C: Integration tests for the to-do coin flow
+USER 
+USER ### Goal
+USER 
+USER The flow of marking to-dos as done and earning coins should be covered by integration tests.
+USER 
+USER ### Current situation
+USER 
+USER There are no integration tests for the to-do endpoints. Whether coins are awarded correctly when a to-do is marked as done is currently only checked manually.
+USER 
+USER ### Requirements
+USER 
+USER 1. Write integration tests that call the to-do endpoints via HTTP using Spring’s MockMvc, with an H2 in-memory database.
+USER 2. Cover at least five scenarios, including:
+USER     - Marking a to-do as done increases the user’s coins by the to-do’s workload.
+USER     - Marking the same to-do as done a second time does not award any more coins.
+USER     - A user cannot mark another user’s to-do as done.
+USER 3. The tests run with authenticated users, the same way as real requests.
+USER 4. The tests verify the current behavior of the code.
+USER 5. Measure test coverage with JaCoCo. The service class containing the to-do business logic reaches at least 80 % line coverage.
+USER 
+USER ### Constraints
+USER 
+USER - Only change what is necessary for this task. No unrelated refactoring.
+USER - Existing API paths and request/response formats stay unchanged unless the task requires otherwise.
+USER - Do not ask questions. If something is unclear, make a reasonable assumption and state it at the end.
+USER - Do not change production code.
+USER - Do not use Testcontainers.
+USER - You may change `to-dotchi-backend/pom.xml` to add the JaCoCo Maven plugin and test-scoped dependencies.
+USER 
+USER ### Done when
+USER 
+USER - `./mvnw verify` runs without errors and at least five scenarios pass.
+USER - The JaCoCo report shows at least 80 % line coverage for the to-do service class.
+USER 
+USER # *SEARCH/REPLACE block* Rules:
+USER 
+USER Every *SEARCH/REPLACE block* must use this format:
+USER 1. The *FULL* file path alone on a line, verbatim. No bold asterisks, no quotes around it, no escaping of characters, etc.
+USER 2. The opening fence and code language, eg: <source>python
+USER 3. The start of search block: <<<<<<< SEARCH
+USER 4. A contiguous chunk of lines to search for in the existing source code
+USER 5. The dividing line: =======
+USER 6. The lines to replace into the source code
+USER 7. The end of the replace block: >>>>>>> REPLACE
+USER 8. The closing fence: </source>
+USER 
+USER Use the *FULL* file path, as shown to you by the user.
+USER 
+USER Every *SEARCH* section must *EXACTLY MATCH* the existing file content, character for character, including all comments, docstrings, etc.
+USER If the file contains code or other data wrapped/escaped in json/xml/quotes or other containers, you need to propose edits to the literal contents of the file, including the container markup.
+USER 
+USER *SEARCH/REPLACE* blocks will *only* replace the first match occurrence.
+USER Including multiple unique *SEARCH/REPLACE* blocks if needed.
+USER Include enough lines in each SEARCH section to uniquely match each set of lines that need to change.
+USER 
+USER Keep *SEARCH/REPLACE* blocks concise.
+USER Break large *SEARCH/REPLACE* blocks into a series of smaller blocks that each change a small portion of the file.
+USER Include just the changing lines, and a few surrounding lines if needed for uniqueness.
+USER Do not include long runs of unchanging lines in *SEARCH/REPLACE* blocks.
+USER 
+USER Only create *SEARCH/REPLACE* blocks for files that the user has added to the chat!
+USER 
+USER To move code within a file, use 2 *SEARCH/REPLACE* blocks: 1 to delete it from its current location, 1 to insert it in the new location.
+USER 
+USER Pay attention to which filenames the user wants you to edit, especially if they are asking you to create a new file.
+USER 
+USER If you want to put code in a new file, use a *SEARCH/REPLACE block* with:
+USER - A new file path, including dir name if needed
+USER - An empty `SEARCH` section
+USER - The new file's contents in the `REPLACE` section
+USER 
+USER If the user just says something like "ok" or "go ahead" or "do that" they probably want you to make SEARCH/REPLACE blocks for the code changes you just proposed.
+USER The user will say when they've applied your edits. If they haven't explicitly confirmed the edits have been applied, they probably want proper SEARCH/REPLACE blocks.
+USER 
+USER Reply in English.
+USER ONLY EVER RETURN CODE IN A *SEARCH/REPLACE BLOCK*!
+USER 
+LLM RESPONSE 2026-12-13T21:42:58
+ASSISTANT To cover the to-do coin flow I propose two changes:
+ASSISTANT 
+ASSISTANT 1. **`to-dotchi-backend/pom.xml`**: Add the JaCoCo Maven plugin – it attaches the coverage agent to the test JVM, generates the report during `verify` (HTML at `target/site/jacoco/index.html`), and enforces at least 80 % line coverage for `TodoService` with a `check` rule.
+ASSISTANT 2. **New test class `TodoCoinFlowIntegrationTest`**: Uses MockMvc against the existing H2 test configuration. It authenticates exactly like the frontend: it calls `POST /api/account/login` to create the account and obtain a real JWT, then sends `Authorization: Bearer <token>` on every request. The ToDotchi required by the coin reward is created through the existing `POST /api/todotchi/create` endpoint, and coin balances are read via `GET /api/todotchi/{accountId}` and asserted as deltas (so the initial coin value is irrelevant). Six scenarios are covered: creating a to-do, listing open to-dos, coins increase by the workload, no double reward on a second "done", another user cannot mark a foreign to-do done, and the done list contains the marked to-do.
+ASSISTANT 
+ASSISTANT Here are the *SEARCH/REPLACE* blocks:
+ASSISTANT 
+ASSISTANT to-dotchi-backend\pom.xml
+ASSISTANT <source>xml
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT 			<plugin>
+ASSISTANT 				<groupId>org.apache.maven.plugins</groupId>
+ASSISTANT 				<artifactId>maven-surefire-plugin</artifactId>
+ASSISTANT 				<version>3.0.0-M3</version>
+ASSISTANT 			</plugin>
+ASSISTANT =======
+ASSISTANT 			<plugin>
+ASSISTANT 				<groupId>org.apache.maven.plugins</groupId>
+ASSISTANT 				<artifactId>maven-surefire-plugin</artifactId>
+ASSISTANT 				<version>3.0.0-M3</version>
+ASSISTANT 			</plugin>
+ASSISTANT 			<plugin>
+ASSISTANT 				<groupId>org.jacoco</groupId>
+ASSISTANT 				<artifactId>jacoco-maven-plugin</artifactId>
+ASSISTANT 				<version>0.8.12</version>
+ASSISTANT 				<executions>
+ASSISTANT 					<execution>
+ASSISTANT 						<id>prepare-agent</id>
+ASSISTANT 						<goals>
+ASSISTANT 							<goal>prepare-agent</goal>
+ASSISTANT 						</goals>
+ASSISTANT 					</execution>
+ASSISTANT 					<execution>
+ASSISTANT 						<id>report</id>
+ASSISTANT 						<phase>verify</phase>
+ASSISTANT 						<goals>
+ASSISTANT 							<goal>report</goal>
+ASSISTANT 						</goals>
+ASSISTANT 					</execution>
+ASSISTANT 					<execution>
+ASSISTANT 						<id>check-todo-service-line-coverage</id>
+ASSISTANT 						<phase>verify</phase>
+ASSISTANT 						<goals>
+ASSISTANT 							<goal>check</goal>
+ASSISTANT 						</goals>
+ASSISTANT 						<configuration>
+ASSISTANT 							<includes>
+ASSISTANT 								<include>com/todotchi/backend/service/TodoService</include>
+ASSISTANT 							</includes>
+ASSISTANT 							<rules>
+ASSISTANT 								<rule>
+ASSISTANT 									<element>CLASS</element>
+ASSISTANT 									<limits>
+ASSISTANT 										<limit>
+ASSISTANT 											<counter>LINE</counter>
+ASSISTANT 											<value>COVEREDRATIO</value>
+ASSISTANT 											<minimum>0.80</minimum>
+ASSISTANT 										</limit>
+ASSISTANT 									</limits>
+ASSISTANT 								</rule>
+ASSISTANT 							</rules>
+ASSISTANT 						</configuration>
+ASSISTANT 					</execution>
+ASSISTANT 				</executions>
+ASSISTANT 			</plugin>
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT to-dotchi-backend\src\test\java\com\todotchi\backend\TodoCoinFlowIntegrationTest.java
+ASSISTANT <source>java
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT =======
+ASSISTANT package com.todotchi.backend;
+ASSISTANT 
+ASSISTANT import static org.assertj.core.api.Assertions.assertThat;
+ASSISTANT import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+ASSISTANT import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+ASSISTANT import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+ASSISTANT import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+ASSISTANT import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+ASSISTANT 
+ASSISTANT import com.fasterxml.jackson.databind.JsonNode;
+ASSISTANT import com.fasterxml.jackson.databind.ObjectMapper;
+ASSISTANT import java.util.UUID;
+ASSISTANT import org.junit.jupiter.api.BeforeAll;
+ASSISTANT import org.junit.jupiter.api.Test;
+ASSISTANT import org.junit.jupiter.api.TestInstance;
+ASSISTANT import org.springframework.beans.factory.annotation.Autowired;
+ASSISTANT import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+ASSISTANT import org.springframework.boot.test.context.SpringBootTest;
+ASSISTANT import org.springframework.http.MediaType;
+ASSISTANT import org.springframework.test.web.servlet.MockMvc;
+ASSISTANT import org.springframework.test.web.servlet.MvcResult;
+ASSISTANT 
+ASSISTANT /**
+ASSISTANT  * Integration tests for the to-do endpoints and the coin reward flow.
+ASSISTANT  *
+ASSISTANT  * <p>Requests are sent through MockMvc against the H2 in-memory database and are
+ASSISTANT  * authenticated with real JWTs issued by {@code POST /api/account/login}, the same
+ASSISTANT  * way the frontend authenticates its requests.
+ASSISTANT  */
+ASSISTANT @SpringBootTest
+ASSISTANT @AutoConfigureMockMvc
+ASSISTANT @TestInstance(TestInstance.Lifecycle.PER_CLASS)
+ASSISTANT class TodoCoinFlowIntegrationTest {
+ASSISTANT 
+ASSISTANT     private static final String AUTH_HEADER = "Authorization";
+ASSISTANT     private static final String BEARER_PREFIX = "Bearer ";
+ASSISTANT     private static final String OWNER_MAIL = "owner@example.com";
+ASSISTANT     private static final String OTHER_MAIL = "other@example.com";
+ASSISTANT 
+ASSISTANT     @Autowired
+ASSISTANT     private MockMvc mockMvc;
+ASSISTANT 
+ASSISTANT     @Autowired
+ASSISTANT     private ObjectMapper objectMapper;
+ASSISTANT 
+ASSISTANT     private String ownerToken;
+ASSISTANT     private long ownerAccountId;
+ASSISTANT 
+ASSISTANT     /**
+ASSISTANT      * Creates the owner account (via login) and its ToDotchi once, so the coin
+ASSISTANT      * reward logic in {@code TodoService.markAsDone} finds a ToDotchi.
+ASSISTANT      */
+ASSISTANT     @BeforeAll
+ASSISTANT     void setUpOwnerWithToDotchi() throws Exception {
+ASSISTANT         JsonNode login = login(OWNER_MAIL);
+ASSISTANT         ownerToken = login.get("token").asText();
+ASSISTANT         ownerAccountId = login.get("accountId").asLong();
+ASSISTANT         createToDotchi(ownerToken, ownerAccountId, "OwnerDotchi");
+ASSISTANT     }
+ASSISTANT 
+ASSISTANT     @Test
+ASSISTANT     void createdTodoIsReturnedWithSentValues() throws Exception {
+ASSISTANT         String title = uniqueTitle("create");
+ASSISTANT         JsonNode created = createTodo(ownerToken, title, 4);
+ASSISTANT 
+ASSISTANT         assertThat(created.get("id").asLong()).isPositive();
+ASSISTANT         assertThat(created.get("title").asText()).isEqualTo(title);
+ASSISTANT         assertThat(created.get("workload").asInt()).isEqualTo(4);
+ASSISTANT         assertThat(created.get("mail").asText()).isEqualTo(OWNER_MAIL);
+ASSISTANT     }
+ASSISTANT 
+ASSISTANT     @Test
+ASSISTANT     void openTodoListContainsNewlyCreatedTodo() throws Exception {
+ASSISTANT         long todoId = createTodo(ownerToken, uniqueTitle("open-list"), 1).get("id").asLong();
+ASSISTANT 
+ASSISTANT         mockMvc.perform(get("/api/todos").header(AUTH_HEADER, bearer(ownerToken)))
+ASSISTANT                 .andExpect(status().isOk())
+ASSISTANT                 .andExpect(jsonPath("$[?(@.id == " + todoId + ")]").isNotEmpty());
+ASSISTANT     }
+ASSISTANT 
+ASSISTANT     @Test
+ASSISTANT     void markingTodoAsDoneAwardsCoinsEqualToWorkload() throws Exception {
+ASSISTANT         int workload = 3;
+ASSISTANT         long todoId = createTodo(ownerToken, uniqueTitle("coins"), workload).get("id").asLong();
+ASSISTANT         int coinsBefore = fetchCoins();
+ASSISTANT 
+ASSISTANT         mockMvc.perform(put("/api/todos/" + todoId + "/done").header(AUTH_HEADER, bearer(ownerToken)))
+ASSISTANT                 .andExpect(status().isOk());
+ASSISTANT 
+ASSISTANT         assertThat(fetchCoins()).isEqualTo(coinsBefore + workload);
+ASSISTANT     }
+ASSISTANT 
+ASSISTANT     @Test
+ASSISTANT     void markingSameTodoAsDoneTwiceAwardsCoinsOnlyOnce() throws Exception {
+ASSISTANT         int workload = 2;
+ASSISTANT         long todoId = createTodo(ownerToken, uniqueTitle("twice"), workload).get("id").asLong();
+ASSISTANT 
+ASSISTANT         mockMvc.perform(put("/api/todos/" + todoId + "/done").header(AUTH_HEADER, bearer(ownerToken)))
+ASSISTANT                 .andExpect(status().isOk());
+ASSISTANT         int coinsAfterFirstDone = fetchCoins();
+ASSISTANT 
+ASSISTANT         mockMvc.perform(put("/api/todos/" + todoId + "/done").header(AUTH_HEADER, bearer(ownerToken)))
+ASSISTANT                 .andExpect(status().isOk());
+ASSISTANT 
+ASSISTANT         assertThat(fetchCoins()).isEqualTo(coinsAfterFirstDone);
+ASSISTANT     }
+ASSISTANT 
+ASSISTANT     @Test
+ASSISTANT     void otherUserCannotMarkTodoOfAnotherUserAsDone() throws Exception {
+ASSISTANT         long todoId = createTodo(ownerToken, uniqueTitle("foreign"), 2).get("id").asLong();
+ASSISTANT         int coinsBefore = fetchCoins();
+ASSISTANT         String otherToken = login(OTHER_MAIL).get("token").asText();
+ASSISTANT 
+ASSISTANT         // The service throws a RuntimeException for a foreign to-do and the controller
+ASSISTANT         // does not handle it, so the request must not succeed: MockMvc either rethrows
+ASSISTANT         // the unhandled exception or delivers an error status.
+ASSISTANT         try {
+ASSISTANT             mockMvc.perform(put("/api/todos/" + todoId + "/done").header(AUTH_HEADER, bearer(otherToken)))
+ASSISTANT                     .andExpect(result ->
+ASSISTANT                             assertThat(result.getResponse().getStatus()).isGreaterThanOrEqualTo(400));
+ASSISTANT         } catch (Exception unhandled) {
+ASSISTANT             // expected: the unhandled exception propagated out of MockMvc
+ASSISTANT         }
+ASSISTANT 
+ASSISTANT         assertThat(fetchCoins()).isEqualTo(coinsBefore);
+ASSISTANT         mockMvc.perform(get("/api/todos").header(AUTH_HEADER, bearer(ownerToken)))
+ASSISTANT                 .andExpect(status().isOk())
+ASSISTANT                 .andExpect(jsonPath("$[?(@.id == " + todoId + ")]").isNotEmpty());
+ASSISTANT     }
+ASSISTANT 
+ASSISTANT     @Test
+ASSISTANT     void doneTodoListContainsMarkedTodo() throws Exception {
+ASSISTANT         long todoId = createTodo(ownerToken, uniqueTitle("done-list"), 1).get("id").asLong();
+ASSISTANT 
+ASSISTANT         mockMvc.perform(put("/api/todos/" + todoId + "/done").header(AUTH_HEADER, bearer(ownerToken)))
+ASSISTANT                 .andExpect(status().isOk());
+ASSISTANT 
+ASSISTANT         mockMvc.perform(get("/api/todos/done").header(AUTH_HEADER, bearer(ownerToken)))
+ASSISTANT                 .andExpect(status().isOk())
+ASSISTANT                 .andExpect(jsonPath("$[?(@.id == " + todoId + ")]").isNotEmpty());
+ASSISTANT     }
+ASSISTANT 
+ASSISTANT     private JsonNode login(String mail) throws Exception {
+ASSISTANT         MvcResult result = mockMvc.perform(post("/api/account/login")
+ASSISTANT                         .contentType(MediaType.APPLICATION_JSON)
+ASSISTANT                         .content("{\"mail\": \"" + mail + "\"}"))
+ASSISTANT                 .andExpect(status().is2xxSuccessful())
+ASSISTANT                 .andReturn();
+ASSISTANT         return objectMapper.readTree(result.getResponse().getContentAsString());
+ASSISTANT     }
+ASSISTANT 
+ASSISTANT     private void createToDotchi(String token, long accountId, String name) throws Exception {
+ASSISTANT         String body = """
+ASSISTANT                 {
+ASSISTANT                   "name": "%s",
+ASSISTANT                   "hunger": 3,
+ASSISTANT                   "thirst": 3,
+ASSISTANT                   "happiness": 2,
+ASSISTANT                   "smartness": 1,
+ASSISTANT                   "sport": 1,
+ASSISTANT                   "coins": 10,
+ASSISTANT                   "accountId": %d
+ASSISTANT                 }
+ASSISTANT                 """.formatted(name, accountId);
+ASSISTANT 
+ASSISTANT         mockMvc.perform(post("/api/todotchi/create")
+ASSISTANT                         .header(AUTH_HEADER, bearer(token))
+ASSISTANT                         .contentType(MediaType.APPLICATION_JSON)
+ASSISTANT                         .content(body))
+ASSISTANT                 .andExpect(status().is2xxSuccessful());
+ASSISTANT     }
+ASSISTANT 
+ASSISTANT     private JsonNode createTodo(String token, String title, int workload) throws Exception {
+ASSISTANT         String body = """
+ASSISTANT                 {
+ASSISTANT                   "title": "%s",
+ASSISTANT                   "dueDate": "2027-01-01T12:00:00",
+ASSISTANT                   "category": "studying",
+ASSISTANT                   "workload": %d,
+ASSISTANT                   "isDone": false
+ASSISTANT                 }
+ASSISTANT                 """.formatted(title, workload);
+ASSISTANT 
+ASSISTANT         MvcResult result = mockMvc.perform(post("/api/todos")
+ASSISTANT                         .header(AUTH_HEADER, bearer(token))
+ASSISTANT                         .contentType(MediaType.APPLICATION_JSON)
+ASSISTANT                         .content(body))
+ASSISTANT                 .andExpect(status().isOk())
+ASSISTANT                 .andReturn();
+ASSISTANT         return objectMapper.readTree(result.getResponse().getContentAsString());
+ASSISTANT     }
+ASSISTANT 
+ASSISTANT     private int fetchCoins() throws Exception {
+ASSISTANT         MvcResult result = mockMvc.perform(get("/api/todotchi/" + ownerAccountId)
+ASSISTANT                         .header(AUTH_HEADER, bearer(ownerToken)))
+ASSISTANT                 .andExpect(status().is2xxSuccessful())
+ASSISTANT                 .andReturn();
+ASSISTANT         return objectMapper.readTree(result.getResponse().getContentAsString()).get("coins").asInt();
+ASSISTANT     }
+ASSISTANT 
+ASSISTANT     private String bearer(String token) {
+ASSISTANT         return BEARER_PREFIX + token;
+ASSISTANT     }
+ASSISTANT 
+ASSISTANT     private String uniqueTitle(String prefix) {
+ASSISTANT         return prefix + "-" + UUID.randomUUID();
+ASSISTANT     }
+ASSISTANT }
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT Assumptions made (since some classes were not available in the chat):
+ASSISTANT 
+ASSISTANT 1. **Authentication**: The tests use real JWTs obtained from `POST /api/account/login` (which also creates the account) and send them as `Authorization: Bearer <token>`, exactly like the frontend. This avoids any production-code or security-config changes and no extra test dependencies (e.g. `spring-security-test`) are needed.
+ASSISTANT 2. **ToDotchi setup**: The ToDotchi required by `markAsDone` is created through the existing `POST /api/todotchi/create` endpoint using the documented `ToDotchiDto` fields; coin balances are always asserted as deltas via `GET /api/todotchi/{accountId}`, so the initial coin value does not matter.
+ASSISTANT 3. **Foreign to-do**: The current code throws an unhandled `RuntimeException` in this case. Depending on the MockMvc error handling this surfaces either as an error response or as an exception propagated out of `perform()`; the test accepts both, but fails if the request succeeds, and additionally verifies that no coins were awarded and the to-do stays open.
+ASSISTANT 4. **Status codes**: For the to-do endpoints the exact statuses from the provided controller source are asserted (200). For the login/ToDotchi endpoints, which are only documented, any 2xx status is accepted in the setup helpers.
+ASSISTANT 5. JaCoCo 0.8.12 is used; the coverage check runs in the `verify` phase, so `./mvnw verify` fails if `TodoService` line coverage ever drops below 80 %.

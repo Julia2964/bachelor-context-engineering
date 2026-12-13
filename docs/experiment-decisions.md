@@ -114,6 +114,10 @@ It is the same for all tasks and is not changed after it was committed
 - Runs interrupted by the test machine (sleep, shutdown) are repeated.
 - Raw data of first attempts is kept in `main/results/raw/_repeated/`; every repeated or rescored run
   is listed in `main/results/repeated-runs.md`.
+- T09 K1 has no `--file` entries (the reference only adds a new file). The batch skipped all T09 runs of
+  block 9 (77–80) because of a check for `--file` entries. The check was changed to skip only context
+  files without any entries; the agent configuration is unchanged. Runs 77–80 were run afterwards
+  (first execution, not repeated runs).
 
 ## Reference solutions and acceptance tests
 

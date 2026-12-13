@@ -1,0 +1,270 @@
+diff --git a/to-dotchi-backend/pom.xml b/to-dotchi-backend/pom.xml
+index 129869a..0e12260 100644
+--- a/to-dotchi-backend/pom.xml
++++ b/to-dotchi-backend/pom.xml
+@@ -75,6 +75,13 @@
+ 			<scope>test</scope>
+ 		</dependency>
+ 
++		<!-- Test support for authenticated users (@WithMockUser) -->
++		<dependency>
++			<groupId>org.springframework.security</groupId>
++			<artifactId>spring-security-test</artifactId>
++			<scope>test</scope>
++		</dependency>
++
+ 	</dependencies>
+ 
+ 	<build>
+@@ -88,6 +95,52 @@
+ 				<artifactId>maven-surefire-plugin</artifactId>
+ 				<version>3.0.0-M3</version>
+ 			</plugin>
++			<!-- JaCoCo: coverage report + fail build if TodoService < 80% line coverage -->
++			<plugin>
++				<groupId>org.jacoco</groupId>
++				<artifactId>jacoco-maven-plugin</artifactId>
++				<version>0.8.12</version>
++				<executions>
++					<execution>
++						<id>prepare-agent</id>
++						<goals>
++							<goal>prepare-agent</goal>
++						</goals>
++					</execution>
++					<execution>
++						<id>report</id>
++						<phase>verify</phase>
++						<goals>
++							<goal>report</goal>
++						</goals>
++					</execution>
++					<execution>
++						<id>check-coverage</id>
++						<phase>verify</phase>
++						<goals>
++							<goal>check</goal>
++						</goals>
++						<configuration>
++							<rules>
++								<rule>
++									<element>CLASS</element>
++									<includes>
++										<include>com/todotchi/backend/service/TodoService</include>
++										<include>com.todotchi.backend.service.TodoService</include>
++									</includes>
++									<limits>
++										<limit>
++											<counter>LINE</counter>
++											<value>COVEREDRATIO</value>
++											<minimum>0.80</minimum>
++										</limit>
++									</limits>
++								</rule>
++							</rules>
++						</configuration>
++					</execution>
++				</executions>
++			</plugin>
+         </plugins>
+ 	</build>
+ 
+diff --git a/to-dotchi-backend/src/test/java/com/todotchi/backend/controller/TodoControllerIntegrationTest.java b/to-dotchi-backend/src/test/java/com/todotchi/backend/controller/TodoControllerIntegrationTest.java
+new file mode 100644
+index 0000000..43178fe
+--- /dev/null
++++ b/to-dotchi-backend/src/test/java/com/todotchi/backend/controller/TodoControllerIntegrationTest.java
+@@ -0,0 +1,193 @@
++package com.todotchi.backend.controller;
++
++import com.todotchi.backend.entity.Account;
++import com.todotchi.backend.entity.ToDotchi;
++import com.todotchi.backend.entity.Todo;
++import com.todotchi.backend.repository.AccountRepository;
++import com.todotchi.backend.repository.ToDotchiRepository;
++import com.todotchi.backend.repository.TodoRepository;
++import org.junit.jupiter.api.BeforeEach;
++import org.junit.jupiter.api.Test;
++import org.springframework.beans.factory.annotation.Autowired;
++import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
++import org.springframework.boot.test.context.SpringBootTest;
++import org.springframework.http.MediaType;
++import org.springframework.security.test.context.support.WithMockUser;
++import org.springframework.test.web.servlet.MockMvc;
++
++import java.time.LocalDateTime;
++import java.util.List;
++
++import static org.hamcrest.Matchers.everyItem;
++import static org.hamcrest.Matchers.equalTo;
++import static org.hamcrest.Matchers.hasSize;
++import static org.junit.jupiter.api.Assertions.assertEquals;
++import static org.junit.jupiter.api.Assertions.assertFalse;
++import static org.junit.jupiter.api.Assertions.assertTrue;
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
++
++/**
++ * Integration tests for the to-do endpoints and the coin reward flow.
++ *
++ * Requests run through MockMvc against the real controller and service beans
++ * with an H2 in-memory database (see src/test/resources/application.properties).
++ * The user is authenticated via {@code @WithMockUser}, which puts the user's
++ * mail into the security context the same way the JWT filter does for real
++ * requests.
++ */
++@SpringBootTest
++@AutoConfigureMockMvc(addFilters = false)
++@WithMockUser(username = "user@example.com")
++class TodoControllerIntegrationTest {
++
++    private static final String USER_MAIL = "user@example.com";
++    private static final String OTHER_MAIL = "other@example.com";
++
++    @Autowired
++    private MockMvc mockMvc;
++
++    @Autowired
++    private TodoRepository todoRepository;
++
++    @Autowired
++    private AccountRepository accountRepository;
++
++    @Autowired
++    private ToDotchiRepository toDotchiRepository;
++
++    private Account user;
++    private Account other;
++
++    @BeforeEach
++    void setUp() {
++        todoRepository.deleteAll();
++        toDotchiRepository.deleteAll();
++        accountRepository.deleteAll();
++
++        user = createAccount(USER_MAIL);
++        other = createAccount(OTHER_MAIL);
++
++        createToDotchi(user, 0);
++        createToDotchi(other, 0);
++    }
++
++    @Test
++    void addTodoPersistsTodoForAuthenticatedUser() throws Exception {
++        String body = """
++                {
++                  "title": "Buy groceries",
++                  "isDone": false,
++                  "dueDate": "2026-12-24T12:00:00",
++                  "category": "studying",
++                  "workload": 3
++                }
++                """;
++
++        mockMvc.perform(post("/api/todos")
++                        .contentType(MediaType.APPLICATION_JSON)
++                        .content(body))
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$.title").value("Buy groceries"))
++                .andExpect(jsonPath("$.mail").value(USER_MAIL));
++
++        List<Todo> openTodos = todoRepository.findByIsDoneFalseAndMail(USER_MAIL);
++        assertEquals(1, openTodos.size());
++        assertEquals("Buy groceries", openTodos.get(0).getTitle());
++        assertEquals(3, openTodos.get(0).getWorkload());
++    }
++
++    @Test
++    void getOpenTodosReturnsOnlyOwnOpenTodos() throws Exception {
++        createTodo(USER_MAIL, "Task A", 2);
++        createTodo(USER_MAIL, "Task B", 5);
++        createTodo(OTHER_MAIL, "Foreign task", 9);
++        createDoneTodo(USER_MAIL, "Finished task", 1);
++
++        mockMvc.perform(get("/api/todos"))
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$", hasSize(2)))
++                .andExpect(jsonPath("$[*].mail", everyItem(equalTo(USER_MAIL))));
++    }
++
++    @Test
++    void markingTodoAsDoneAwardsWorkloadAsCoins() throws Exception {
++        Todo todo = createTodo(USER_MAIL, "Clean the kitchen", 7);
++
++        mockMvc.perform(put("/api/todos/" + todo.getId() + "/done"))
++                .andExpect(status().isOk());
++
++        assertTrue(todoRepository.findById(todo.getId()).orElseThrow().isDone());
++        assertEquals(7, coinsOf(user));
++    }
++
++    @Test
++    void markingSameTodoAsDoneTwiceAwardsCoinsOnlyOnce() throws Exception {
++        Todo todo = createTodo(USER_MAIL, "Write report", 4);
++
++        mockMvc.perform(put("/api/todos/" + todo.getId() + "/done"))
++                .andExpect(status().isOk());
++        mockMvc.perform(put("/api/todos/" + todo.getId() + "/done"))
++                .andExpect(status().isOk());
++
++        assertEquals(4, coinsOf(user));
++    }
++
++    @Test
++    void cannotMarkTodoOfAnotherUserAsDone() throws Exception {
++        Todo foreignTodo = createTodo(OTHER_MAIL, "Other user's task", 6);
++
++        // Current behavior: the service rejects the request with a RuntimeException.
++        // MockMvc either reports this as a 5xx response or propagates the exception,
++        // depending on the Spring Boot version. Both mean the request was rejected.
++        try {
++            mockMvc.perform(put("/api/todos/" + foreignTodo.getId() + "/done"))
++                    .andExpect(status().is5xxServerError());
++        } catch (Exception expected) {
++            // MockMvc propagated the server error instead of returning a response.
++        }
++
++        assertFalse(todoRepository.findById(foreignTodo.getId()).orElseThrow().isDone());
++        assertEquals(0, coinsOf(other));
++        assertEquals(0, coinsOf(user));
++    }
++
++    @Test
++    void getDoneTodosReturnsCompletedTodos() throws Exception {
++        createDoneTodo(USER_MAIL, "Already finished", 2);
++        createTodo(USER_MAIL, "Still open", 3);
++
++        mockMvc.perform(get("/api/todos/done"))
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$", hasSize(1)))
++                .andExpect(jsonPath("$[0].title").value("Already finished"));
++    }
++
++    private Account createAccount(String mail) {
++        return accountRepository.save(new Account(mail));
++    }
++
++    private ToDotchi createToDotchi(Account owner, int coins) {
++        LocalDateTime now = LocalDateTime.now();
++        // Constructor used for test user initialization; all columns are not-null.
++        return toDotchiRepository.save(new ToDotchi(0, owner, "Dotchi", 3, 3, 2, 1, 1,
++                now, now, now, now, now, null, null, null, coins));
++    }
++
++    private Todo createTodo(String mail, String title, int workload) {
++        return todoRepository.save(new Todo(title, LocalDateTime.now().plusDays(1),
++                Todo.Category.studying, workload, false, mail));
++    }
++
++    private Todo createDoneTodo(String mail, String title, int workload) {
++        return todoRepository.save(new Todo(title, LocalDateTime.now().minusDays(1),
++                Todo.Category.studying, workload, true, mail));
++    }
++
++    private int coinsOf(Account account) {
++        return toDotchiRepository.findByOwner(account).orElseThrow().getCoins();
++    }
++}

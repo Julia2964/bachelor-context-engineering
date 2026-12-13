@@ -1,0 +1,1 @@
+8ab24df test: add to-do coin flow integration tests with JaCoCo coverage check

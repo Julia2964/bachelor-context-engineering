@@ -214,8 +214,8 @@ for row in "${ROWS[@]}"; do
   fi
 
   read_context_file "$CONTEXT_FILE"            # K1: relevant files
-  if [[ " ${AIDER_FILES[*]} " != *" --file "* ]]; then
-    log "Run $RUN_ID: no --file entries in $CONTEXT_FILE, skipped"; continue
+  if [[ ${#AIDER_FILES[@]} -eq 0 ]]; then        # T09: no --file entries (only a new file), --read only
+    log "Run $RUN_ID: no entries in $CONTEXT_FILE, skipped"; continue
   fi
   case $CONTEXT in
     K1) ;;
