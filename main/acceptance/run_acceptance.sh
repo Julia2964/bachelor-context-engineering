@@ -25,7 +25,7 @@ if [[ -z $TASK || -z $OUT_DIR ]]; then
   echo "Usage: $0 <T01..T10> <output_dir>" >&2; exit 1
 fi
 
-declare -A MAX_SCORE=( [T01]=4 [T02]=7 [T03]=7 [T04]=12 [T05]=4 [T06]=9 [T07]=3 [T08]=9 )
+declare -A MAX_SCORE=( [T01]=4 [T02]=7 [T03]=7 [T04]=12 [T05]=4 [T06]=9 [T07]=3 [T08]=9 [T09]=4 )
 if [[ -z ${MAX_SCORE[$TASK]:-} ]]; then
   echo "Unknown task: $TASK" >&2; exit 1
 fi
@@ -61,14 +61,21 @@ if [[ -f $TASK_DIR/http.sh ]]; then
   source "$TASK_DIR/http.sh"
 fi
 
-# 3. UI checks (Cypress)
+# 3. Host checks (T09, T10: tests of the agent run with ./mvnw on the host, no app needed)
+if [[ -f $TASK_DIR/host.sh ]]; then
+  echo "-- Host checks"
+  # shellcheck source=/dev/null
+  source "$TASK_DIR/host.sh"
+fi
+
+# 4. UI checks (Cypress)
 if [[ -f $TASK_DIR/ui.cy.js ]]; then
   echo "-- UI checks (Cypress)"
   (cd "$ACC_DIR" && node run-cypress.js "$TASK/ui.cy.js" "$TASK" \
     "$(winpath "$RESULT_FILE")" "$(winpath "$OUT_DIR")") || INFRA_ERROR=1
 fi
 
-# 4. Summary: criteria without a result count as failed
+# 5. Summary: criteria without a result count as failed
 # (files are passed via stdin, so jq.exe on Windows does not need to resolve paths)
 jq -s --arg task "$TASK" --argjson max "${MAX_SCORE[$TASK]}" --argjson infra "$INFRA_ERROR" '
   (map(select(.passed) | .criterion) | unique) as $passed

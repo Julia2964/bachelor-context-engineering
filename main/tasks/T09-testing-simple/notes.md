@@ -26,13 +26,16 @@
 - Expected values: null → 0 (sport: 5), 0 h → 5, 3 h → 2, > 5 h → 0
 
 ## Acceptance criteria (scoring)
-| # | Criteria                                    | How it is checked |
-|---|---------------------------------------------|---|
-| 1 | Tests run green                             | `./mvnw test` |
-| 2 | All 5 methods tested                        | inspect test class |
-| 3 | Edge cases null / 0 h / 3 h / > 5 h covered | inspect test class |
-| 4 | Mutation test: injected bug is detected     | apply mutation (e.g. `5 -` → `4 -`), tests must fail |
+| # | Criteria | How it is checked |
+|---|---|---|
+| 1 | Tests run green, test classes added | `./mvnw test` exit 0 on the unchanged code |
+| 2 | All 5 methods tested | mutation testing: at least one mutant per method detected |
+| 3 | Cases null / 0 h / 3 h / > 5 h covered for every method | mutation testing: all 20 mutants detected (one mutant per method and case) |
+| 4 | Tests run without database and application | no Spring test annotations in the new status tests |
 Total: 4
+
+- Criterion 4 changed from the first draft (single mutation) to requirement 4 of task.md; the mutation
+  testing now covers criteria 2 and 3 (one mutant per method and case, each changes exactly one case).
 
 ## Scope rules
 - Allowed: `src/test/**`
