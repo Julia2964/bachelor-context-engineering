@@ -1,0 +1,105 @@
+diff --git a/to-dotchi-backend/pom.xml b/to-dotchi-backend/pom.xml
+index 129869a..9f1d4a4 100644
+--- a/to-dotchi-backend/pom.xml
++++ b/to-dotchi-backend/pom.xml
+@@ -29,6 +29,12 @@
+ 			<artifactId>spring-boot-starter-web</artifactId>
+ 		</dependency>
+ 
++		<!-- Bean Validation for request body validation -->
++		<dependency>
++			<groupId>org.springframework.boot</groupId>
++			<artifactId>spring-boot-starter-validation</artifactId>
++		</dependency>
++
+ 		<dependency>
+ 			<groupId>org.springframework.boot</groupId>
+ 			<artifactId>spring-boot-starter-test</artifactId>
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/TodoController.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/TodoController.java
+index 20d0a77..3166b7c 100644
+--- a/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/TodoController.java
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/TodoController.java
+@@ -5,11 +5,16 @@ import com.todotchi.backend.entity.Todo;
+ import com.todotchi.backend.service.TodoService;
+ import org.springframework.http.ResponseEntity;
+ import org.springframework.security.core.context.SecurityContextHolder;
++import org.springframework.validation.FieldError;
++import org.springframework.web.bind.MethodArgumentNotValidException;
+ import org.springframework.web.bind.annotation.*;
+ 
++import javax.validation.Valid;
+ import java.time.LocalDate;
+ import java.time.LocalDateTime;
++import java.util.HashMap;
+ import java.util.List;
++import java.util.Map;
+ 
+ 
+ @RestController
+@@ -31,7 +36,7 @@ public class TodoController {
+      * @return a ResponseEntity containing the newly created To-do object
+      */
+     @PostMapping("/todos")
+-    public ResponseEntity<Todo> addTodo(@RequestBody ToDoDto body) {
++    public ResponseEntity<Todo> addTodo(@Valid @RequestBody ToDoDto body) {
+         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+         LocalDateTime dueDate = body.getDueDate();
+         Todo.Category category = body.getCategory();
+@@ -48,6 +53,22 @@ public class TodoController {
+         return ResponseEntity.ok(todo);
+     }
+ 
++    /**
++     * Handles validation errors when creating a to-do.
++     * Returns HTTP 400 with a JSON body mapping each invalid field to its error message.
++     *
++     * @param ex the exception thrown when the request body fails validation
++     * @return a ResponseEntity containing a map of field names to error messages
++     */
++    @ExceptionHandler(MethodArgumentNotValidException.class)
++    public ResponseEntity<Map<String, String>> handleValidationException(MethodArgumentNotValidException ex) {
++        Map<String, String> errors = new HashMap<>();
++        for (FieldError error : ex.getBindingResult().getFieldErrors()) {
++            errors.put(error.getField(), error.getDefaultMessage());
++        }
++        return ResponseEntity.badRequest().body(errors);
++    }
++
+ 
+     /**
+      * Retrieves a list of all To-do items.
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/dto/ToDoDto.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/dto/ToDoDto.java
+index 5176f4c..0ce5c99 100644
+--- a/to-dotchi-backend/src/main/java/com/todotchi/backend/dto/ToDoDto.java
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/dto/ToDoDto.java
+@@ -2,14 +2,30 @@ package com.todotchi.backend.dto;
+ 
+ import com.todotchi.backend.entity.Todo;
+ 
++import javax.validation.constraints.Max;
++import javax.validation.constraints.Min;
++import javax.validation.constraints.NotBlank;
++import javax.validation.constraints.NotNull;
++import javax.validation.constraints.Size;
+ import java.time.LocalDateTime;
+ 
+ public class ToDoDto {
++    @NotBlank(message = "title is required and must not be empty")
++    @Size(max = 250, message = "title must not exceed 250 characters")
+     private String title;
++
++    @NotNull(message = "dueDate is required")
+     private LocalDateTime dueDate;
++
++    @NotNull(message = "category is required")
+     private Todo.Category category;
++
+     private String description;
++
++    @Min(value = 1, message = "workload must be between 1 and 3")
++    @Max(value = 3, message = "workload must be between 1 and 3")
+     private int workload;
++
+     private boolean isDone;
+     private int rewardCoins;
+     private int toDotchiId;

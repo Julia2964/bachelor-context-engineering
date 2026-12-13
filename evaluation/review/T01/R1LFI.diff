@@ -1,0 +1,102 @@
+diff --git a/to-dotchi-frontend/src/components/TodoList.tsx b/to-dotchi-frontend/src/components/TodoList.tsx
+index 83b3397..df056fd 100644
+--- a/to-dotchi-frontend/src/components/TodoList.tsx
++++ b/to-dotchi-frontend/src/components/TodoList.tsx
+@@ -2,6 +2,26 @@ import React from 'react';
+ import {IonCheckbox, IonItem, IonList} from '@ionic/react';
+ import { Todo } from '../models/types';
+ 
++/**
++ * Parses a due date string ("YYYY-MM-DD" or ISO date-time) into a local Date.
++ */
++const parseDueDate = (dueDate: string): Date => {
++    const [year, month, day] = dueDate.substring(0, 10).split('-').map(Number);
++    return new Date(year, month - 1, day);
++};
++
++/**
++ * A to-do is overdue if its due date is before today (due today is not overdue).
++ */
++const isOverdue = (dueDate?: string): boolean => {
++    if (!dueDate) {
++        return false;
++    }
++    const today = new Date();
++    const startOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
++    return parseDueDate(dueDate) < startOfToday;
++};
++
+ interface TodoListProps {
+     todos: Todo[];
+     handleDone: (id: number) => void;
+@@ -10,6 +30,16 @@ interface TodoListProps {
+ 
+ 
+ const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick}) => {
++    const sortedTodos = [...todos].sort((a, b) => {
++        if (!a.dueDate) {
++            return 1;
++        }
++        if (!b.dueDate) {
++            return -1;
++        }
++        return parseDueDate(a.dueDate).getTime() - parseDueDate(b.dueDate).getTime();
++    });
++
+     return (
+         <div className="todo-side">
+             <div className="todo-header">
+@@ -20,8 +50,8 @@ const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick}) =>
+                     >New To-Do</button>
+             </div>
+             <IonList className="todo-list">
+-            {todos.map((todo) => (
+-                <IonItem key={todo.id}>
++            {sortedTodos.map((todo) => (
++                <IonItem key={todo.id} className={isOverdue(todo.dueDate) ? 'overdue' : undefined}>
+                     <IonCheckbox
+                         justify="space-between"
+                         checked={todo.isDone}
+@@ -32,6 +62,9 @@ const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick}) =>
+                             {todo.dueDate && (
+                                 <small>
+                                     Due: {new Date(todo.dueDate).toLocaleDateString()}
++                                    {isOverdue(todo.dueDate) && (
++                                        <span className="overdue-label">Overdue</span>
++                                    )}
+                                 </small>
+                             )}<br/>
+                             <small>Category: {todo.category}  </small>
+@@ -50,4 +83,4 @@ const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick}) =>
+     );
+ };
+ 
+-export default TodoList;
+\ No newline at end of file
++export default TodoList;
+diff --git a/to-dotchi-frontend/src/components/stylesheets/TodoList.css b/to-dotchi-frontend/src/components/stylesheets/TodoList.css
+index aaab782..273f68e 100644
+--- a/to-dotchi-frontend/src/components/stylesheets/TodoList.css
++++ b/to-dotchi-frontend/src/components/stylesheets/TodoList.css
+@@ -91,4 +91,19 @@ ion-checkbox.checkbox-checked {
+     width: 100%;
+     position: relative;
+ }
+-/* TO-DO LIST END*/
+\ No newline at end of file
++/* Overdue To-Dos */
++.todo-list ion-item.overdue {
++    border-color: #d32f2f;
++    background-color: #ffebee;
++}
++
++.overdue-label {
++    margin-left: 8px;
++    padding: 2px 6px;
++    border-radius: 6px;
++    background-color: #d32f2f;
++    color: white;
++    font-weight: bold;
++}
++
++/* TO-DO LIST END*/

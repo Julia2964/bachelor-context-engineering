@@ -1,0 +1,325 @@
+diff --git a/to-dotchi-frontend/src/api/todoService.ts b/to-dotchi-frontend/src/api/todoService.ts
+index 0a76931..b37178d 100644
+--- a/to-dotchi-frontend/src/api/todoService.ts
++++ b/to-dotchi-frontend/src/api/todoService.ts
+@@ -40,6 +40,43 @@ export const fetchTodosFromAPI = async () => {
+ };
+ 
+ 
++/**
++ * Fetches completed to-do items from the server asynchronously.
++ *
++ * This function sends a `GET` request to the done to-dos endpoint to retrieve
++ * a list of completed to-do items. If the request is successful, the response
++ * data is parsed as JSON and returned. In case of an error or unsuccessful
++ * response, appropriate error messages are logged to the console and null
++ * is returned.
++ */
++export const fetchDoneTodosFromAPI = async () => {
++    try {
++        const token = localStorage.getItem("token");
++        if (!token) {
++            console.error("no token in localStorage");
++            return null;
++        }
++        const response = await fetch(`${env.VITE_API_BASE_URL}/api/todos/done`, {
++            method: "GET",
++            headers: {
++                'Content-Type': 'application/json',
++                "Authorization": `Bearer ${token}`
++            },
++        });
++        if (response.ok) {
++            const data = await response.json();
++            return data;
++        } else {
++            console.error('Error loading done todos:', response.status);
++            return null;
++        }
++    } catch (error) {
++        console.error('Error fetching done todos:', error);
++        return null;
++    }
++};
++
++
+ /**
+  * Adds a new to-do item to the list by sending a POST request to the given API endpoint.
+  * The to-do item contains a title and a completed status. If the title is empty or consists
+diff --git a/to-dotchi-frontend/src/components/StatisticsModal.tsx b/to-dotchi-frontend/src/components/StatisticsModal.tsx
+new file mode 100644
+index 0000000..6dc2891
+--- /dev/null
++++ b/to-dotchi-frontend/src/components/StatisticsModal.tsx
+@@ -0,0 +1,115 @@
++import React, { useEffect, useState } from 'react';
++import {
++    IonButton,
++    IonButtons,
++    IonContent,
++    IonHeader,
++    IonModal,
++    IonTitle,
++    IonToolbar
++} from '@ionic/react';
++import { Todo, DoneTodo } from '../models/types';
++import { fetchDoneTodosFromAPI, fetchTodosFromAPI } from '../api/todoService';
++
++interface StatisticsModalProps {
++    isOpen: boolean;
++    onClose: () => void;
++}
++
++/**
++ * Modal showing an overview of the user's to-do statistics:
++ * - bar chart with the number of completed to-dos per category
++ * - total coins earned (sum of the workload of all completed to-dos)
++ * - number of open to-dos compared to completed to-dos
++ */
++const StatisticsModal: React.FC<StatisticsModalProps> = ({ isOpen, onClose }) => {
++    const [doneTodos, setDoneTodos] = useState<DoneTodo[]>([]);
++    const [openTodos, setOpenTodos] = useState<Todo[]>([]);
++
++    useEffect(() => {
++        if (!isOpen) {
++            return;
++        }
++        const loadStatistics = async () => {
++            const done = await fetchDoneTodosFromAPI();
++            if (done) {
++                setDoneTodos(done);
++            }
++            const open = await fetchTodosFromAPI();
++            if (open) {
++                setOpenTodos(open);
++            }
++        };
++        loadStatistics();
++    }, [isOpen]);
++
++    const totalCoins = doneTodos.reduce((sum, todo) => sum + todo.workload, 0);
++
++    const categoryCounts: { category: string; count: number }[] = [];
++    doneTodos.forEach(todo => {
++        const category = todo.category ?? 'unknown';
++        const existing = categoryCounts.find(entry => entry.category === category);
++        if (existing) {
++            existing.count += 1;
++        } else {
++            categoryCounts.push({ category: category, count: 1 });
++        }
++    });
++
++    const maxCount = categoryCounts.reduce((max, entry) => Math.max(max, entry.count), 1);
++
++    return (
++        <IonModal isOpen={isOpen} onDidDismiss={onClose} className="statistics-modal">
++            <IonHeader>
++                <IonToolbar>
++                    <IonTitle>Statistics</IonTitle>
++                    <IonButtons slot="end">
++                        <IonButton onClick={onClose}>Close</IonButton>
++                    </IonButtons>
++                </IonToolbar>
++            </IonHeader>
++            <IonContent>
++                <div className="statistics-container">
++                    <div className="statistics-summary">
++                        <div className="statistics-card">
++                            <span className="statistics-value">{totalCoins}</span>
++                            <span className="statistics-label">Total coins earned</span>
++                        </div>
++                        <div className="statistics-card">
++                            <span className="statistics-value">{openTodos.length}</span>
++                            <span className="statistics-label">Open to-dos</span>
++                        </div>
++                        <div className="statistics-card">
++                            <span className="statistics-value">{doneTodos.length}</span>
++                            <span className="statistics-label">Completed to-dos</span>
++                        </div>
++                    </div>
++
++                    <div className="statistics-section">
++                        <h2>Completed to-dos per category</h2>
++                        {categoryCounts.length === 0 ? (
++                            <p className="statistics-empty">No completed to-dos yet.</p>
++                        ) : (
++                            <div className="bar-chart">
++                                {categoryCounts.map(entry => (
++                                    <div className="bar-row" key={entry.category}>
++                                        <span className="bar-label">{entry.category}</span>
++                                        <div className="bar-track">
++                                            <div
++                                                className="bar-fill"
++                                                style={{ width: `${(entry.count / maxCount) * 100}%` }}
++                                            />
++                                        </div>
++                                        <span className="bar-count">{entry.count}</span>
++                                    </div>
++                                ))}
++                            </div>
++                        )}
++                    </div>
++                </div>
++            </IonContent>
++        </IonModal>
++    );
++};
++
++export default StatisticsModal;
+diff --git a/to-dotchi-frontend/src/components/stylesheets/StatisticsModal.css b/to-dotchi-frontend/src/components/stylesheets/StatisticsModal.css
+new file mode 100644
+index 0000000..9c35b65
+--- /dev/null
++++ b/to-dotchi-frontend/src/components/stylesheets/StatisticsModal.css
+@@ -0,0 +1,98 @@
++.statistics-modal {
++    --width: 100%;
++    --height: 100%;
++    --border-radius: 0;
++}
++
++@media (min-width: 768px) {
++    .statistics-modal {
++        --width: 640px;
++        --height: 80%;
++        --border-radius: 16px;
++    }
++}
++
++.statistics-container {
++    padding: 16px;
++    max-width: 100%;
++    box-sizing: border-box;
++}
++
++.statistics-summary {
++    display: flex;
++    flex-wrap: wrap;
++    gap: 12px;
++    margin-bottom: 24px;
++}
++
++.statistics-card {
++    flex: 1 1 140px;
++    min-width: 0;
++    background: var(--ion-card-background, #f7f7f7);
++    border-radius: 12px;
++    padding: 12px;
++    text-align: center;
++}
++
++.statistics-value {
++    display: block;
++    font-size: 1.4rem;
++    font-weight: bold;
++}
++
++.statistics-label {
++    display: block;
++    font-size: 0.85rem;
++    color: var(--ion-color-medium, #666);
++}
++
++.statistics-section h2 {
++    font-size: 1.1rem;
++    margin: 0 0 12px 0;
++}
++
++.bar-chart {
++    display: flex;
++    flex-direction: column;
++    gap: 8px;
++    width: 100%;
++}
++
++.bar-row {
++    display: flex;
++    align-items: center;
++    gap: 8px;
++    width: 100%;
++}
++
++.bar-label {
++    flex: 0 0 110px;
++    font-size: 0.9rem;
++    overflow-wrap: anywhere;
++}
++
++.bar-track {
++    flex: 1 1 auto;
++    min-width: 0;
++    height: 20px;
++    background: var(--ion-color-light, #f2f2f2);
++    border-radius: 6px;
++    overflow: hidden;
++}
++
++.bar-fill {
++    height: 100%;
++    background: var(--ion-color-primary, #3880ff);
++    border-radius: 6px;
++}
++
++.bar-count {
++    flex: 0 0 32px;
++    text-align: right;
++    font-size: 0.9rem;
++}
++
++.statistics-empty {
++    color: var(--ion-color-medium, #666);
++    font-size: 0.9rem;
++}
+diff --git a/to-dotchi-frontend/src/pages/Home.tsx b/to-dotchi-frontend/src/pages/Home.tsx
+index abcf8df..4951cf1 100644
+--- a/to-dotchi-frontend/src/pages/Home.tsx
++++ b/to-dotchi-frontend/src/pages/Home.tsx
+@@ -12,6 +12,7 @@ import {fetchItemsFromAPI} from "../api/shopService";
+ import AddTodoModal from '../components/AddTodoModal';
+ import TodoList from '../components/TodoList';
+ import HistoryModal from '../components/HistoryModal';
++import StatisticsModal from '../components/StatisticsModal';
+ import ClosetModal from "../components/ClosetModal";
+ import { useHistory } from 'react-router-dom';
+ import { signOut } from 'firebase/auth';
+@@ -25,6 +26,7 @@ import '../components/stylesheets/TodoList.css'
+ import '../components/stylesheets/AddTodoModal.css'
+ import '../components/stylesheets/ClosetModal.css'
+ import '../components/stylesheets/ToDotchiStatus.css'
++import '../components/stylesheets/StatisticsModal.css'
+ 
+ 
+ const Home: React.FC = () => {
+@@ -32,6 +34,7 @@ const Home: React.FC = () => {
+     const [showShopModal, setShowShopModal] = useState(false);
+     const [showHistoryModal, setShowHistoryModal] = useState(false);
+     const [showClosetModal, setShowClosetModal] = useState(false);
++    const [showStatisticsModal, setShowStatisticsModal] = useState(false);
+     const [selectedCategory, setSelectedCategory] = useState<Category>('food');
+     const [currentCategory, setCurrentCategory] = useState<ClosetCategory>('hat');
+     const [todos, setTodos] = useState<Todo[]>([]);
+@@ -251,6 +254,11 @@ const Home: React.FC = () => {
+                                                            onClick={() => setShowHistoryModal(true)}>
+                                                     History
+                                                 </IonButton>
++                                                <IonButton className="achieved-button" fill="clear"
++                                                           aria-label="Open statistics"
++                                                           onClick={() => setShowStatisticsModal(true)}>
++                                                    Statistics
++                                                </IonButton>
+                                             </div>
+                                             <div className="reset-part">
+                                                 <IonButton className="reset-button" fill="clear" onClick={handleResetClick}>
+@@ -290,6 +298,11 @@ const Home: React.FC = () => {
+                                         isOpen={showHistoryModal}
+                                         onClose={() => setShowHistoryModal(false)}
+                                     />
++
++                                    <StatisticsModal
++                                        isOpen={showStatisticsModal}
++                                        onClose={() => setShowStatisticsModal(false)}
++                                    />
+                                 </>
+                             )}
+                         </ToDotchiAnimation>

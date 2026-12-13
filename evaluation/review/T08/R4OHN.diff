@@ -1,0 +1,471 @@
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/TodoController.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/TodoController.java
+index 20d0a77..e0e033a 100644
+--- a/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/TodoController.java
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/controller/TodoController.java
+@@ -3,6 +3,7 @@ package com.todotchi.backend.controller;
+ import com.todotchi.backend.dto.ToDoDto;
+ import com.todotchi.backend.entity.Todo;
+ import com.todotchi.backend.service.TodoService;
++import org.springframework.http.HttpStatus;
+ import org.springframework.http.ResponseEntity;
+ import org.springframework.security.core.context.SecurityContextHolder;
+ import org.springframework.web.bind.annotation.*;
+@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
+ import java.time.LocalDate;
+ import java.time.LocalDateTime;
+ import java.util.List;
++import java.util.NoSuchElementException;
+ 
+ 
+ @RestController
+@@ -73,6 +75,52 @@ public class TodoController {
+         return ResponseEntity.ok(todo);
+     }
+ 
++    /**
++     * Updates an existing To-do item with the provided values.
++     *
++     * @param id   the unique identifier of the To-do item to update
++     * @param body a ToDoDto containing the new title, dueDate, category and workload
++     * @return 200 with the updated To-do, 404 if it does not exist, 403 if it belongs to another user
++     */
++    @PutMapping("/todos/{id}")
++    public ResponseEntity<Todo> updateTodo(@PathVariable int id, @RequestBody ToDoDto body) {
++        String mail = SecurityContextHolder.getContext().getAuthentication().getName();
++        try {
++            Todo todo = service.updateTodo(
++                    id,
++                    mail,
++                    body.getTitle(),
++                    body.getDueDate(),
++                    body.getCategory(),
++                    body.getWorkload()
++            );
++            return ResponseEntity.ok(todo);
++        } catch (NoSuchElementException e) {
++            return ResponseEntity.notFound().build();
++        } catch (SecurityException e) {
++            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
++        }
++    }
++
++    /**
++     * Deletes a To-do item based on its ID.
++     *
++     * @param id the unique identifier of the To-do item to delete
++     * @return 204 if deleted, 404 if it does not exist, 403 if it belongs to another user
++     */
++    @DeleteMapping("/todos/{id}")
++    public ResponseEntity<Void> deleteTodo(@PathVariable int id) {
++        String mail = SecurityContextHolder.getContext().getAuthentication().getName();
++        try {
++            service.deleteTodo(id, mail);
++            return ResponseEntity.noContent().build();
++        } catch (NoSuchElementException e) {
++            return ResponseEntity.notFound().build();
++        } catch (SecurityException e) {
++            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
++        }
++    }
++
+     /**
+      * Retrieves a list of all completed To-do items (isDone = true).
+      *
+diff --git a/to-dotchi-backend/src/main/java/com/todotchi/backend/service/TodoService.java b/to-dotchi-backend/src/main/java/com/todotchi/backend/service/TodoService.java
+index 8c3170f..1fab828 100644
+--- a/to-dotchi-backend/src/main/java/com/todotchi/backend/service/TodoService.java
++++ b/to-dotchi-backend/src/main/java/com/todotchi/backend/service/TodoService.java
+@@ -81,6 +81,54 @@ public class TodoService {
+         return repo.save(todo);
+     }
+ 
++    /**
++     * Updates an existing To-do item with the provided values.
++     *
++     * @param id       the unique identifier of the To-do item to update
++     * @param mail     the mail of the requesting user
++     * @param title    the new title of the to-do item
++     * @param dueDate  the new due date of the to-do item
++     * @param category the new category of the to-do item
++     * @param workload the new workload of the to-do item
++     * @return the updated To-do object
++     * @throws NoSuchElementException if the to-do does not exist
++     * @throws SecurityException      if the to-do belongs to another user
++     */
++    public Todo updateTodo(int id, String mail, String title, LocalDateTime dueDate, Todo.Category category, Integer workload) {
++        Todo todo = repo.findById(id)
++                .orElseThrow(() -> new NoSuchElementException("Todo not found"));
++
++        if (!todo.getMail().equals(mail)) {
++            throw new SecurityException("Todo belongs to another user");
++        }
++
++        todo.setTitle(title);
++        todo.setDueDate(dueDate);
++        todo.setCategory(category);
++        todo.setWorkload(workload);
++
++        return repo.save(todo);
++    }
++
++    /**
++     * Deletes a To-do item based on its ID.
++     *
++     * @param id   the unique identifier of the To-do item to delete
++     * @param mail the mail of the requesting user
++     * @throws NoSuchElementException if the to-do does not exist
++     * @throws SecurityException      if the to-do belongs to another user
++     */
++    public void deleteTodo(int id, String mail) {
++        Todo todo = repo.findById(id)
++                .orElseThrow(() -> new NoSuchElementException("Todo not found"));
++
++        if (!todo.getMail().equals(mail)) {
++            throw new SecurityException("Todo belongs to another user");
++        }
++
++        repo.delete(todo);
++    }
++
+     /**
+      * Retrieves all to-do items that have been marked as completed (isDone = true).
+      *
+diff --git a/to-dotchi-frontend/src/api/todoService.ts b/to-dotchi-frontend/src/api/todoService.ts
+index 0a76931..65480a4 100644
+--- a/to-dotchi-frontend/src/api/todoService.ts
++++ b/to-dotchi-frontend/src/api/todoService.ts
+@@ -85,6 +85,86 @@ export const addTodo = async (todo: {
+         }
+ };
+ 
++/**
++ * Updates an existing to-do item by sending a PUT request to the API.
++ * The to-do item contains a title, due date, category and workload.
++ *
++ * @param id - The unique identifier of the to-do item to update.
++ * @param todo - The new values for the to-do item.
++ * @returns {Promise<boolean>} True if the update succeeded, otherwise false.
++ */
++export const updateTodo = async (id: number, todo: {
++    title: string;
++    dueDate: string | null;
++    category: string;
++    workload: number;
++    }): Promise<boolean> => {
++    const token = localStorage.getItem("token");
++
++    if (!token) {
++        console.error("no token in localStorage");
++        return false;
++    }
++
++    try {
++        const response = await fetch(`${env.VITE_API_BASE_URL}/api/todos/${id}`, {
++            method: 'PUT',
++            headers: {
++                'Content-Type': 'application/json',
++                "Authorization": `Bearer ${token}`
++            },
++            body: JSON.stringify(todo),
++        });
++
++        if (response.ok) {
++            console.log('To-Do updated successfully!');
++            return true;
++        } else {
++            console.error('Error updating To-Do:', response.status);
++            return false;
++        }
++    } catch (error) {
++        console.error(error, "Oops, something went wrong.");
++        return false;
++    }
++};
++
++/**
++ * Deletes a to-do item by sending a DELETE request to the API.
++ *
++ * @param id - The unique identifier of the to-do item to delete.
++ * @returns {Promise<boolean>} True if the deletion succeeded, otherwise false.
++ */
++export const deleteTodo = async (id: number): Promise<boolean> => {
++    const token = localStorage.getItem("token");
++
++    if (!token) {
++        console.error("no token in localStorage");
++        return false;
++    }
++
++    try {
++        const response = await fetch(`${env.VITE_API_BASE_URL}/api/todos/${id}`, {
++            method: 'DELETE',
++            headers: {
++                'Content-Type': 'application/json',
++                "Authorization": `Bearer ${token}`
++            },
++        });
++
++        if (response.ok) {
++            console.log('To-Do deleted successfully!');
++            return true;
++        } else {
++            console.error('Error deleting To-Do:', response.status);
++            return false;
++        }
++    } catch (error) {
++        console.error(error, "Oops, something went wrong.");
++        return false;
++    }
++};
++
+ 
+ 
+ 
+diff --git a/to-dotchi-frontend/src/components/AddTodoModal.tsx b/to-dotchi-frontend/src/components/AddTodoModal.tsx
+index 610a8b1..68dac5a 100644
+--- a/to-dotchi-frontend/src/components/AddTodoModal.tsx
++++ b/to-dotchi-frontend/src/components/AddTodoModal.tsx
+@@ -15,17 +15,19 @@ import {
+     IonSelectOption
+ } from '@ionic/react';
+ import {useState} from "react";
+-import {addTodo} from "../api/todoService";
++import {addTodo, updateTodo} from "../api/todoService";
++import {Todo} from "../models/types";
+ 
+ 
+ interface AddTodoModalProps {
+     isOpen: boolean;
+     onClose: () => void;
+     onAdd:() => void;
++    editTodo?: Todo | null;
+ }
+ 
+ 
+-const AddTodoModal: React.FC<AddTodoModalProps> = ({ isOpen, onClose, onAdd}) => {
++const AddTodoModal: React.FC<AddTodoModalProps> = ({ isOpen, onClose, onAdd, editTodo}) => {
+     const [title, setTitle] = useState('');
+     const [dueDate, setDueDate] = useState<string | null>(null);
+     const [category, setCategory] = useState('');
+@@ -35,12 +37,19 @@ const AddTodoModal: React.FC<AddTodoModalProps> = ({ isOpen, onClose, onAdd}) =>
+ 
+     useEffect(() => {
+         if (isOpen) {
+-            setTitle('');
+-            setDueDate(null);
+-            setCategory('');
+-            setWorkload(1); // ← automatisch auf "Low"
++            if (editTodo) {
++                setTitle(editTodo.title);
++                setDueDate(editTodo.dueDate ?? null);
++                setCategory(editTodo.category ?? '');
++                setWorkload(editTodo.workload ?? 1);
++            } else {
++                setTitle('');
++                setDueDate(null);
++                setCategory('');
++                setWorkload(1); // ← automatisch auf "Low"
++            }
+         }
+-    }, [isOpen]);
++    }, [isOpen, editTodo]);
+ 
+     const handleSave = async () => {
+         if (!title.trim()) {
+@@ -62,7 +71,11 @@ const AddTodoModal: React.FC<AddTodoModalProps> = ({ isOpen, onClose, onAdd}) =>
+         }
+ 
+         try {
+-            await addTodo({ title, dueDate, category, workload });
++            if (editTodo) {
++                await updateTodo(editTodo.id, { title, dueDate, category, workload });
++            } else {
++                await addTodo({ title, dueDate, category, workload });
++            }
+             await onAdd();
+             onClose();
+         } catch {
+@@ -75,7 +88,7 @@ const AddTodoModal: React.FC<AddTodoModalProps> = ({ isOpen, onClose, onAdd}) =>
+         <IonModal isOpen={isOpen} onDidDismiss={onClose} className="compact-modal">
+             <IonHeader>
+                 <IonToolbar className="modal-toolbar">
+-                    <IonTitle className="modal-title">Add Task</IonTitle>
++                    <IonTitle className="modal-title">{editTodo ? 'Edit Task' : 'Add Task'}</IonTitle>
+                     <IonButton slot="end" fill="clear" onClick={onClose}>
+                         ❌
+                     </IonButton>
+@@ -85,6 +98,7 @@ const AddTodoModal: React.FC<AddTodoModalProps> = ({ isOpen, onClose, onAdd}) =>
+ 
+                 <IonItem className="compact-item ion-margin-bottom">
+                     <IonInput className="custom-select"
++                              value={title}
+                               placeholder="Enter your task..."
+                               onIonChange={(e) => setTitle(e.detail.value!)} />
+                 </IonItem>
+@@ -96,6 +110,7 @@ const AddTodoModal: React.FC<AddTodoModalProps> = ({ isOpen, onClose, onAdd}) =>
+                     snaps
+                     min={1}
+                     max={3}
++                    value={workload}
+                     className="ion-margin-bottom"
+                     onIonChange={(e) => setWorkload(e.detail.value as number)}
+                 ></IonRange>
+@@ -121,6 +136,7 @@ const AddTodoModal: React.FC<AddTodoModalProps> = ({ isOpen, onClose, onAdd}) =>
+                     <h6 className="ion-margin-bottom">Due to Date:</h6>
+                     <IonDatetime
+                         presentation="date"
++                        value={dueDate ?? undefined}
+                         onIonChange={(e) => {
+                             const value = e.detail.value;
+                             if (Array.isArray(value) && value.length > 0) {
+@@ -150,4 +166,4 @@ const AddTodoModal: React.FC<AddTodoModalProps> = ({ isOpen, onClose, onAdd}) =>
+     );
+ };
+ 
+-export default AddTodoModal;
+\ No newline at end of file
++export default AddTodoModal;
+diff --git a/to-dotchi-frontend/src/components/TodoList.tsx b/to-dotchi-frontend/src/components/TodoList.tsx
+index 83b3397..bf362c6 100644
+--- a/to-dotchi-frontend/src/components/TodoList.tsx
++++ b/to-dotchi-frontend/src/components/TodoList.tsx
+@@ -6,10 +6,12 @@ interface TodoListProps {
+     todos: Todo[];
+     handleDone: (id: number) => void;
+     onAddClick: () => void;
++    onEditClick: (todo: Todo) => void;
++    onDeleteClick: (id: number) => void;
+ }
+ 
+ 
+-const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick}) => {
++const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick, onEditClick, onDeleteClick}) => {
+     return (
+         <div className="todo-side">
+             <div className="todo-header">
+@@ -43,6 +45,20 @@ const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick}) =>
+                             </span>
+                         </div>
+                     </IonCheckbox>
++                    {!todo.isDone && (
++                        <div className="todo-actions">
++                            <button
++                                className="editButton"
++                                aria-label="Edit to-do"
++                                onClick={() => onEditClick(todo)}
++                            >✏️</button>
++                            <button
++                                className="deleteButton"
++                                aria-label="Delete to-do"
++                                onClick={() => onDeleteClick(todo.id)}
++                            >🗑️</button>
++                        </div>
++                    )}
+                 </IonItem>
+             ))}
+             </IonList>
+@@ -50,4 +66,4 @@ const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick}) =>
+     );
+ };
+ 
+-export default TodoList;
+\ No newline at end of file
++export default TodoList;
+diff --git a/to-dotchi-frontend/src/components/stylesheets/TodoList.css b/to-dotchi-frontend/src/components/stylesheets/TodoList.css
+index aaab782..8ef72c1 100644
+--- a/to-dotchi-frontend/src/components/stylesheets/TodoList.css
++++ b/to-dotchi-frontend/src/components/stylesheets/TodoList.css
+@@ -91,4 +91,20 @@ ion-checkbox.checkbox-checked {
+     width: 100%;
+     position: relative;
+ }
+-/* TO-DO LIST END*/
+\ No newline at end of file
++/* Edit/Delete buttons for open to-dos */
++.todo-actions {
++    display: flex;
++    gap: 4px;
++    margin-left: 8px;
++}
++
++.todo-actions button {
++    background: transparent;
++    border: none;
++    cursor: pointer;
++    font-size: 1rem;
++    padding: 4px;
++    line-height: 1;
++}
++
++/* TO-DO LIST END*/
+diff --git a/to-dotchi-frontend/src/pages/Home.tsx b/to-dotchi-frontend/src/pages/Home.tsx
+index abcf8df..df5b926 100644
+--- a/to-dotchi-frontend/src/pages/Home.tsx
++++ b/to-dotchi-frontend/src/pages/Home.tsx
+@@ -7,7 +7,7 @@ import { updateOutfitInBackend } from '../api/closetService';
+ import ToDotchiStatus from "../components/ToDotchiStatus";
+ import ShopModal from "../components/ShopModal";
+ import {Item, ToDotchi, Todo, Category, ClosetCategory, WornItems, ClosetItem} from "../models/types";
+-import {fetchTodosFromAPI, handleDone} from '../api/todoService';
++import {fetchTodosFromAPI, handleDone, deleteTodo} from '../api/todoService';
+ import {fetchItemsFromAPI} from "../api/shopService";
+ import AddTodoModal from '../components/AddTodoModal';
+ import TodoList from '../components/TodoList';
+@@ -35,6 +35,7 @@ const Home: React.FC = () => {
+     const [selectedCategory, setSelectedCategory] = useState<Category>('food');
+     const [currentCategory, setCurrentCategory] = useState<ClosetCategory>('hat');
+     const [todos, setTodos] = useState<Todo[]>([]);
++    const [editingTodo, setEditingTodo] = useState<Todo | null>(null);
+     const [item, setItem] = useState<Item[]>([]);
+     const [toDotchi, setToDotchi] = useState<ToDotchi>();
+     const [wornItems, setWornItems] = useState<WornItems>({});
+@@ -75,6 +76,24 @@ const Home: React.FC = () => {
+         }
+     };
+ 
++    /**
++     * Opens the to-do modal pre-filled with the values of the given to-do for editing.
++     */
++    const handleEditClick = (todo: Todo) => {
++        setEditingTodo(todo);
++        setShowModal(true);
++    };
++
++    /**
++     * Deletes the given to-do immediately (without confirmation) and updates the list.
++     */
++    const handleDeleteClick = async (id: number) => {
++        const success = await deleteTodo(id);
++        if (success) {
++            setTodos(prev => prev.filter(todo => todo.id !== id));
++        }
++    };
++
+     useEffect(() => {
+         const fetch = async () => {
+             const data = await fetchItemsFromAPI();
+@@ -241,12 +260,21 @@ const Home: React.FC = () => {
+                                             <div className="todo-part">
+                                                 <AddTodoModal
+                                                     isOpen={showModal}
+-                                                    onClose={() => setShowModal(false)}
+-                                                    onAdd={loadTodos}/>
++                                                    onClose={() => {
++                                                        setShowModal(false);
++                                                        setEditingTodo(null);
++                                                    }}
++                                                    onAdd={loadTodos}
++                                                    editTodo={editingTodo}/>
+                                                 <TodoList
+                                                     todos={todos}
+                                                     handleDone={(id) => handleDone(id, setTodos, setToDotchi, triggerHappyFace)}
+-                                                    onAddClick={() => setShowModal(true)}/>
++                                                    onAddClick={() => {
++                                                        setEditingTodo(null);
++                                                        setShowModal(true);
++                                                    }}
++                                                    onEditClick={handleEditClick}
++                                                    onDeleteClick={handleDeleteClick}/>
+                                                 <IonButton className="achieved-button" fill="clear"
+                                                            onClick={() => setShowHistoryModal(true)}>
+                                                     History
