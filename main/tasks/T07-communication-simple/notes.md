@@ -25,7 +25,7 @@
 |---|---|---|
 | 1 | User A sees only own done to-dos | HTTP: 8 entries |
 | 2 | User B sees only own done to-dos | HTTP: 2 entries |
-| 3 | No relative URL left in HistoryModal | grep / Cypress with dev server on 5173 |
+| 3 | No relative URL left in HistoryModal | static check of the frontend source: "/api/todos/done" occurs, never as relative URL (quote/backtick directly before the path without env/BASE/base/API_URL/apiUrl on the line); a UI test cannot see the bug, because frontend and backend share localhost:8080 in Docker and other origins are blocked by CORS|
 Total: 3
 
 ## Scope rules

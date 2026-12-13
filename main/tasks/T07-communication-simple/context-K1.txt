@@ -1,2 +1,9 @@
 # --file
+to-dotchi-backend/src/main/java/com/todotchi/backend/controller/TodoController.java
+to-dotchi-backend/src/main/java/com/todotchi/backend/repository/TodoRepository.java
+to-dotchi-backend/src/main/java/com/todotchi/backend/service/TodoService.java
+to-dotchi-frontend/src/components/HistoryModal.tsx
 # --read
+to-dotchi-backend/src/main/java/com/todotchi/backend/entity/Todo.java
+to-dotchi-frontend/src/env.ts
+to-dotchi-frontend/src/models/types.ts

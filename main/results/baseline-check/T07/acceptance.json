@@ -1,0 +1,12 @@
+{
+  "task": "T07",
+  "score": 0,
+  "max_score": 3,
+  "passed_criteria": [],
+  "failed_criteria": [
+    1,
+    2,
+    3
+  ],
+  "infrastructure_error": false
+}
