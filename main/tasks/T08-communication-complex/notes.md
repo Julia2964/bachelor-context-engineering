@@ -59,4 +59,7 @@ Total: 9
 - Reuse of `AddTodoModal` vs. a new modal
 - State update: local state change vs. refetch
 - Are the aria-labels used exactly as specified?
+- Summary after rescoring: all 7 runs that build fail only criterion 6. Input bound with `value={title}`
+  but updated with `onIonChange` (input reset while typing): runs 56, 59, 66, 69. Input not bound at all
+  (edit form opens without title): runs 57, 62, 68. No context level solved the pre-filled edit form.
 

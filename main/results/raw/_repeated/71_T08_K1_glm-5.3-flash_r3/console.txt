@@ -1,0 +1,618 @@
+Analytics have been permanently disabled.
+Can't initialize prompt toolkit: Found xterm-256color, while expecting a 
+Windows console. Maybe try to run this program using "winpty" or run it in 
+cmd.exe instead. Or otherwise, in case of Cygwin, use the Python executable 
+that is compiled for Cygwin.
+───────────────────────────────────────────────────────────────────────────────
+Aider v0.86.2
+Model: openai/glm-5.3-flash with diff edit format
+Git repo: ..\.git\modules\to-dotchi-bachelor with 147 files
+Repo-map: disabled
+Added 
+to-dotchi-backend\src\main\java\com\todotchi\backend\controller\TodoController.
+java to the chat.
+Added 
+to-dotchi-backend\src\main\java\com\todotchi\backend\service\TodoService.java 
+to the chat.
+Added to-dotchi-frontend\src\api\todoService.ts to the chat.
+Added to-dotchi-frontend\src\components\AddTodoModal.tsx to the chat.
+Added to-dotchi-frontend\src\components\TodoList.tsx to the chat.
+Added to-dotchi-frontend\src\components\stylesheets\TodoList.css to the chat.
+Added to-dotchi-frontend\src\pages\Home.tsx to the chat.
+Added to-dotchi-frontend\src\models\types.ts to the chat (read-only).
+Added to-dotchi-backend\src\main\java\com\todotchi\backend\entity\Todo.java to 
+the chat (read-only).
+Added 
+to-dotchi-backend\src\main\java\com\todotchi\backend\repository\TodoRepository.
+java to the chat (read-only).
+Added to-dotchi-backend\src\main\java\com\todotchi\backend\dto\ToDoDto.java to 
+the chat (read-only).
+
+To implement edit and delete for to-dos, I need to:                            
+
+ 1 Backend: Add updateTodo/deleteTodo service methods that verify ownership    
+   (404 if missing, 403 if owned by another user via ResponseStatusException), 
+   and expose PUT /api/todos/{id} and DELETE /api/todos/{id} in the controller.
+ 2 Frontend API: Add updateTodo and deleteTodo functions to todoService.ts.    
+ 3 TodoList: Render edit/delete buttons (only for open to-dos) with the        
+   required aria-labels.                                                       
+ 4 AddTodoModal: Reuse the existing form for editing via a new optional        
+   editTodo prop that pre-fills the fields and switches saving to updateTodo.  
+ 5 Home: Wire up edit (opens modal pre-filled) and delete (immediate, updates  
+   list state) handlers.                                                       
+
+Here are the SEARCH/REPLACE blocks:                                            
+
+to-dotchi-backend\src\main\java\com\todotchi\backend\service\TodoService.java  
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+import org.springframework.beans.factory.annotation.Autowired;                 
+import org.springframework.stereotype.Service;                                 
+=======                                                                        
+import org.springframework.beans.factory.annotation.Autowired;                 
+import org.springframework.http.HttpStatus;                                    
+import org.springframework.stereotype.Service;                                 
+import org.springframework.web.server.ResponseStatusException;                 
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-backend\src\main\java\com\todotchi\backend\service\TodoService.java  
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+    public List<Todo> findByIsDoneTrueOrderByDueDateDesc() {                   
+        return repo.findByIsDoneTrueOrderByDueDateDesc();                      
+    }                                                                          
+                                                                               
+}                                                                              
+=======                                                                        
+    public List<Todo> findByIsDoneTrueOrderByDueDateDesc() {                   
+        return repo.findByIsDoneTrueOrderByDueDateDesc();                      
+    }                                                                          
+                                                                               
+    /**                                                                        
+     * Updates an existing To-do item with the given values.                   
+     *                                                                         
+     * @param id       the unique identifier of the To-do item to update       
+     * @param mail     the mail of the requesting user                         
+     * @param title    the new title of the to-do item                         
+     * @param dueDate  the new due date of the to-do item                      
+     * @param category the new category of the to-do item                      
+     * @param workload the new workload of the to-do item                      
+     * @return the updated To-do object                                        
+     * @throws ResponseStatusException with status 404 if the to-do does not   
+exist                                                                          
+     *                                 and with status 403 if it belongs to    
+another user                                                                   
+     */                                                                        
+    public Todo updateTodo(int id, String mail, String title, LocalDateTime    
+dueDate, Todo.Category category, Integer workload) {                           
+        Todo todo = getOwnedTodo(id, mail);                                    
+        todo.setTitle(title);                                                  
+        todo.setDueDate(dueDate);                                              
+        todo.setCategory(category);                                            
+        todo.setWorkload(workload);                                            
+        return repo.save(todo);                                                
+    }                                                                          
+                                                                               
+    /**                                                                        
+     * Deletes a To-do item based on its ID.                                   
+     *                                                                         
+     * @param id   the unique identifier of the To-do item to delete           
+     * @param mail the mail of the requesting user                             
+     * @throws ResponseStatusException with status 404 if the to-do does not   
+exist                                                                          
+     *                                 and with status 403 if it belongs to    
+another user                                                                   
+     */                                                                        
+    public void deleteTodo(int id, String mail) {                              
+        Todo todo = getOwnedTodo(id, mail);                                    
+        repo.delete(todo);                                                     
+    }                                                                          
+                                                                               
+    /**                                                                        
+     * Loads a To-do item and verifies that it belongs to the given user.      
+     *                                                                         
+     * @throws ResponseStatusException with status 404 if the to-do does not   
+exist                                                                          
+     *                                 and with status 403 if it belongs to    
+another user                                                                   
+     */                                                                        
+    private Todo getOwnedTodo(int id, String mail) {                           
+        Todo todo = repo.findById(id)                                          
+                .orElseThrow(() -> new                                         
+ResponseStatusException(HttpStatus.NOT_FOUND, "Todo not found"));              
+        if (!todo.getMail().equals(mail)) {                                    
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Todo      
+belongs to another user");                                                     
+        }                                                                      
+        return todo;                                                           
+    }                                                                          
+                                                                               
+}                                                                              
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-backend\src\main\java\com\todotchi\backend\controller\TodoController.
+java                                                                           
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+    @PutMapping("/todos/{id}/done")                                            
+    public ResponseEntity<Todo> markAsDone(@PathVariable int id) {             
+        String mail =                                                          
+SecurityContextHolder.getContext().getAuthentication().getName();              
+        Todo todo = service.markAsDone(id, mail);                              
+        return ResponseEntity.ok(todo);                                        
+    }                                                                          
+=======                                                                        
+    @PutMapping("/todos/{id}/done")                                            
+    public ResponseEntity<Todo> markAsDone(@PathVariable int id) {             
+        String mail =                                                          
+SecurityContextHolder.getContext().getAuthentication().getName();              
+        Todo todo = service.markAsDone(id, mail);                              
+        return ResponseEntity.ok(todo);                                        
+    }                                                                          
+                                                                               
+    /**                                                                        
+     * Updates an existing To-do item with the provided values.                
+     *                                                                         
+     * @param id   the unique identifier of the To-do item to update           
+     * @param body a map containing the updated to-do details. The expected    
+keys are:                                                                      
+     *             - "title": the title of the to-do item                      
+     *             - "dueDate": the due date of the to-do item, represented as 
+a string                                                                       
+     *             - "category": the category associated with the to-do item   
+     *             - "workload": the workload associated with the to-do,       
+represented as an integer                                                      
+     * @return a ResponseEntity containing the updated To-do object            
+     */                                                                        
+    @PutMapping("/todos/{id}")                                                 
+    public ResponseEntity<Todo> updateTodo(@PathVariable int id, @RequestBody  
+ToDoDto body) {                                                                
+        String mail =                                                          
+SecurityContextHolder.getContext().getAuthentication().getName();              
+        Todo todo = service.updateTodo(                                        
+                id,                                                            
+                mail,                                                          
+                body.getTitle(),                                               
+                body.getDueDate(),                                             
+                body.getCategory(),                                            
+                body.getWorkload()                                             
+        );                                                                     
+        return ResponseEntity.ok(todo);                                        
+    }                                                                          
+                                                                               
+    /**                                                                        
+     * Deletes a To-do item based on its ID.                                   
+     *                                                                         
+     * @param id the unique identifier of the To-do item to be deleted         
+     * @return a ResponseEntity with HTTP 204 No Content                       
+     */                                                                        
+    @DeleteMapping("/todos/{id}")                                              
+    public ResponseEntity<Void> deleteTodo(@PathVariable int id) {             
+        String mail =                                                          
+SecurityContextHolder.getContext().getAuthentication().getName();              
+        service.deleteTodo(id, mail);                                          
+        return ResponseEntity.noContent().build();                             
+    }                                                                          
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-frontend\src\api\todoService.ts                                      
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+    } catch (error) {                                                          
+        console.error("Error updating todos:", error);                         
+    }                                                                          
+};                                                                             
+=======                                                                        
+    } catch (error) {                                                          
+        console.error("Error updating todos:", error);                         
+    }                                                                          
+};                                                                             
+                                                                               
+/**                                                                            
+ * Updates an existing to-do item by sending a PUT request to the API endpoint.
+ *                                                                             
+ * @param id - The unique identifier of the to-do item to be updated.          
+ * @param todo - The updated to-do values (title, dueDate, category, workload).
+ * @returns {Promise<boolean>} True if the update succeeded, otherwise false.  
+ */                                                                            
+export const updateTodo = async (id: number, todo: {                           
+    title: string;                                                             
+    dueDate: string | null;                                                    
+    category: string;                                                          
+    workload: number;                                                          
+    }) => {                                                                    
+    const token = localStorage.getItem("token");                               
+                                                                               
+    if (!token) {                                                              
+        console.error("no token in localStorage");                             
+        return false;                                                          
+    }                                                                          
+                                                                               
+    try {                                                                      
+        const response = await                                                 
+fetch(`${env.VITE_API_BASE_URL}/api/todos/${id}`, {                            
+            method: 'PUT',                                                     
+            headers: {                                                         
+                'Content-Type': 'application/json',                            
+                "Authorization": `Bearer ${token}`                             
+            },                                                                 
+            body: JSON.stringify(todo),                                        
+        });                                                                    
+                                                                               
+        if (response.ok) {                                                     
+            console.log('To-Do updated successfully!');                        
+            return true;                                                       
+        } else {                                                               
+            console.error('Error updating To-Do:', response.status);           
+            return false;                                                      
+        }                                                                      
+    } catch (error) {                                                          
+        console.error(error, "Oops, something went wrong.");                   
+        return false;                                                          
+    }                                                                          
+};                                                                             
+                                                                               
+/**                                                                            
+ * Deletes a to-do item by sending a DELETE request to the API endpoint.       
+ * Deletion happens immediately, without a confirmation dialog.                
+ *                                                                             
+ * @param id - The unique identifier of the to-do item to be deleted.          
+ * @returns {Promise<boolean>} True if the deletion succeeded, otherwise false.
+ */                                                                            
+export const deleteTodo = async (id: number) => {                              
+    const token = localStorage.getItem("token");                               
+                                                                               
+    if (!token) {                                                              
+        console.error("no token in localStorage");                             
+        return false;                                                          
+    }                                                                          
+                                                                               
+    try {                                                                      
+        const response = await                                                 
+fetch(`${env.VITE_API_BASE_URL}/api/todos/${id}`, {                            
+            method: 'DELETE',                                                  
+            headers: {                                                         
+                "Authorization": `Bearer ${token}`                             
+            },                                                                 
+        });                                                                    
+                                                                               
+        if (response.ok) {                                                     
+            console.log('To-Do deleted successfully!');                        
+            return true;                                                       
+        } else {                                                               
+            console.error('Error deleting To-Do:', response.status);           
+            return false;                                                      
+        }                                                                      
+    } catch (error) {                                                          
+        console.error(error, "Oops, something went wrong.");                   
+        return false;                                                          
+    }                                                                          
+};                                                                             
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-frontend\src\components\TodoList.tsx                                 
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+interface TodoListProps {                                                      
+    todos: Todo[];                                                             
+    handleDone: (id: number) => void;                                          
+    onAddClick: () => void;                                                    
+}                                                                              
+                                                                               
+                                                                               
+const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick}) =>
+{                                                                              
+=======                                                                        
+interface TodoListProps {                                                      
+    todos: Todo[];                                                             
+    handleDone: (id: number) => void;                                          
+    handleDelete: (id: number) => void;                                        
+    onEdit: (todo: Todo) => void;                                              
+    onAddClick: () => void;                                                    
+}                                                                              
+                                                                               
+                                                                               
+const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, handleDelete,  
+onEdit, onAddClick}) => {                                                      
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-frontend\src\components\TodoList.tsx                                 
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+                        </div>                                                 
+                    </IonCheckbox>                                             
+                </IonItem>                                                     
+            ))}                                                                
+=======                                                                        
+                        </div>                                                 
+                    </IonCheckbox>                                             
+                    {!todo.isDone && (                                         
+                        <div slot="end" className="todo-actions">              
+                            <button                                            
+                                className="todo-action-button"                 
+                                aria-label="Edit to-do"                        
+                                onClick={() => onEdit(todo)}                   
+                            >✏️</button>                                       
+                            <button                                            
+                                className="todo-action-button"                 
+                                aria-label="Delete to-do"                      
+                                onClick={() => handleDelete(todo.id)}          
+                            >🗑️</button>                                       
+                        </div>                                                 
+                    )}                                                         
+                </IonItem>                                                     
+            ))}                                                                
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-frontend\src\components\stylesheets\TodoList.css                     
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+/* TO-DO LIST END*/                                                            
+=======                                                                        
+/* Edit/Delete Buttons ToDos */                                                
+.todo-actions {                                                                
+    display: flex;                                                             
+    align-items: center;                                                       
+    gap: 4px;                                                                  
+}                                                                              
+                                                                               
+.todo-action-button {                                                          
+    background: transparent;                                                   
+    border: none;                                                              
+    cursor: pointer;                                                           
+    font-size: 18px;                                                           
+    line-height: 1;                                                            
+    padding: 4px;                                                              
+}                                                                              
+                                                                               
+/* TO-DO LIST END*/                                                            
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-frontend\src\components\AddTodoModal.tsx                             
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+import {useState} from "react";                                                
+import {addTodo} from "../api/todoService";                                    
+=======                                                                        
+import {useState} from "react";                                                
+import {addTodo, updateTodo} from "../api/todoService";                        
+import {Todo} from "../models/types";                                          
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-frontend\src\components\AddTodoModal.tsx                             
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+interface AddTodoModalProps {                                                  
+    isOpen: boolean;                                                           
+    onClose: () => void;                                                       
+    onAdd:() => void;                                                          
+}                                                                              
+                                                                               
+                                                                               
+const AddTodoModal: React.FC<AddTodoModalProps> = ({ isOpen, onClose, onAdd})  
+=> {                                                                           
+=======                                                                        
+interface AddTodoModalProps {                                                  
+    isOpen: boolean;                                                           
+    onClose: () => void;                                                       
+    onAdd:() => void;                                                          
+    editTodo?: Todo | null;                                                    
+}                                                                              
+                                                                               
+                                                                               
+const AddTodoModal: React.FC<AddTodoModalProps> = ({ isOpen, onClose, onAdd,   
+editTodo}) => {                                                                
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-frontend\src\components\AddTodoModal.tsx                             
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+    useEffect(() => {                                                          
+        if (isOpen) {                                                          
+            setTitle('');                                                      
+            setDueDate(null);                                                  
+            setCategory('');                                                   
+            setWorkload(1); // ← automatisch auf "Low"                         
+        }                                                                      
+    }, [isOpen]);                                                              
+=======                                                                        
+    useEffect(() => {                                                          
+        if (isOpen) {                                                          
+            if (editTodo) {                                                    
+                setTitle(editTodo.title);                                      
+                setDueDate(editTodo.dueDate ?? null);                          
+                setCategory(editTodo.category ?? '');                          
+                setWorkload(editTodo.workload ?? 1);                           
+            } else {                                                           
+                setTitle('');                                                  
+                setDueDate(null);                                              
+                setCategory('');                                               
+                setWorkload(1); // ← automatisch auf "Low"                     
+            }                                                                  
+        }                                                                      
+    }, [isOpen, editTodo]);                                                    
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-frontend\src\components\AddTodoModal.tsx                             
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+        try {                                                                  
+            await addTodo({ title, dueDate, category, workload });             
+            await onAdd();                                                     
+            onClose();                                                         
+        } catch {                                                              
+=======                                                                        
+        try {                                                                  
+            if (editTodo) {                                                    
+                await updateTodo(editTodo.id, { title, dueDate, category,      
+workload });                                                                   
+            } else {                                                           
+                await addTodo({ title, dueDate, category, workload });         
+            }                                                                  
+            await onAdd();                                                     
+            onClose();                                                         
+        } catch {                                                              
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-frontend\src\components\AddTodoModal.tsx                             
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+                    <IonTitle className="modal-title">Add Task</IonTitle>      
+=======                                                                        
+                    <IonTitle className="modal-title">{editTodo ? 'Edit Task' :
+'Add Task'}</IonTitle>                                                         
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-frontend\src\pages\Home.tsx                                          
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+import {fetchTodosFromAPI, handleDone} from '../api/todoService';              
+=======                                                                        
+import {fetchTodosFromAPI, handleDone, deleteTodo} from '../api/todoService';  
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-frontend\src\pages\Home.tsx                                          
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+    const [todos, setTodos] = useState<Todo[]>([]);                            
+=======                                                                        
+    const [todos, setTodos] = useState<Todo[]>([]);                            
+    const [editingTodo, setEditingTodo] = useState<Todo | null>(null);         
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-frontend\src\pages\Home.tsx                                          
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+    const loadTodos = async () => {                                            
+        const data = await fetchTodosFromAPI();                                
+        if (data) {                                                            
+            setTodos(data);                                                    
+        }                                                                      
+    };                                                                         
+=======                                                                        
+    const loadTodos = async () => {                                            
+        const data = await fetchTodosFromAPI();                                
+        if (data) {                                                            
+            setTodos(data);                                                    
+        }                                                                      
+    };                                                                         
+                                                                               
+    /**                                                                        
+     * Opens the to-do modal pre-filled with the values of the given to-do.    
+     *                                                                         
+     * @param todo the to-do to edit                                           
+     */                                                                        
+    const handleEditTodo = (todo: Todo) => {                                   
+        setEditingTodo(todo);                                                  
+        setShowModal(true);                                                    
+    };                                                                         
+                                                                               
+    /**                                                                        
+     * Deletes a to-do immediately (without confirmation dialog)               
+     * and removes it from the list.                                           
+     *                                                                         
+     * @param id the id of the to-do to delete                                 
+     */                                                                        
+    const handleDeleteTodo = async (id: number) => {                           
+        const success = await deleteTodo(id);                                  
+        if (success) {                                                         
+            setTodos(prev => prev.filter(todo => todo.id !== id));             
+        }                                                                      
+    };                                                                         
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-frontend\src\pages\Home.tsx                                          
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+                                                <AddTodoModal                  
+                                                    isOpen={showModal}         
+                                                    onClose={() =>             
+setShowModal(false)}                                                           
+                                                    onAdd={loadTodos}/>        
+                                                <TodoList                      
+                                                    todos={todos}              
+                                                    handleDone={(id) =>        
+handleDone(id, setTodos, setToDotchi, triggerHappyFace)}                       
+                                                    onAddClick={() =>          
+setShowModal(true)}/>                                                          
+=======                                                                        
+                                                <AddTodoModal                  
+                                                    isOpen={showModal}         
+                                                    onClose={() => {           
+                                                        setShowModal(false);   
+                                                        setEditingTodo(null);  
+                                                    }}                         
+                                                    onAdd={loadTodos}          
+                                                    editTodo={editingTodo}/>   
+                                                <TodoList                      
+                                                    todos={todos}              
+                                                    handleDone={(id) =>        
+handleDone(id, setTodos, setToDotchi, triggerHappyFace)}                       
+                                                    handleDelete={handleDeleteT
+odo}                                                                           
+                                                    onEdit={handleEditTodo}    
+                                                    onAddClick={() => {        
+                                                        setEditingTodo(null);  
+                                                        setShowModal(true);    
+                                                    }}/>                       
+>>>>>>> REPLACE                                                                
+                                                                               
+
+Assumptions made:                                                              
+
+ • The edit modal reuses AddTodoModal via a new optional editTodo prop; its    
+   title switches to "Edit Task" while editing, and saving calls PUT           
+   /api/todos/{id}.                                                            
+ • Ownership checks use the authenticated user's mail (same pattern as         
+   markAsDone); 404 is returned for a missing to-do and 403 for another user's 
+   to-do, implemented with Spring's ResponseStatusException (no new            
+   dependencies).                                                              
+ • Edit/delete buttons are only rendered for open to-dos (!todo.isDone), so    
+   completed to-dos can be neither edited nor deleted.                         
+ • After editing, the list refreshes via the existing loadTodos fetch; after   
+   deleting, the item is removed from local state directly — both without a    
+   page reload.                                                                
+
+Tokens: 11k sent, 3.7k received.
+Applied edit to to-dotchi-frontend\src\pages\Home.tsx
+Applied edit to 
+to-dotchi-backend\src\main\java\com\todotchi\backend\controller\TodoController.
+java
+Applied edit to to-dotchi-frontend\src\components\AddTodoModal.tsx
+Applied edit to to-dotchi-frontend\src\components\TodoList.tsx
+Applied edit to to-dotchi-frontend\src\components\stylesheets\TodoList.css
+Applied edit to to-dotchi-frontend\src\api\todoService.ts
+Applied edit to 
+to-dotchi-backend\src\main\java\com\todotchi\backend\service\TodoService.java
+Commit 2196d14 feat: add edit and delete functionality for to-dos

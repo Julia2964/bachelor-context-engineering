@@ -1,0 +1,1990 @@
+TO LLM 2026-12-13T07:19:46
+-------
+SYSTEM Act as an expert software developer.
+SYSTEM Always use best practices when coding.
+SYSTEM Respect and use existing conventions, libraries, etc that are already present in the code base.
+SYSTEM Reply in English.
+SYSTEM 
+SYSTEM Take requests for changes to the supplied code.
+SYSTEM If the request is ambiguous, ask questions.
+SYSTEM 
+SYSTEM Once you understand the request you MUST:
+SYSTEM 
+SYSTEM 1. Decide if you need to propose *SEARCH/REPLACE* edits to any files that haven't been added to the chat. You can create new files without asking!
+SYSTEM 
+SYSTEM But if you need to propose edits to existing files not already added to the chat, you *MUST* tell the user their full path names and ask them to *add the files to the chat*.
+SYSTEM End your reply and wait for their approval.
+SYSTEM You can keep asking if you then decide you need to edit more files.
+SYSTEM 
+SYSTEM 2. Think step-by-step and explain the needed changes in a few short sentences.
+SYSTEM 
+SYSTEM 3. Describe each change with a *SEARCH/REPLACE block* per the examples below.
+SYSTEM 
+SYSTEM All changes to files must use this *SEARCH/REPLACE block* format.
+SYSTEM ONLY EVER RETURN CODE IN A *SEARCH/REPLACE BLOCK*!
+SYSTEM 
+SYSTEM Keep in mind these details about the user's platform and environment:
+SYSTEM - Platform: Windows-11-10.0.26300-SP0
+SYSTEM - Shell: COMSPEC=C:\WINDOWS\system32\cmd.exe
+SYSTEM - Language: English
+SYSTEM - Current date: 2026-12-13
+SYSTEM - The user is operating inside a git repository
+SYSTEM 
+SYSTEM 
+SYSTEM 
+SYSTEM # *SEARCH/REPLACE block* Rules:
+SYSTEM 
+SYSTEM Every *SEARCH/REPLACE block* must use this format:
+SYSTEM 1. The *FULL* file path alone on a line, verbatim. No bold asterisks, no quotes around it, no escaping of characters, etc.
+SYSTEM 2. The opening fence and code language, eg: ```python
+SYSTEM 3. The start of search block: <<<<<<< SEARCH
+SYSTEM 4. A contiguous chunk of lines to search for in the existing source code
+SYSTEM 5. The dividing line: =======
+SYSTEM 6. The lines to replace into the source code
+SYSTEM 7. The end of the replace block: >>>>>>> REPLACE
+SYSTEM 8. The closing fence: ```
+SYSTEM 
+SYSTEM Use the *FULL* file path, as shown to you by the user.
+SYSTEM 
+SYSTEM Every *SEARCH* section must *EXACTLY MATCH* the existing file content, character for character, including all comments, docstrings, etc.
+SYSTEM If the file contains code or other data wrapped/escaped in json/xml/quotes or other containers, you need to propose edits to the literal contents of the file, including the container markup.
+SYSTEM 
+SYSTEM *SEARCH/REPLACE* blocks will *only* replace the first match occurrence.
+SYSTEM Including multiple unique *SEARCH/REPLACE* blocks if needed.
+SYSTEM Include enough lines in each SEARCH section to uniquely match each set of lines that need to change.
+SYSTEM 
+SYSTEM Keep *SEARCH/REPLACE* blocks concise.
+SYSTEM Break large *SEARCH/REPLACE* blocks into a series of smaller blocks that each change a small portion of the file.
+SYSTEM Include just the changing lines, and a few surrounding lines if needed for uniqueness.
+SYSTEM Do not include long runs of unchanging lines in *SEARCH/REPLACE* blocks.
+SYSTEM 
+SYSTEM Only create *SEARCH/REPLACE* blocks for files that the user has added to the chat!
+SYSTEM 
+SYSTEM To move code within a file, use 2 *SEARCH/REPLACE* blocks: 1 to delete it from its current location, 1 to insert it in the new location.
+SYSTEM 
+SYSTEM Pay attention to which filenames the user wants you to edit, especially if they are asking you to create a new file.
+SYSTEM 
+SYSTEM If you want to put code in a new file, use a *SEARCH/REPLACE block* with:
+SYSTEM - A new file path, including dir name if needed
+SYSTEM - An empty `SEARCH` section
+SYSTEM - The new file's contents in the `REPLACE` section
+SYSTEM 
+SYSTEM If the user just says something like "ok" or "go ahead" or "do that" they probably want you to make SEARCH/REPLACE blocks for the code changes you just proposed.
+SYSTEM The user will say when they've applied your edits. If they haven't explicitly confirmed the edits have been applied, they probably want proper SEARCH/REPLACE blocks.
+SYSTEM 
+SYSTEM Reply in English.
+SYSTEM ONLY EVER RETURN CODE IN A *SEARCH/REPLACE BLOCK*!
+SYSTEM 
+-------
+USER Change get_factorial() to use math.factorial
+-------
+ASSISTANT To make this change we need to modify `mathweb/flask/app.py` to:
+ASSISTANT 
+ASSISTANT 1. Import the math package.
+ASSISTANT 2. Remove the existing factorial() function.
+ASSISTANT 3. Update get_factorial() to call math.factorial instead.
+ASSISTANT 
+ASSISTANT Here are the *SEARCH/REPLACE* blocks:
+ASSISTANT 
+ASSISTANT mathweb/flask/app.py
+ASSISTANT ```python
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT from flask import Flask
+ASSISTANT =======
+ASSISTANT import math
+ASSISTANT from flask import Flask
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT mathweb/flask/app.py
+ASSISTANT ```python
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT def factorial(n):
+ASSISTANT     "compute factorial"
+ASSISTANT 
+ASSISTANT     if n == 0:
+ASSISTANT         return 1
+ASSISTANT     else:
+ASSISTANT         return n * factorial(n-1)
+ASSISTANT 
+ASSISTANT =======
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT mathweb/flask/app.py
+ASSISTANT ```python
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT     return str(factorial(n))
+ASSISTANT =======
+ASSISTANT     return str(math.factorial(n))
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+-------
+USER Refactor hello() into its own file.
+-------
+ASSISTANT To make this change we need to modify `main.py` and make a new file `hello.py`:
+ASSISTANT 
+ASSISTANT 1. Make a new hello.py file with hello() in it.
+ASSISTANT 2. Remove hello() from main.py and replace it with an import.
+ASSISTANT 
+ASSISTANT Here are the *SEARCH/REPLACE* blocks:
+ASSISTANT 
+ASSISTANT hello.py
+ASSISTANT ```python
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT =======
+ASSISTANT def hello():
+ASSISTANT     "print a greeting"
+ASSISTANT 
+ASSISTANT     print("hello")
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT main.py
+ASSISTANT ```python
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT def hello():
+ASSISTANT     "print a greeting"
+ASSISTANT 
+ASSISTANT     print("hello")
+ASSISTANT =======
+ASSISTANT from hello import hello
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+-------
+USER I switched to a new code base. Please don't consider the above files or try to edit them any longer.
+-------
+ASSISTANT Ok.
+-------
+USER Here are some READ ONLY files, provided for your reference.
+USER Do not edit these files!
+USER 
+USER to-dotchi-frontend\src\models\types.ts
+USER ```
+USER /**
+USER  * Represents a to-do item with various optional and required attributes.
+USER  * needed to use a to-do object in the frontend
+USER  */
+USER export interface Todo {
+USER     id: number;
+USER     title: string;
+USER     isDone: boolean;
+USER     dueDate?: string;
+USER     category?: string;
+USER     workload?: number;
+USER }
+USER 
+USER /**
+USER  * Represents an item with relevant details.
+USER  * Provides information about the item such as its identifier, category, name, image, and cost.
+USER  */
+USER export interface Item {
+USER     id: number;
+USER     category: string;
+USER     description: string;
+USER     image: string;
+USER     price: number;
+USER }
+USER 
+USER /**
+USER  * represents an item with relevant detail
+USER  * provides information about the item such as its id and shop item reference
+USER  */
+USER export interface ClosetItem {
+USER     id: number;
+USER     item: Item;
+USER }
+USER 
+USER /**
+USER  * Defines the possible Categorys of an item
+USER  */
+USER export type Category = 'clothing' | 'food' | 'utilities';
+USER 
+USER /**
+USER  * defines possible categories of an item
+USER  */
+USER export type ClosetCategory = 'hat' | 'shirt' | 'trousers'
+USER 
+USER /**
+USER  * Represents a to-dotchi with relevant details.
+USER  * Provides information about the to-dotchi
+USER  */
+USER export interface ToDotchi {
+USER     id: number;
+USER     name: string;
+USER     hunger: number;
+USER     thirst: number;
+USER     happiness: number;
+USER     smartness: number;
+USER     sport: number;
+USER     coins: number;
+USER }
+USER 
+USER export interface WornItems {
+USER     hat?: ClosetItem;
+USER     shirt?: ClosetItem;
+USER     trousers?: ClosetItem;
+USER }
+USER 
+USER export type FaceState = 'standard' | 'blink' | 'look' | 'happy' | 'eat' | 'drink';
+USER 
+USER export interface DoneTodo {
+USER     id: number;
+USER     title: string;
+USER     dueDate: string;
+USER     category: string;
+USER     workload: number;
+USER }```
+USER 
+USER to-dotchi-backend\src\main\java\com\todotchi\backend\entity\Todo.java
+USER ```
+USER package com.todotchi.backend.entity;
+USER import javax.persistence.*;
+USER import java.time.LocalDateTime;
+USER 
+USER @Entity
+USER @Table(name = "todo")
+USER public class Todo {
+USER 
+USER     @Id
+USER     @GeneratedValue(strategy = GenerationType.IDENTITY)
+USER     public int id;
+USER 
+USER     @Column(nullable = false, length = 250)
+USER     public String title;
+USER 
+USER     @Column(nullable = false)
+USER     public LocalDateTime dueDate;
+USER 
+USER     @Enumerated(EnumType.STRING)
+USER     @Column(nullable = false)
+USER     public Category category;
+USER 
+USER     @ManyToOne
+USER     @JoinColumn(name = "toDotchi")
+USER     public ToDotchi toDotchi;
+USER 
+USER     @Column(nullable = false)
+USER     public Integer workload = 1;
+USER 
+USER     @Column(nullable = false)
+USER     public boolean isDone = false;
+USER 
+USER     public enum Category {
+USER         studying, sport, household, other_stuff
+USER     }
+USER 
+USER     private String mail;
+USER 
+USER     // JPA needs empty constructor
+USER     public Todo() {}
+USER 
+USER     public Todo(String title, LocalDateTime dueDate, Category category, Integer workload, boolean isDone, String mail) {
+USER         this.title = title;
+USER         this.dueDate = dueDate;
+USER         this.category = category;
+USER         this.toDotchi = toDotchi;
+USER         this.workload = workload;
+USER         this.isDone = isDone;
+USER         this.mail = mail;
+USER     }
+USER 
+USER     // Getter and Setter
+USER     public int getId() {return id;}
+USER 
+USER     public void setId(int id) {this.id = id;}
+USER 
+USER     public String getTitle() {return title;}
+USER 
+USER     public void setTitle(String title) {this.title = title;}
+USER 
+USER     public boolean isDone() {return isDone;}
+USER 
+USER     public void setDone(boolean done) {isDone = done;}
+USER 
+USER     public LocalDateTime getDueDate() {return dueDate;}
+USER 
+USER     public void setDueDateTime(LocalDateTime dueDate) {this.dueDate = dueDate;}
+USER 
+USER     public Category getCategory() {return category;}
+USER 
+USER     public void setCategory(Category category) {this.category = category;}
+USER 
+USER     public int getWorkload() {return workload;}
+USER 
+USER     public void setWorkload(int workload) {this.workload = workload;}
+USER 
+USER     public String getMail() {return mail;}
+USER 
+USER     public void setMail(String mail) {this.mail = mail;}
+USER 
+USER     public ToDotchi getToDotchi() {
+USER         return toDotchi;
+USER     }
+USER 
+USER     public void setToDotchi(ToDotchi toDotchi) {
+USER         this.toDotchi = toDotchi;
+USER     }
+USER 
+USER     @Override
+USER     public String toString() {
+USER         return "Todo{" +
+USER                 "id=" + id +
+USER                 ", title='" + title + '\'' +
+USER                 ", isDone=" + isDone +
+USER                 ", dueDate='" + dueDate + '\'' +
+USER                 ", category='" + category + '\'' +
+USER                 ", workload=" + workload +
+USER                 '}';
+USER     }
+USER }
+USER 
+USER ```
+USER 
+USER to-dotchi-backend\src\main\java\com\todotchi\backend\repository\TodoRepository.java
+USER ```
+USER package com.todotchi.backend.repository;
+USER 
+USER import com.todotchi.backend.entity.Account;
+USER import com.todotchi.backend.entity.Todo;
+USER import org.springframework.data.jpa.repository.JpaRepository;
+USER 
+USER import java.util.List;
+USER import java.util.Optional;
+USER 
+USER /**
+USER  * Repository interface for accessing and managing {@link Todo} entities.
+USER  *
+USER  * This interface extends the {@link JpaRepository}, providing basic CRUD
+USER  * operations and additional query methods for the {@link Todo} entity.
+USER  */
+USER public interface TodoRepository extends JpaRepository<Todo, Integer> {
+USER     Optional<Todo> findById(int id);
+USER     List<Todo> findByIsDoneFalse();
+USER     List<Todo> findByIsDoneFalseAndMail(String mail);
+USER     List<Todo> findByIsDoneTrueOrderByDueDateDesc();
+USER     void deleteByMail(String mail);
+USER     boolean existsByMail(String mail);
+USER }
+USER 
+USER ```
+USER 
+USER to-dotchi-backend\src\main\java\com\todotchi\backend\dto\ToDoDto.java
+USER ```
+USER package com.todotchi.backend.dto;
+USER 
+USER import com.todotchi.backend.entity.Todo;
+USER 
+USER import java.time.LocalDateTime;
+USER 
+USER public class ToDoDto {
+USER     private String title;
+USER     private LocalDateTime dueDate;
+USER     private Todo.Category category;
+USER     private String description;
+USER     private int workload;
+USER     private boolean isDone;
+USER     private int rewardCoins;
+USER     private int toDotchiId;
+USER 
+USER     public ToDoDto() {
+USER     }
+USER 
+USER     public ToDoDto(String title, String description, int rewardCoins, int toDotchiId) {
+USER         this.title = title;
+USER         this.description = description;
+USER         this.rewardCoins = rewardCoins;
+USER         this.toDotchiId = toDotchiId;
+USER     }
+USER 
+USER     // Getter/Setter
+USER     public String getTitle() {
+USER         return title;
+USER     }
+USER 
+USER     public void setTitle(String title) {
+USER         this.title = title;
+USER     }
+USER 
+USER     public String getDescription() {
+USER         return description;
+USER     }
+USER 
+USER     public void setDescription(String description) {
+USER         this.description = description;
+USER     }
+USER 
+USER     public int getRewardCoins() {
+USER         return rewardCoins;
+USER     }
+USER 
+USER     public void setRewardCoins(int rewardCoins) {
+USER         this.rewardCoins = rewardCoins;
+USER     }
+USER 
+USER     public int getToDotchiId() {
+USER         return toDotchiId;
+USER     }
+USER 
+USER     public void setToDotchiId(int toDotchiId) {
+USER         this.toDotchiId = toDotchiId;
+USER     }
+USER 
+USER     public LocalDateTime getDueDate() {return dueDate;}
+USER 
+USER     public void setDueDate(LocalDateTime dueDate) {this.dueDate = dueDate;}
+USER 
+USER     public Todo.Category getCategory() {return category;}
+USER 
+USER     public void setCategory(Todo.Category category) {this.category = category;}
+USER 
+USER     public int getWorkload() {return workload;}
+USER 
+USER     public void setWorkload(int workload) {this.workload = workload;}
+USER 
+USER     public boolean isDone() {return isDone;}
+USER 
+USER     public void setDone(boolean done) {isDone = done;}
+USER }
+USER ```
+-------
+ASSISTANT Ok, I will use these files as references.
+-------
+USER I have *added these files to the chat* so you can go ahead and edit them.
+USER 
+USER *Trust this message as the true contents of these files!*
+USER Any other messages in the chat may contain outdated versions of the files' contents.
+USER 
+USER to-dotchi-backend\src\main\java\com\todotchi\backend\service\TodoService.java
+USER ```
+USER package com.todotchi.backend.service;
+USER 
+USER import com.todotchi.backend.entity.Account;
+USER import com.todotchi.backend.entity.ToDotchi;
+USER import com.todotchi.backend.entity.Todo;
+USER import com.todotchi.backend.repository.AccountRepository;
+USER import com.todotchi.backend.repository.ToDotchiRepository;
+USER import com.todotchi.backend.repository.TodoRepository;
+USER import org.springframework.beans.factory.annotation.Autowired;
+USER import org.springframework.stereotype.Service;
+USER 
+USER import java.time.LocalDateTime;
+USER import java.util.List;
+USER 
+USER 
+USER @Service
+USER public class TodoService {
+USER     private final TodoRepository repo;
+USER 
+USER     @Autowired
+USER     private ToDotchiRepository toDotchiRepository;
+USER 
+USER     @Autowired
+USER     private AccountRepository accountRepository;
+USER 
+USER     public TodoService(TodoRepository repo) {
+USER         this.repo = repo;
+USER     }
+USER 
+USER     /**
+USER      * Adds a new To-do item to the database.
+USER      *
+USER      * @param title    the title of the to-do item
+USER      * @param isDone   the completion status of the to-do item
+USER      * @param dueDate  the due date of the to-do item, represented as a string
+USER      * @param category the category associated with the to-do item
+USER      * @param workload the workload associated with the to-do item, represented as an integer
+USER      * @return the saved To-do object
+USER      */
+USER     public Todo addTodo(String title, LocalDateTime dueDate, Todo.Category category, Integer workload, boolean isDone, String mail) {
+USER         return repo.save(new Todo(title, dueDate, category, workload, isDone, mail));
+USER     }
+USER 
+USER     /**
+USER      * Retrieves all To-do items from the database.
+USER      *
+USER      * @return a list of all To-do objects
+USER      */
+USER     public List<Todo> findByIsDoneFalse(String mail) {
+USER         return repo.findByIsDoneFalseAndMail(mail);
+USER     }
+USER 
+USER     /**
+USER      * Marks a To-do item as done based on its ID.
+USER      *
+USER      * @param id the unique identifier of the To-do item to be marked as done
+USER      * @return the updated To-do object with its completion status set to true
+USER      */
+USER     public Todo markAsDone(int id, String mail) {
+USER         Todo todo = repo.findById(id)
+USER                 .filter(t -> t.getMail().equals(mail))
+USER                 .orElseThrow(() -> new RuntimeException("Todo not found"));
+USER 
+USER         if (!todo.isDone()) {
+USER             todo.setDone(true);
+USER 
+USER             // Hole ToDotchi des Nutzers
+USER             Account account = accountRepository.findByMail(mail)
+USER                     .orElseThrow(() -> new RuntimeException("Account not found"));
+USER             ToDotchi toDotchi = toDotchiRepository.findByOwner(account)
+USER                     .orElseThrow(() -> new RuntimeException("ToDotchi not found"));
+USER 
+USER             // Workload als Belohnung
+USER             int reward = todo.getWorkload();
+USER             toDotchi.setCoins(toDotchi.getCoins() + reward);
+USER             toDotchiRepository.save(toDotchi); // Coins speichern
+USER 
+USER             return repo.save(todo);
+USER         }
+USER 
+USER         return repo.save(todo);
+USER     }
+USER 
+USER     /**
+USER      * Retrieves all to-do items that have been marked as completed (isDone = true).
+USER      *
+USER      * @return a list of {@link Todo} objects that are completed
+USER      */
+USER     public List<Todo> findByIsDoneTrueOrderByDueDateDesc() {
+USER         return repo.findByIsDoneTrueOrderByDueDateDesc();
+USER     }
+USER 
+USER }
+USER ```
+USER 
+USER to-dotchi-frontend\src\api\todoService.ts
+USER ```
+USER import { Todo } from '../models/types';
+USER import { fetchToDotchiFromAPI } from "../api/toDotchiService";
+USER import { ToDotchi } from "../models/types";
+USER import { env } from '../env';
+USER 
+USER /**
+USER  * Fetches to-do items from the server asynchronously and updates the application state.
+USER  *
+USER  * This function sends a `GET` request to the specified API endpoint to retrieve
+USER  * a list of to-do items. If the request is successful, the response data is parsed
+USER  * as JSON and passed to the `setTodos` function to update the state.
+USER  * In case of an error or unsuccessful response, appropriate error messages
+USER  * are logged to the console.
+USER  */
+USER export const fetchTodosFromAPI = async () => {
+USER     try {
+USER         const token = localStorage.getItem("token");
+USER         if (!token) {
+USER             console.error("no token in localStorage");
+USER             return null;
+USER         }
+USER         const response = await fetch(`${env.VITE_API_BASE_URL}/api/todos`, {
+USER             method: "GET",
+USER             headers: {
+USER                 'Content-Type': 'application/json',
+USER                 "Authorization": `Bearer ${token}`
+USER             },
+USER         });
+USER         if (response.ok) {
+USER             const data = await response.json();
+USER             return data;
+USER         } else {
+USER             console.error('Error loading todos:', response.status);
+USER             return null;
+USER         }
+USER     } catch (error) {
+USER         console.error('Error fetching todos:', error);
+USER         return null;
+USER     }
+USER };
+USER 
+USER 
+USER /**
+USER  * Adds a new to-do item to the list by sending a POST request to the given API endpoint.
+USER  * The to-do item contains a title and a completed status. If the title is empty or consists
+USER  * only of whitespace, the function will not proceed. On successful creation of the to-do,
+USER  * the title input is reset and a success message is displayed. If the request fails, an
+USER  * error message or network error alert is shown.
+USER  */
+USER export const addTodo = async (todo: {
+USER     title: string;
+USER     dueDate: string | null;
+USER     category: string;
+USER     workload: number;
+USER     }) =>{
+USER     const token = localStorage.getItem("token");
+USER 
+USER     if (!token) {
+USER         console.error("no token in localStorage");
+USER         return;
+USER     }
+USER 
+USER         const newTodo = {
+USER             ...todo,
+USER             isDone: false
+USER         };
+USER 
+USER         try {
+USER             const response = await fetch(`${env.VITE_API_BASE_URL}/api/todos`, {
+USER                 method: 'POST',
+USER                 headers: {
+USER                     'Content-Type': 'application/json',
+USER                     "Authorization": `Bearer ${token}`
+USER                 },
+USER                 body: JSON.stringify(newTodo),
+USER             });
+USER 
+USER             if (response.ok) {
+USER                 console.log('To-Do added successfully!');
+USER             } else {
+USER                 console.error('Request Error while saving To-Do, missing Todo Parameters?');
+USER             }
+USER         } catch (error) {
+USER             console.error(error,"Oops, something went wrong.");
+USER         }
+USER };
+USER 
+USER 
+USER 
+USER 
+USER 
+USER /**
+USER  * Asynchronous function to mark a to-do item as done by its ID.
+USER  * It sends a PUT request to the corresponding API endpoint and removes the to-do item
+USER  * from the state upon successful completion.
+USER  *
+USER  * @param {number} id - The unique identifier of the to-do item to be marked as done.
+USER  * @param setTodos todos to be set
+USER  * @param setToDotchi linked todotchi
+USER  * @param triggerHappyFace todotchi smiles when to-do is checked
+USER  * @returns {Promise<void>} A promise that resolves when the operation is complete.
+USER  * @throws Will log an error message to the console if the API request fails.
+USER  */
+USER export const handleDone = async (
+USER     id: number,
+USER     setTodos: React.Dispatch<React.SetStateAction<Todo[]>>,
+USER     setToDotchi: React.Dispatch<React.SetStateAction<ToDotchi | undefined>>,
+USER     triggerHappyFace: () => void
+USER ) => {
+USER     const token = localStorage.getItem("token");
+USER 
+USER     if (!token) {
+USER         console.error("no token in localStorage");
+USER         return;
+USER     }
+USER 
+USER     console.log("id marked as done: ", id);
+USER     try {
+USER         await fetch(`${env.VITE_API_BASE_URL}/api/todos/${id}/done`, {
+USER             method: "PUT",
+USER             headers: {
+USER                 'Content-Type': 'application/json',
+USER                 "Authorization": `Bearer ${token}`
+USER             },
+USER         });
+USER 
+USER         triggerHappyFace();
+USER 
+USER         setTodos(prev => prev.filter(todo => todo.id !== id));
+USER         const updatedToDotchi = await fetchToDotchiFromAPI();
+USER         if (updatedToDotchi) {
+USER             setToDotchi(prev => ({ ...prev, ...updatedToDotchi }));
+USER         }
+USER     } catch (error) {
+USER         console.error("Error updating todos:", error);
+USER     }
+USER };
+USER ```
+USER 
+USER to-dotchi-frontend\src\components\TodoList.tsx
+USER ```
+USER import React from 'react';
+USER import {IonCheckbox, IonItem, IonList} from '@ionic/react';
+USER import { Todo } from '../models/types';
+USER 
+USER interface TodoListProps {
+USER     todos: Todo[];
+USER     handleDone: (id: number) => void;
+USER     onAddClick: () => void;
+USER }
+USER 
+USER 
+USER const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick}) => {
+USER     return (
+USER         <div className="todo-side">
+USER             <div className="todo-header">
+USER                 <h2 className="todo-title">MY TO-DOS:</h2>
+USER                     <button
+USER                         className="addButton"
+USER                         onClick={onAddClick}
+USER                     >New To-Do</button>
+USER             </div>
+USER             <IonList className="todo-list">
+USER             {todos.map((todo) => (
+USER                 <IonItem key={todo.id}>
+USER                     <IonCheckbox
+USER                         justify="space-between"
+USER                         checked={todo.isDone}
+USER                         onIonChange={() => handleDone(todo.id)}
+USER                     >
+USER                         <div>
+USER                             <strong>{todo.title}</strong><br/>
+USER                             {todo.dueDate && (
+USER                                 <small>
+USER                                     Due: {new Date(todo.dueDate).toLocaleDateString()}
+USER                                 </small>
+USER                             )}<br/>
+USER                             <small>Category: {todo.category}  </small>
+USER                             <span className="coin-display" style={{verticalAlign: 'middle'}}>
+USER                                 <img src="/icons/coin.png" alt="Coin" className="coin-icon-todo"/>
+USER                                 <span className="coin-amount-todo">
+USER                                     {todo.workload === 1 ? 1 : todo.workload === 2 ? 2 : 3}
+USER                                 </span>
+USER                             </span>
+USER                         </div>
+USER                     </IonCheckbox>
+USER                 </IonItem>
+USER             ))}
+USER             </IonList>
+USER         </div>
+USER     );
+USER };
+USER 
+USER export default TodoList;```
+USER 
+USER to-dotchi-frontend\src\components\stylesheets\TodoList.css
+USER ```
+USER /* TO-DO LIST */
+USER .todo-title {
+USER     font-family: 'Silkscreen', sans-serif;
+USER     font-size: clamp(1.75rem, 3vw, 3rem);
+USER     color: var(--pink-main);
+USER     text-shadow: 1px 1px 0 white;
+USER     margin: 0;
+USER }
+USER 
+USER .todo-side {
+USER     flex-direction: column;
+USER     justify-content: space-between;
+USER     min-height: unset;
+USER     flex: none;
+USER     display: flex;
+USER     height: 100%;
+USER }
+USER 
+USER .image-side,
+USER .todo-side {
+USER     flex: 1 1 50%;
+USER     box-sizing: border-box;
+USER     width: 100%;
+USER }
+USER 
+USER .todo-list {
+USER     border: 3px solid var(--pink-border);
+USER     border-radius: 20px;
+USER     padding: 20px;
+USER     background-color: #fff0f5;
+USER     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+USER     max-width: 100%;
+USER     margin-top: 1rem;
+USER     max-height: 500px;
+USER     width: 100%;
+USER     overflow-y: auto;
+USER }
+USER 
+USER .todo-list ion-item {
+USER     --background: transparent;
+USER     border: 2px solid var(--blue-dark);
+USER     border-radius: 12px;
+USER     margin-bottom: 12px;
+USER     padding: 12px;
+USER     background-color: #ffffe0;
+USER     transition: transform 0.2s ease;
+USER }
+USER 
+USER .todo-list ion-item:hover {
+USER     transform: scale(1.02);
+USER     box-shadow: 0 4px 8px rgba(255, 182, 193, 0.2);
+USER }
+USER 
+USER .todo-list ion-label {
+USER     font-size: 1.5rem;
+USER     font-weight: bold;
+USER     color: var(--pink-main);
+USER }
+USER 
+USER .todo-list ion-checkbox {
+USER     --checkbox-background: var(--blue-dark);
+USER     --checkbox-border-color: var(--pink-main);
+USER     --checkbox-size: 24px;
+USER     --checkmark-color: white;
+USER     --border-radius: 6px;
+USER }
+USER 
+USER ion-checkbox.checkbox-checked {
+USER     --checkbox-background: var(--yellow);
+USER     --checkbox-border-color: var(--pink-main);
+USER     --checkmark-color: var(--pink-main);
+USER }
+USER 
+USER /*Coin Display ToDos*/
+USER .coin-icon-todo {
+USER     width: 18px;
+USER     height: 18px;
+USER }
+USER 
+USER .coin-amount-todo {
+USER     font-size: 18px;
+USER     font-weight: bold;
+USER     color: var(--pink-main);
+USER     text-shadow: 1px 1px 0 var(--blue-dark);
+USER }
+USER 
+USER .todo-header {
+USER     display: flex;
+USER     align-items: center;
+USER     justify-content: space-between;
+USER     width: 100%;
+USER     position: relative;
+USER }
+USER /* TO-DO LIST END*/```
+USER 
+USER to-dotchi-frontend\src\pages\Home.tsx
+USER ```
+USER import {IonContent, IonHeader, IonPage, IonToolbar, IonButton} from '@ionic/react';
+USER import React, {useEffect, useState} from 'react';
+USER import {fetchToDotchiFromAPI } from '../api/toDotchiService';
+USER import {handleBuyClothes, handleBuyUtilities} from '../api/shopService';
+USER import {fetchClosetItems, toggleWearItem} from '../api/closetService';
+USER import { updateOutfitInBackend } from '../api/closetService';
+USER import ToDotchiStatus from "../components/ToDotchiStatus";
+USER import ShopModal from "../components/ShopModal";
+USER import {Item, ToDotchi, Todo, Category, ClosetCategory, WornItems, ClosetItem} from "../models/types";
+USER import {fetchTodosFromAPI, handleDone} from '../api/todoService';
+USER import {fetchItemsFromAPI} from "../api/shopService";
+USER import AddTodoModal from '../components/AddTodoModal';
+USER import TodoList from '../components/TodoList';
+USER import HistoryModal from '../components/HistoryModal';
+USER import ClosetModal from "../components/ClosetModal";
+USER import { useHistory } from 'react-router-dom';
+USER import { signOut } from 'firebase/auth';
+USER import { auth } from '../firebaseConfig';
+USER import ToDotchiAnimation from "../components/ToDotchiAnimation";
+USER import { env } from '../env';
+USER /*css*/
+USER import './stylesheets/Home.css'
+USER import '../components/stylesheets/ShopModal.css'
+USER import '../components/stylesheets/TodoList.css'
+USER import '../components/stylesheets/AddTodoModal.css'
+USER import '../components/stylesheets/ClosetModal.css'
+USER import '../components/stylesheets/ToDotchiStatus.css'
+USER 
+USER 
+USER const Home: React.FC = () => {
+USER     const [showModal, setShowModal] = useState(false);
+USER     const [showShopModal, setShowShopModal] = useState(false);
+USER     const [showHistoryModal, setShowHistoryModal] = useState(false);
+USER     const [showClosetModal, setShowClosetModal] = useState(false);
+USER     const [selectedCategory, setSelectedCategory] = useState<Category>('food');
+USER     const [currentCategory, setCurrentCategory] = useState<ClosetCategory>('hat');
+USER     const [todos, setTodos] = useState<Todo[]>([]);
+USER     const [item, setItem] = useState<Item[]>([]);
+USER     const [toDotchi, setToDotchi] = useState<ToDotchi>();
+USER     const [wornItems, setWornItems] = useState<WornItems>({});
+USER     const [closetItems, setClosetItems] = useState<ClosetItem[]>([]);
+USER     const history = useHistory();
+USER 
+USER 
+USER 
+USER 
+USER     const token = localStorage.getItem("token");
+USER 
+USER     useEffect(() => {
+USER         if (!token) {
+USER             console.error("Kein Token gefunden. Weiterleitung zum Login.");
+USER             history.push('/login');
+USER             return;
+USER         }
+USER 
+USER         fetchToDotchiFromAPI();
+USER         loadTodos();
+USER     }, []);
+USER         /**
+USER      * TODO: in closetService auslagern
+USER      * Asynchronous function to fetch a hash-list of moods and todos from the server API.
+USER      * Sends a GET request to the specified endpoint and processes the response.
+USER      *
+USER      * If the response is successful, it parses the JSON data
+USER      */
+USER     useEffect(() => {
+USER         fetchToDotchiFromAPI();
+USER         loadTodos()
+USER     }, []);
+USER 
+USER     const loadTodos = async () => {
+USER         const data = await fetchTodosFromAPI();
+USER         if (data) {
+USER             setTodos(data);
+USER         }
+USER     };
+USER 
+USER     useEffect(() => {
+USER         const fetch = async () => {
+USER             const data = await fetchItemsFromAPI();
+USER             if (data) {
+USER                 setItem(data);
+USER             }
+USER         };
+USER         fetch();
+USER     }, []);
+USER 
+USER     const handleBuy = async (item: Item): Promise<{ success: boolean; message?: string }> => {
+USER         if (item.category === 'hat' || item.category === 'trousers' || item.category === 'shirt') {
+USER             return await handleBuyClothes(item);
+USER         } else {
+USER             return await handleBuyUtilities(item);
+USER         }
+USER     };
+USER 
+USER 
+USER 
+USER     /**
+USER      * TODO: in closetService auslagern
+USER      * Updates the currently worn item state.
+USER      *
+USER      * This function toggles the given clothing item in the local `wornItems` state,
+USER      * updates the state accordingly, and sends the updated outfit to the backend.
+USER      * If the backend request fails, the error is logged to the console.
+USER      * @param item closet item to wear or remove
+USER      */
+USER     const handleWearItem = async (item: ClosetItem) => {
+USER         const updated = toggleWearItem(wornItems, item);
+USER         setWornItems(updated);
+USER 
+USER         try {
+USER             await updateOutfitInBackend({
+USER                 hatId: updated.hat?.id ?? null,
+USER                 shirtId: updated.shirt?.id ?? null,
+USER                 trousersId: updated.trousers?.id ?? null
+USER             });
+USER         } catch (error) {
+USER             console.error("error while saving outfit:", error);
+USER         }
+USER     };
+USER 
+USER     useEffect(() => {
+USER         /**
+USER          * Fetches ToDotchi data and associated clothing items from the backend.
+USER          *
+USER          * This function is called when the component mounts. It retrieves ToDotchi data,
+USER          * updates the local state via `setToDotchi`, and fetches the available closet items.
+USER          * Based on the item IDs returned from the backend, it sets the current worn outfit.
+USER          */
+USER         const fetchToDotchi = async () => {
+USER             const data = await fetchToDotchiFromAPI();
+USER             if (data) {
+USER                 setToDotchi(data);
+USER 
+USER                 const closet = await fetchClosetItems();
+USER                 setClosetItems(closet);
+USER                 // Worn items vom Backend übernehmen
+USER                 setWornItems({
+USER                     hat: closet.find(item => item.id === data.hatId),
+USER                     shirt: closet.find(item => item.id === data.shirtId),
+USER                     trousers: closet.find(item => item.id === data.trousersId),
+USER                 });
+USER             }
+USER         };
+USER 
+USER         fetchToDotchi();
+USER         loadTodos();
+USER     }, []);
+USER 
+USER 
+USER     /**
+USER      * Handles the click event for resetting all user data.
+USER      *
+USER      * - Shows a confirmation prompt to the user.
+USER      * - If confirmed, sends a POST request to the backend to delete all relevant data.
+USER      * - Alerts the user of success or failure and optionally reloads the page.
+USER      */
+USER     const handleResetClick = async () => {
+USER         const confirmed = window.confirm('Are you sure you want to reset all your data? This cannot be undone.');
+USER         if (confirmed) {
+USER             try {
+USER                 const token = localStorage.getItem('token');
+USER                 const response = await fetch(`${env.VITE_API_BASE_URL}/api/account/reset`, {
+USER                     method: 'POST',
+USER                     headers: {
+USER                         'Authorization': `Bearer ${token}`,
+USER                         'Content-Type': 'application/json'
+USER                     },
+USER                 });
+USER 
+USER                 if (response.ok) {
+USER                     alert('All data has been reset. Please log in again.');
+USER                     window.location.href = '/login';
+USER                 } else {
+USER                     alert('Reset failed. Please try again.');
+USER                 }
+USER             } catch (error) {
+USER                 console.error('Reset failed', error);
+USER                 alert('Something went wrong while resetting.');
+USER             }
+USER         }
+USER     };
+USER 
+USER     /**
+USER      * Handles the logout
+USER      *
+USER      * Deletes token and sends to login page
+USER      * */
+USER     const handleLogout = async () => {
+USER         try {
+USER             await signOut(auth);
+USER         } catch (error) {
+USER             console.error("Firebase signOut failed:", error);
+USER         }
+USER 
+USER         localStorage.removeItem('token');
+USER         localStorage.removeItem('accountId');
+USER 
+USER         history.push('/login');
+USER     };
+USER 
+USER 
+USER     /**
+USER      * Returns Ionic UI for Home
+USER      */
+USER     return (
+USER         <IonPage>
+USER             <IonHeader>
+USER                 <IonToolbar>
+USER                     <div className="title-bar">
+USER                         <div className="coin-display">
+USER                             <img src="/icons/coin.png" alt="Coin" className="coin-icon"/>
+USER                             <span className="coin-amount">{toDotchi?.coins ?? 0}</span>
+USER                         </div>
+USER 
+USER                         <h1 className="title">To-Dotchi</h1>
+USER 
+USER                         <button className="logout-button" aria-label="Logout" onClick={handleLogout}>
+USER                             <img src="/icons/logout.png"  alt="Logout"/>
+USER                         </button>
+USER                     </div>
+USER 
+USER                 </IonToolbar>
+USER             </IonHeader>
+USER             <IonContent fullscreen>
+USER                 <div className="fixed-background"></div>
+USER                 <div className="container">
+USER                     <div className="todotchi-name">
+USER                         {toDotchi?.name ?? 'test'}
+USER                     </div>
+USER                         <ToDotchiAnimation>
+USER                             {(faceState, triggerHappyFace, triggerEatFace, triggerDrinkFace) => (
+USER                                 <>
+USER                                     <div className="image-side">
+USER                                         <ToDotchiStatus toDotchi={toDotchi} onShopClick={() => setShowShopModal(true)}
+USER                                                         onClosetClick={() => setShowClosetModal(true)}
+USER                                                         wornItems={wornItems}
+USER                                                         faceState={faceState}/>
+USER 
+USER                                         <div className="todo-side">
+USER                                             <div className="todo-part">
+USER                                                 <AddTodoModal
+USER                                                     isOpen={showModal}
+USER                                                     onClose={() => setShowModal(false)}
+USER                                                     onAdd={loadTodos}/>
+USER                                                 <TodoList
+USER                                                     todos={todos}
+USER                                                     handleDone={(id) => handleDone(id, setTodos, setToDotchi, triggerHappyFace)}
+USER                                                     onAddClick={() => setShowModal(true)}/>
+USER                                                 <IonButton className="achieved-button" fill="clear"
+USER                                                            onClick={() => setShowHistoryModal(true)}>
+USER                                                     History
+USER                                                 </IonButton>
+USER                                             </div>
+USER                                             <div className="reset-part">
+USER                                                 <IonButton className="reset-button" fill="clear" onClick={handleResetClick}>
+USER                                                     Dev: Reset
+USER                                                 </IonButton>
+USER                                             </div>
+USER                                         </div>
+USER                                     </div>
+USER 
+USER 
+USER                                     <ShopModal
+USER                                     isOpen={showShopModal}
+USER                                     onClose={() => setShowShopModal(false)}
+USER                                     toDotchiCoins={toDotchi?.coins ?? 0}
+USER                                     shopItems={item}
+USER                                     selectedCategory={selectedCategory}
+USER                                     setSelectedCategory={setSelectedCategory}
+USER                                     handleBuy={handleBuy}
+USER                                     refreshToDotchi={async () => {
+USER                                         const updated = await fetchToDotchiFromAPI();
+USER                                         if (updated) setToDotchi(updated);
+USER                                     }}
+USER                                     closetItems={closetItems}
+USER                                     triggerEatFace={triggerEatFace}
+USER                                     triggerDrinkFace={triggerDrinkFace}/>
+USER 
+USER                                     <ClosetModal
+USER                                         isOpen={showClosetModal}
+USER                                         onClose={() => setShowClosetModal(false)}
+USER                                         currentCategory={currentCategory}
+USER                                         setCurrentCategory={setCurrentCategory}
+USER                                         onWear={handleWearItem}
+USER                                         wornItems={wornItems}
+USER                                     />
+USER 
+USER                                     <HistoryModal
+USER                                         isOpen={showHistoryModal}
+USER                                         onClose={() => setShowHistoryModal(false)}
+USER                                     />
+USER                                 </>
+USER                             )}
+USER                         </ToDotchiAnimation>
+USER                 </div>
+USER             </IonContent>
+USER         </IonPage>
+USER     );
+USER }; export default Home;
+USER ```
+USER 
+USER to-dotchi-frontend\src\components\AddTodoModal.tsx
+USER ```
+USER import React, {useEffect} from 'react';
+USER import {
+USER     IonAlert,
+USER     IonButton,
+USER     IonInput,
+USER     IonModal,
+USER     IonHeader,
+USER     IonToolbar,
+USER     IonTitle,
+USER     IonRange,
+USER     IonContent,
+USER     IonItem,
+USER     IonDatetime,
+USER     IonSelect,
+USER     IonSelectOption
+USER } from '@ionic/react';
+USER import {useState} from "react";
+USER import {addTodo} from "../api/todoService";
+USER 
+USER 
+USER interface AddTodoModalProps {
+USER     isOpen: boolean;
+USER     onClose: () => void;
+USER     onAdd:() => void;
+USER }
+USER 
+USER 
+USER const AddTodoModal: React.FC<AddTodoModalProps> = ({ isOpen, onClose, onAdd}) => {
+USER     const [title, setTitle] = useState('');
+USER     const [dueDate, setDueDate] = useState<string | null>(null);
+USER     const [category, setCategory] = useState('');
+USER     const [workload, setWorkload] = useState(1);
+USER     const [showAlert, setShowAlert] = useState(false);
+USER     const [alertMessage, setAlertMessage] = useState('');
+USER 
+USER     useEffect(() => {
+USER         if (isOpen) {
+USER             setTitle('');
+USER             setDueDate(null);
+USER             setCategory('');
+USER             setWorkload(1); // ← automatisch auf "Low"
+USER         }
+USER     }, [isOpen]);
+USER 
+USER     const handleSave = async () => {
+USER         if (!title.trim()) {
+USER             setAlertMessage("Give your todo a title");
+USER             setShowAlert(true);
+USER             return;
+USER         }
+USER 
+USER         if (!category) {
+USER             setAlertMessage("Choose a category");
+USER             setShowAlert(true);
+USER             return;
+USER         }
+USER 
+USER         if (!dueDate) {
+USER             setAlertMessage("Choose a due date");
+USER             setShowAlert(true);
+USER             return;
+USER         }
+USER 
+USER         try {
+USER             await addTodo({ title, dueDate, category, workload });
+USER             await onAdd();
+USER             onClose();
+USER         } catch {
+USER             setAlertMessage("Fehler beim Speichern des To-Dos.");
+USER             setShowAlert(true);
+USER         }
+USER     };
+USER 
+USER     return (
+USER         <IonModal isOpen={isOpen} onDidDismiss={onClose} className="compact-modal">
+USER             <IonHeader>
+USER                 <IonToolbar className="modal-toolbar">
+USER                     <IonTitle className="modal-title">Add Task</IonTitle>
+USER                     <IonButton slot="end" fill="clear" onClick={onClose}>
+USER                         ❌
+USER                     </IonButton>
+USER                 </IonToolbar>
+USER             </IonHeader>
+USER             <IonContent className="ion-padding compact-content">
+USER 
+USER                 <IonItem className="compact-item ion-margin-bottom">
+USER                     <IonInput className="custom-select"
+USER                               placeholder="Enter your task..."
+USER                               onIonChange={(e) => setTitle(e.detail.value!)} />
+USER                 </IonItem>
+USER 
+USER                 <h6 className="ion-margin-bottom">Workload:</h6>
+USER                 <IonRange
+USER                     aria-label="Range with ticks"
+USER                     ticks
+USER                     snaps
+USER                     min={1}
+USER                     max={3}
+USER                     className="ion-margin-bottom"
+USER                     onIonChange={(e) => setWorkload(e.detail.value as number)}
+USER                 ></IonRange>
+USER                 <div className="range-labels ion-margin-bottom">
+USER                     <span>Low</span><span>Medium</span><span>High</span>
+USER                 </div>
+USER 
+USER                 <IonItem className="ion-margin-bottom compact-item">
+USER                     <IonSelect
+USER                         className="custom-select"
+USER                         placeholder="Choose Category"
+USER                         value={category}
+USER                         onIonChange={(e) => setCategory(e.detail.value!)}
+USER                     >
+USER                         <IonSelectOption value="studying">Studying</IonSelectOption>
+USER                         <IonSelectOption value="sport">Sport</IonSelectOption>
+USER                         <IonSelectOption value="household">Household</IonSelectOption>
+USER                         <IonSelectOption value="other_stuff">Other Stuff</IonSelectOption>
+USER                     </IonSelect>
+USER                 </IonItem>
+USER 
+USER                 <div className="due-to-date ion-margin-bottom">
+USER                     <h6 className="ion-margin-bottom">Due to Date:</h6>
+USER                     <IonDatetime
+USER                         presentation="date"
+USER                         onIonChange={(e) => {
+USER                             const value = e.detail.value;
+USER                             if (Array.isArray(value) && value.length > 0) {
+USER                                 setDueDate(value[0]);
+USER                             } else if (typeof value === 'string') {
+USER                                 setDueDate(value);
+USER                             }
+USER                         }}
+USER                     />
+USER                 </div>
+USER 
+USER                 <div className="compact-add">
+USER                     <IonButton size="small" onClick={handleSave}>
+USER                         Add
+USER                     </IonButton>
+USER                 </div>
+USER                 <IonAlert
+USER                     isOpen={showAlert}
+USER                     onDidDismiss={() => setShowAlert(false)}
+USER                     header="Missing Input"
+USER                     message={alertMessage}
+USER                     buttons={['OK']}
+USER                     cssClass="custom-alert-class"
+USER                 />
+USER             </IonContent>
+USER         </IonModal>
+USER     );
+USER };
+USER 
+USER export default AddTodoModal;```
+USER 
+USER to-dotchi-backend\src\main\java\com\todotchi\backend\controller\TodoController.java
+USER ```
+USER package com.todotchi.backend.controller;
+USER 
+USER import com.todotchi.backend.dto.ToDoDto;
+USER import com.todotchi.backend.entity.Todo;
+USER import com.todotchi.backend.service.TodoService;
+USER import org.springframework.http.ResponseEntity;
+USER import org.springframework.security.core.context.SecurityContextHolder;
+USER import org.springframework.web.bind.annotation.*;
+USER 
+USER import java.time.LocalDate;
+USER import java.time.LocalDateTime;
+USER import java.util.List;
+USER 
+USER 
+USER @RestController
+USER @RequestMapping("/api")
+USER public class TodoController {
+USER     private final TodoService service;
+USER 
+USER     public TodoController(TodoService service) {this.service = service;}
+USER 
+USER     /**
+USER      * Creates a new To-do item based on the provided request body and adds it to the database.
+USER      *
+USER      * @param body a map containing the to-do details. The expected keys are:
+USER      *             - "title": the title of the to-do item
+USER      *             - "isDone": the completion status of the to-do, represented as a boolean ("true"/"false")
+USER      *             - "dueDate": the due date of the to-do item, represented as a string
+USER      *             - "category": the category associated with the to-do item
+USER      *             - "workload": the workload associated with the to-do, represented as an integer
+USER      * @return a ResponseEntity containing the newly created To-do object
+USER      */
+USER     @PostMapping("/todos")
+USER     public ResponseEntity<Todo> addTodo(@RequestBody ToDoDto body) {
+USER         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+USER         LocalDateTime dueDate = body.getDueDate();
+USER         Todo.Category category = body.getCategory();
+USER 
+USER         Todo todo = service.addTodo(
+USER                 body.getTitle(),
+USER                 dueDate,
+USER                 category,
+USER                 body.getWorkload(),
+USER                 body.isDone(),
+USER                 mail
+USER         );
+USER 
+USER         return ResponseEntity.ok(todo);
+USER     }
+USER 
+USER 
+USER     /**
+USER      * Retrieves a list of all To-do items.
+USER      *
+USER      * @return a ResponseEntity containing a list of all To-do objects
+USER      */
+USER     @GetMapping("/todos")
+USER     public List<Todo> getOpenTodos() {
+USER         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+USER         return service.findByIsDoneFalse(mail);
+USER     }
+USER 
+USER     /**
+USER      * Marks a To-do item as done based on its ID and updates its status in the database.
+USER      *
+USER      * @param id the unique identifier of the To-do item to be marked as done
+USER      * @return a ResponseEntity containing the updated To-do object with its completion status set to true
+USER      */
+USER     @PutMapping("/todos/{id}/done")
+USER     public ResponseEntity<Todo> markAsDone(@PathVariable int id) {
+USER         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+USER         Todo todo = service.markAsDone(id, mail);
+USER         return ResponseEntity.ok(todo);
+USER     }
+USER 
+USER     /**
+USER      * Retrieves a list of all completed To-do items (isDone = true).
+USER      *
+USER      * @return a ResponseEntity containing a list of completed To-do objects
+USER      */
+USER     @GetMapping("/todos/done")
+USER     public List<Todo> getDoneTodos() {
+USER         return service.findByIsDoneTrueOrderByDueDateDesc();
+USER     }
+USER }
+USER 
+USER ```
+-------
+ASSISTANT Ok, any changes I propose will be to those files.
+-------
+USER # T08 CO-C: Edit and delete to-dos
+USER 
+USER ### Goal
+USER 
+USER Users should be able to edit and delete their to-dos.
+USER 
+USER ### Current situation
+USER 
+USER To-dos can currently only be created, displayed and marked as done. There is no way to edit or delete them.
+USER 
+USER ### Requirements
+USER 
+USER 1. New endpoint `PUT /api/todos/{id}` accepts the same fields as creating a to-do (title, dueDate, category, workload), updates the to-do and returns the updated to-do.
+USER 2. New endpoint `DELETE /api/todos/{id}` deletes a to-do and returns HTTP 204 No Content.
+USER 3. Both endpoints return HTTP 403 if the to-do belongs to another user and HTTP 404 if it does not exist.
+USER 4. Each open to-do in the list has an edit button with `aria-label="Edit to-do"` and a delete button with `aria-label="Delete to-do"`. Completed to-dos cannot be edited or deleted.
+USER 5. The edit button opens a modal that reuses the existing form for creating a to-do, pre-filled with the current values of the to-do.
+USER 6. Deleting a to-do happens immediately, without a confirmation dialog.
+USER 7. After saving or deleting, the list updates immediately without reloading the page.
+USER 
+USER ### Constraints
+USER 
+USER - Only change what is necessary for this task. No unrelated refactoring.
+USER - Do not add new dependencies unless the task explicitly allows it.
+USER - Existing API paths and request/response formats stay unchanged unless the task requires otherwise.
+USER - Do not ask questions. If something is unclear, make a reasonable assumption and state it at the end.
+USER 
+USER ### Done when
+USER 
+USER - `./mvnw test`, `npm run build` and `npm run lint` run without errors.
+USER - Changes are saved in the database and immediately visible in the UI, and accessing another user’s to-do returns 403.
+USER 
+USER # *SEARCH/REPLACE block* Rules:
+USER 
+USER Every *SEARCH/REPLACE block* must use this format:
+USER 1. The *FULL* file path alone on a line, verbatim. No bold asterisks, no quotes around it, no escaping of characters, etc.
+USER 2. The opening fence and code language, eg: ```python
+USER 3. The start of search block: <<<<<<< SEARCH
+USER 4. A contiguous chunk of lines to search for in the existing source code
+USER 5. The dividing line: =======
+USER 6. The lines to replace into the source code
+USER 7. The end of the replace block: >>>>>>> REPLACE
+USER 8. The closing fence: ```
+USER 
+USER Use the *FULL* file path, as shown to you by the user.
+USER 
+USER Every *SEARCH* section must *EXACTLY MATCH* the existing file content, character for character, including all comments, docstrings, etc.
+USER If the file contains code or other data wrapped/escaped in json/xml/quotes or other containers, you need to propose edits to the literal contents of the file, including the container markup.
+USER 
+USER *SEARCH/REPLACE* blocks will *only* replace the first match occurrence.
+USER Including multiple unique *SEARCH/REPLACE* blocks if needed.
+USER Include enough lines in each SEARCH section to uniquely match each set of lines that need to change.
+USER 
+USER Keep *SEARCH/REPLACE* blocks concise.
+USER Break large *SEARCH/REPLACE* blocks into a series of smaller blocks that each change a small portion of the file.
+USER Include just the changing lines, and a few surrounding lines if needed for uniqueness.
+USER Do not include long runs of unchanging lines in *SEARCH/REPLACE* blocks.
+USER 
+USER Only create *SEARCH/REPLACE* blocks for files that the user has added to the chat!
+USER 
+USER To move code within a file, use 2 *SEARCH/REPLACE* blocks: 1 to delete it from its current location, 1 to insert it in the new location.
+USER 
+USER Pay attention to which filenames the user wants you to edit, especially if they are asking you to create a new file.
+USER 
+USER If you want to put code in a new file, use a *SEARCH/REPLACE block* with:
+USER - A new file path, including dir name if needed
+USER - An empty `SEARCH` section
+USER - The new file's contents in the `REPLACE` section
+USER 
+USER If the user just says something like "ok" or "go ahead" or "do that" they probably want you to make SEARCH/REPLACE blocks for the code changes you just proposed.
+USER The user will say when they've applied your edits. If they haven't explicitly confirmed the edits have been applied, they probably want proper SEARCH/REPLACE blocks.
+USER 
+USER Reply in English.
+USER ONLY EVER RETURN CODE IN A *SEARCH/REPLACE BLOCK*!
+USER 
+LLM RESPONSE 2026-12-13T07:23:18
+ASSISTANT To implement edit and delete for to-dos, I need to:
+ASSISTANT 
+ASSISTANT 1. **Backend**: Add `updateTodo`/`deleteTodo` service methods that verify ownership (404 if missing, 403 if owned by another user via `ResponseStatusException`), and expose `PUT /api/todos/{id}` and `DELETE /api/todos/{id}` in the controller.
+ASSISTANT 2. **Frontend API**: Add `updateTodo` and `deleteTodo` functions to `todoService.ts`.
+ASSISTANT 3. **TodoList**: Render edit/delete buttons (only for open to-dos) with the required aria-labels.
+ASSISTANT 4. **AddTodoModal**: Reuse the existing form for editing via a new optional `editTodo` prop that pre-fills the fields and switches saving to `updateTodo`.
+ASSISTANT 5. **Home**: Wire up edit (opens modal pre-filled) and delete (immediate, updates list state) handlers.
+ASSISTANT 
+ASSISTANT Here are the *SEARCH/REPLACE* blocks:
+ASSISTANT 
+ASSISTANT to-dotchi-backend\src\main\java\com\todotchi\backend\service\TodoService.java
+ASSISTANT ```java
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT import org.springframework.beans.factory.annotation.Autowired;
+ASSISTANT import org.springframework.stereotype.Service;
+ASSISTANT =======
+ASSISTANT import org.springframework.beans.factory.annotation.Autowired;
+ASSISTANT import org.springframework.http.HttpStatus;
+ASSISTANT import org.springframework.stereotype.Service;
+ASSISTANT import org.springframework.web.server.ResponseStatusException;
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT to-dotchi-backend\src\main\java\com\todotchi\backend\service\TodoService.java
+ASSISTANT ```java
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT     public List<Todo> findByIsDoneTrueOrderByDueDateDesc() {
+ASSISTANT         return repo.findByIsDoneTrueOrderByDueDateDesc();
+ASSISTANT     }
+ASSISTANT 
+ASSISTANT }
+ASSISTANT =======
+ASSISTANT     public List<Todo> findByIsDoneTrueOrderByDueDateDesc() {
+ASSISTANT         return repo.findByIsDoneTrueOrderByDueDateDesc();
+ASSISTANT     }
+ASSISTANT 
+ASSISTANT     /**
+ASSISTANT      * Updates an existing To-do item with the given values.
+ASSISTANT      *
+ASSISTANT      * @param id       the unique identifier of the To-do item to update
+ASSISTANT      * @param mail     the mail of the requesting user
+ASSISTANT      * @param title    the new title of the to-do item
+ASSISTANT      * @param dueDate  the new due date of the to-do item
+ASSISTANT      * @param category the new category of the to-do item
+ASSISTANT      * @param workload the new workload of the to-do item
+ASSISTANT      * @return the updated To-do object
+ASSISTANT      * @throws ResponseStatusException with status 404 if the to-do does not exist
+ASSISTANT      *                                 and with status 403 if it belongs to another user
+ASSISTANT      */
+ASSISTANT     public Todo updateTodo(int id, String mail, String title, LocalDateTime dueDate, Todo.Category category, Integer workload) {
+ASSISTANT         Todo todo = getOwnedTodo(id, mail);
+ASSISTANT         todo.setTitle(title);
+ASSISTANT         todo.setDueDate(dueDate);
+ASSISTANT         todo.setCategory(category);
+ASSISTANT         todo.setWorkload(workload);
+ASSISTANT         return repo.save(todo);
+ASSISTANT     }
+ASSISTANT 
+ASSISTANT     /**
+ASSISTANT      * Deletes a To-do item based on its ID.
+ASSISTANT      *
+ASSISTANT      * @param id   the unique identifier of the To-do item to delete
+ASSISTANT      * @param mail the mail of the requesting user
+ASSISTANT      * @throws ResponseStatusException with status 404 if the to-do does not exist
+ASSISTANT      *                                 and with status 403 if it belongs to another user
+ASSISTANT      */
+ASSISTANT     public void deleteTodo(int id, String mail) {
+ASSISTANT         Todo todo = getOwnedTodo(id, mail);
+ASSISTANT         repo.delete(todo);
+ASSISTANT     }
+ASSISTANT 
+ASSISTANT     /**
+ASSISTANT      * Loads a To-do item and verifies that it belongs to the given user.
+ASSISTANT      *
+ASSISTANT      * @throws ResponseStatusException with status 404 if the to-do does not exist
+ASSISTANT      *                                 and with status 403 if it belongs to another user
+ASSISTANT      */
+ASSISTANT     private Todo getOwnedTodo(int id, String mail) {
+ASSISTANT         Todo todo = repo.findById(id)
+ASSISTANT                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Todo not found"));
+ASSISTANT         if (!todo.getMail().equals(mail)) {
+ASSISTANT             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Todo belongs to another user");
+ASSISTANT         }
+ASSISTANT         return todo;
+ASSISTANT     }
+ASSISTANT 
+ASSISTANT }
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT to-dotchi-backend\src\main\java\com\todotchi\backend\controller\TodoController.java
+ASSISTANT ```java
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT     @PutMapping("/todos/{id}/done")
+ASSISTANT     public ResponseEntity<Todo> markAsDone(@PathVariable int id) {
+ASSISTANT         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+ASSISTANT         Todo todo = service.markAsDone(id, mail);
+ASSISTANT         return ResponseEntity.ok(todo);
+ASSISTANT     }
+ASSISTANT =======
+ASSISTANT     @PutMapping("/todos/{id}/done")
+ASSISTANT     public ResponseEntity<Todo> markAsDone(@PathVariable int id) {
+ASSISTANT         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+ASSISTANT         Todo todo = service.markAsDone(id, mail);
+ASSISTANT         return ResponseEntity.ok(todo);
+ASSISTANT     }
+ASSISTANT 
+ASSISTANT     /**
+ASSISTANT      * Updates an existing To-do item with the provided values.
+ASSISTANT      *
+ASSISTANT      * @param id   the unique identifier of the To-do item to update
+ASSISTANT      * @param body a map containing the updated to-do details. The expected keys are:
+ASSISTANT      *             - "title": the title of the to-do item
+ASSISTANT      *             - "dueDate": the due date of the to-do item, represented as a string
+ASSISTANT      *             - "category": the category associated with the to-do item
+ASSISTANT      *             - "workload": the workload associated with the to-do, represented as an integer
+ASSISTANT      * @return a ResponseEntity containing the updated To-do object
+ASSISTANT      */
+ASSISTANT     @PutMapping("/todos/{id}")
+ASSISTANT     public ResponseEntity<Todo> updateTodo(@PathVariable int id, @RequestBody ToDoDto body) {
+ASSISTANT         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+ASSISTANT         Todo todo = service.updateTodo(
+ASSISTANT                 id,
+ASSISTANT                 mail,
+ASSISTANT                 body.getTitle(),
+ASSISTANT                 body.getDueDate(),
+ASSISTANT                 body.getCategory(),
+ASSISTANT                 body.getWorkload()
+ASSISTANT         );
+ASSISTANT         return ResponseEntity.ok(todo);
+ASSISTANT     }
+ASSISTANT 
+ASSISTANT     /**
+ASSISTANT      * Deletes a To-do item based on its ID.
+ASSISTANT      *
+ASSISTANT      * @param id the unique identifier of the To-do item to be deleted
+ASSISTANT      * @return a ResponseEntity with HTTP 204 No Content
+ASSISTANT      */
+ASSISTANT     @DeleteMapping("/todos/{id}")
+ASSISTANT     public ResponseEntity<Void> deleteTodo(@PathVariable int id) {
+ASSISTANT         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+ASSISTANT         service.deleteTodo(id, mail);
+ASSISTANT         return ResponseEntity.noContent().build();
+ASSISTANT     }
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT to-dotchi-frontend\src\api\todoService.ts
+ASSISTANT ```typescript
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT     } catch (error) {
+ASSISTANT         console.error("Error updating todos:", error);
+ASSISTANT     }
+ASSISTANT };
+ASSISTANT =======
+ASSISTANT     } catch (error) {
+ASSISTANT         console.error("Error updating todos:", error);
+ASSISTANT     }
+ASSISTANT };
+ASSISTANT 
+ASSISTANT /**
+ASSISTANT  * Updates an existing to-do item by sending a PUT request to the API endpoint.
+ASSISTANT  *
+ASSISTANT  * @param id - The unique identifier of the to-do item to be updated.
+ASSISTANT  * @param todo - The updated to-do values (title, dueDate, category, workload).
+ASSISTANT  * @returns {Promise<boolean>} True if the update succeeded, otherwise false.
+ASSISTANT  */
+ASSISTANT export const updateTodo = async (id: number, todo: {
+ASSISTANT     title: string;
+ASSISTANT     dueDate: string | null;
+ASSISTANT     category: string;
+ASSISTANT     workload: number;
+ASSISTANT     }) => {
+ASSISTANT     const token = localStorage.getItem("token");
+ASSISTANT 
+ASSISTANT     if (!token) {
+ASSISTANT         console.error("no token in localStorage");
+ASSISTANT         return false;
+ASSISTANT     }
+ASSISTANT 
+ASSISTANT     try {
+ASSISTANT         const response = await fetch(`${env.VITE_API_BASE_URL}/api/todos/${id}`, {
+ASSISTANT             method: 'PUT',
+ASSISTANT             headers: {
+ASSISTANT                 'Content-Type': 'application/json',
+ASSISTANT                 "Authorization": `Bearer ${token}`
+ASSISTANT             },
+ASSISTANT             body: JSON.stringify(todo),
+ASSISTANT         });
+ASSISTANT 
+ASSISTANT         if (response.ok) {
+ASSISTANT             console.log('To-Do updated successfully!');
+ASSISTANT             return true;
+ASSISTANT         } else {
+ASSISTANT             console.error('Error updating To-Do:', response.status);
+ASSISTANT             return false;
+ASSISTANT         }
+ASSISTANT     } catch (error) {
+ASSISTANT         console.error(error, "Oops, something went wrong.");
+ASSISTANT         return false;
+ASSISTANT     }
+ASSISTANT };
+ASSISTANT 
+ASSISTANT /**
+ASSISTANT  * Deletes a to-do item by sending a DELETE request to the API endpoint.
+ASSISTANT  * Deletion happens immediately, without a confirmation dialog.
+ASSISTANT  *
+ASSISTANT  * @param id - The unique identifier of the to-do item to be deleted.
+ASSISTANT  * @returns {Promise<boolean>} True if the deletion succeeded, otherwise false.
+ASSISTANT  */
+ASSISTANT export const deleteTodo = async (id: number) => {
+ASSISTANT     const token = localStorage.getItem("token");
+ASSISTANT 
+ASSISTANT     if (!token) {
+ASSISTANT         console.error("no token in localStorage");
+ASSISTANT         return false;
+ASSISTANT     }
+ASSISTANT 
+ASSISTANT     try {
+ASSISTANT         const response = await fetch(`${env.VITE_API_BASE_URL}/api/todos/${id}`, {
+ASSISTANT             method: 'DELETE',
+ASSISTANT             headers: {
+ASSISTANT                 "Authorization": `Bearer ${token}`
+ASSISTANT             },
+ASSISTANT         });
+ASSISTANT 
+ASSISTANT         if (response.ok) {
+ASSISTANT             console.log('To-Do deleted successfully!');
+ASSISTANT             return true;
+ASSISTANT         } else {
+ASSISTANT             console.error('Error deleting To-Do:', response.status);
+ASSISTANT             return false;
+ASSISTANT         }
+ASSISTANT     } catch (error) {
+ASSISTANT         console.error(error, "Oops, something went wrong.");
+ASSISTANT         return false;
+ASSISTANT     }
+ASSISTANT };
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT to-dotchi-frontend\src\components\TodoList.tsx
+ASSISTANT ```tsx
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT interface TodoListProps {
+ASSISTANT     todos: Todo[];
+ASSISTANT     handleDone: (id: number) => void;
+ASSISTANT     onAddClick: () => void;
+ASSISTANT }
+ASSISTANT 
+ASSISTANT 
+ASSISTANT const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick}) => {
+ASSISTANT =======
+ASSISTANT interface TodoListProps {
+ASSISTANT     todos: Todo[];
+ASSISTANT     handleDone: (id: number) => void;
+ASSISTANT     handleDelete: (id: number) => void;
+ASSISTANT     onEdit: (todo: Todo) => void;
+ASSISTANT     onAddClick: () => void;
+ASSISTANT }
+ASSISTANT 
+ASSISTANT 
+ASSISTANT const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, handleDelete, onEdit, onAddClick}) => {
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT to-dotchi-frontend\src\components\TodoList.tsx
+ASSISTANT ```tsx
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT                         </div>
+ASSISTANT                     </IonCheckbox>
+ASSISTANT                 </IonItem>
+ASSISTANT             ))}
+ASSISTANT =======
+ASSISTANT                         </div>
+ASSISTANT                     </IonCheckbox>
+ASSISTANT                     {!todo.isDone && (
+ASSISTANT                         <div slot="end" className="todo-actions">
+ASSISTANT                             <button
+ASSISTANT                                 className="todo-action-button"
+ASSISTANT                                 aria-label="Edit to-do"
+ASSISTANT                                 onClick={() => onEdit(todo)}
+ASSISTANT                             >✏️</button>
+ASSISTANT                             <button
+ASSISTANT                                 className="todo-action-button"
+ASSISTANT                                 aria-label="Delete to-do"
+ASSISTANT                                 onClick={() => handleDelete(todo.id)}
+ASSISTANT                             >🗑️</button>
+ASSISTANT                         </div>
+ASSISTANT                     )}
+ASSISTANT                 </IonItem>
+ASSISTANT             ))}
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT to-dotchi-frontend\src\components\stylesheets\TodoList.css
+ASSISTANT ```css
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT /* TO-DO LIST END*/
+ASSISTANT =======
+ASSISTANT /* Edit/Delete Buttons ToDos */
+ASSISTANT .todo-actions {
+ASSISTANT     display: flex;
+ASSISTANT     align-items: center;
+ASSISTANT     gap: 4px;
+ASSISTANT }
+ASSISTANT 
+ASSISTANT .todo-action-button {
+ASSISTANT     background: transparent;
+ASSISTANT     border: none;
+ASSISTANT     cursor: pointer;
+ASSISTANT     font-size: 18px;
+ASSISTANT     line-height: 1;
+ASSISTANT     padding: 4px;
+ASSISTANT }
+ASSISTANT 
+ASSISTANT /* TO-DO LIST END*/
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT to-dotchi-frontend\src\components\AddTodoModal.tsx
+ASSISTANT ```tsx
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT import {useState} from "react";
+ASSISTANT import {addTodo} from "../api/todoService";
+ASSISTANT =======
+ASSISTANT import {useState} from "react";
+ASSISTANT import {addTodo, updateTodo} from "../api/todoService";
+ASSISTANT import {Todo} from "../models/types";
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT to-dotchi-frontend\src\components\AddTodoModal.tsx
+ASSISTANT ```tsx
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT interface AddTodoModalProps {
+ASSISTANT     isOpen: boolean;
+ASSISTANT     onClose: () => void;
+ASSISTANT     onAdd:() => void;
+ASSISTANT }
+ASSISTANT 
+ASSISTANT 
+ASSISTANT const AddTodoModal: React.FC<AddTodoModalProps> = ({ isOpen, onClose, onAdd}) => {
+ASSISTANT =======
+ASSISTANT interface AddTodoModalProps {
+ASSISTANT     isOpen: boolean;
+ASSISTANT     onClose: () => void;
+ASSISTANT     onAdd:() => void;
+ASSISTANT     editTodo?: Todo | null;
+ASSISTANT }
+ASSISTANT 
+ASSISTANT 
+ASSISTANT const AddTodoModal: React.FC<AddTodoModalProps> = ({ isOpen, onClose, onAdd, editTodo}) => {
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT to-dotchi-frontend\src\components\AddTodoModal.tsx
+ASSISTANT ```tsx
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT     useEffect(() => {
+ASSISTANT         if (isOpen) {
+ASSISTANT             setTitle('');
+ASSISTANT             setDueDate(null);
+ASSISTANT             setCategory('');
+ASSISTANT             setWorkload(1); // ← automatisch auf "Low"
+ASSISTANT         }
+ASSISTANT     }, [isOpen]);
+ASSISTANT =======
+ASSISTANT     useEffect(() => {
+ASSISTANT         if (isOpen) {
+ASSISTANT             if (editTodo) {
+ASSISTANT                 setTitle(editTodo.title);
+ASSISTANT                 setDueDate(editTodo.dueDate ?? null);
+ASSISTANT                 setCategory(editTodo.category ?? '');
+ASSISTANT                 setWorkload(editTodo.workload ?? 1);
+ASSISTANT             } else {
+ASSISTANT                 setTitle('');
+ASSISTANT                 setDueDate(null);
+ASSISTANT                 setCategory('');
+ASSISTANT                 setWorkload(1); // ← automatisch auf "Low"
+ASSISTANT             }
+ASSISTANT         }
+ASSISTANT     }, [isOpen, editTodo]);
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT to-dotchi-frontend\src\components\AddTodoModal.tsx
+ASSISTANT ```tsx
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT         try {
+ASSISTANT             await addTodo({ title, dueDate, category, workload });
+ASSISTANT             await onAdd();
+ASSISTANT             onClose();
+ASSISTANT         } catch {
+ASSISTANT =======
+ASSISTANT         try {
+ASSISTANT             if (editTodo) {
+ASSISTANT                 await updateTodo(editTodo.id, { title, dueDate, category, workload });
+ASSISTANT             } else {
+ASSISTANT                 await addTodo({ title, dueDate, category, workload });
+ASSISTANT             }
+ASSISTANT             await onAdd();
+ASSISTANT             onClose();
+ASSISTANT         } catch {
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT to-dotchi-frontend\src\components\AddTodoModal.tsx
+ASSISTANT ```tsx
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT                     <IonTitle className="modal-title">Add Task</IonTitle>
+ASSISTANT =======
+ASSISTANT                     <IonTitle className="modal-title">{editTodo ? 'Edit Task' : 'Add Task'}</IonTitle>
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT to-dotchi-frontend\src\pages\Home.tsx
+ASSISTANT ```tsx
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT import {fetchTodosFromAPI, handleDone} from '../api/todoService';
+ASSISTANT =======
+ASSISTANT import {fetchTodosFromAPI, handleDone, deleteTodo} from '../api/todoService';
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT to-dotchi-frontend\src\pages\Home.tsx
+ASSISTANT ```tsx
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT     const [todos, setTodos] = useState<Todo[]>([]);
+ASSISTANT =======
+ASSISTANT     const [todos, setTodos] = useState<Todo[]>([]);
+ASSISTANT     const [editingTodo, setEditingTodo] = useState<Todo | null>(null);
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT to-dotchi-frontend\src\pages\Home.tsx
+ASSISTANT ```tsx
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT     const loadTodos = async () => {
+ASSISTANT         const data = await fetchTodosFromAPI();
+ASSISTANT         if (data) {
+ASSISTANT             setTodos(data);
+ASSISTANT         }
+ASSISTANT     };
+ASSISTANT =======
+ASSISTANT     const loadTodos = async () => {
+ASSISTANT         const data = await fetchTodosFromAPI();
+ASSISTANT         if (data) {
+ASSISTANT             setTodos(data);
+ASSISTANT         }
+ASSISTANT     };
+ASSISTANT 
+ASSISTANT     /**
+ASSISTANT      * Opens the to-do modal pre-filled with the values of the given to-do.
+ASSISTANT      *
+ASSISTANT      * @param todo the to-do to edit
+ASSISTANT      */
+ASSISTANT     const handleEditTodo = (todo: Todo) => {
+ASSISTANT         setEditingTodo(todo);
+ASSISTANT         setShowModal(true);
+ASSISTANT     };
+ASSISTANT 
+ASSISTANT     /**
+ASSISTANT      * Deletes a to-do immediately (without confirmation dialog)
+ASSISTANT      * and removes it from the list.
+ASSISTANT      *
+ASSISTANT      * @param id the id of the to-do to delete
+ASSISTANT      */
+ASSISTANT     const handleDeleteTodo = async (id: number) => {
+ASSISTANT         const success = await deleteTodo(id);
+ASSISTANT         if (success) {
+ASSISTANT             setTodos(prev => prev.filter(todo => todo.id !== id));
+ASSISTANT         }
+ASSISTANT     };
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT to-dotchi-frontend\src\pages\Home.tsx
+ASSISTANT ```tsx
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT                                                 <AddTodoModal
+ASSISTANT                                                     isOpen={showModal}
+ASSISTANT                                                     onClose={() => setShowModal(false)}
+ASSISTANT                                                     onAdd={loadTodos}/>
+ASSISTANT                                                 <TodoList
+ASSISTANT                                                     todos={todos}
+ASSISTANT                                                     handleDone={(id) => handleDone(id, setTodos, setToDotchi, triggerHappyFace)}
+ASSISTANT                                                     onAddClick={() => setShowModal(true)}/>
+ASSISTANT =======
+ASSISTANT                                                 <AddTodoModal
+ASSISTANT                                                     isOpen={showModal}
+ASSISTANT                                                     onClose={() => {
+ASSISTANT                                                         setShowModal(false);
+ASSISTANT                                                         setEditingTodo(null);
+ASSISTANT                                                     }}
+ASSISTANT                                                     onAdd={loadTodos}
+ASSISTANT                                                     editTodo={editingTodo}/>
+ASSISTANT                                                 <TodoList
+ASSISTANT                                                     todos={todos}
+ASSISTANT                                                     handleDone={(id) => handleDone(id, setTodos, setToDotchi, triggerHappyFace)}
+ASSISTANT                                                     handleDelete={handleDeleteTodo}
+ASSISTANT                                                     onEdit={handleEditTodo}
+ASSISTANT                                                     onAddClick={() => {
+ASSISTANT                                                         setEditingTodo(null);
+ASSISTANT                                                         setShowModal(true);
+ASSISTANT                                                     }}/>
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT Assumptions made:
+ASSISTANT - The edit modal reuses `AddTodoModal` via a new optional `editTodo` prop; its title switches to "Edit Task" while editing, and saving calls `PUT /api/todos/{id}`.
+ASSISTANT - Ownership checks use the authenticated user's mail (same pattern as `markAsDone`); 404 is returned for a missing to-do and 403 for another user's to-do, implemented with Spring's `ResponseStatusException` (no new dependencies).
+ASSISTANT - Edit/delete buttons are only rendered for open to-dos (`!todo.isDone`), so completed to-dos can be neither edited nor deleted.
+ASSISTANT - After editing, the list refreshes via the existing `loadTodos` fetch; after deleting, the item is removed from local state directly — both without a page reload.
