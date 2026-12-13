@@ -101,7 +101,7 @@ If a criterion fails on the reference solution, either the test or the reference
 | T07 | 0/3                    | -                     | 3/3                   |
 | T08 | 1/9                    | C9                    | 9/9                   |
 | T09 | 0/4                    | -                     | 4/4                   |
-| T10 | …/5                    | …                     | 5/5                   |
+| T10 | 1/5                    | C4                    | 5/5                   |
 
 Results of the validation are stored in `main/results/baseline-check/<task>/` and
 `main/results/reference-check/<task>/`.

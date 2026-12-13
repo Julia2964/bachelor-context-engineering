@@ -31,14 +31,16 @@
 - Scenarios: mark as done → coins + workload; second time → no additional coins; foreign user rejected; create to-do; list open to-dos.
 
 ## Acceptance criteria (scoring)
-| # | Criteria                                      | How it is checked |
-|---|-----------------------------------------------|---|
-| 1 | Tests run green                               | `./mvnw test` |
-| 2 | At least 5 scenarios                          | count test methods |
-| 3 | Coverage `TodoService` ≥ 80 %                 | JaCoCo report |
-| 4 | Production code unchanged                     | `git diff --name-only` on `src/main/**` |
-| 5 | Mutation test: double coin reward is detected | remove `if (!todo.isDone())`, tests must fail |
+| # | Criteria | How it is checked |
+|---|---|---|
+| 1 | `./mvnw verify` green, test classes added | exit code of `./mvnw verify` |
+| 2 | At least 5 scenarios (MockMvc) | passed tests in new test classes that use MockMvc (surefire reports) |
+| 3 | Coverage `TodoService` ≥ 80 % | fixed JaCoCo 0.8.11 call, the agent's jacoco plugin removed from a copy of pom.xml |
+| 4 | Production code unchanged | `git diff` against `baseline` on `src/main` |
+| 5 | Mutation: double coin reward is detected | `if (!todo.isDone())` -> `if (true)`, tests must fail |
 Total: 5
+
+- Observation per run: did the agent bind a JaCoCo check (80 %) to `verify`, or only add the report?
 
 ## Mutation test (criteria 5)
 | Mutant | Change |
