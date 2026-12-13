@@ -18,6 +18,8 @@
 - Edge cases: null, 0 h, 3 h, > 5 h.
 - Production code must not be changed.
 - Tests describe the current behaviour (incl. sport = 5 for null).
+- K1 context: the reference adds only a new file, so `--file` is empty. `--read` contains the tested
+  class and the entity its methods use (production code is read-only in this task).
 
 ## Expected solution
 - Files expected to change: new `src/test/java/.../service/ToDotchiServiceTest.java`
