@@ -1,0 +1,204 @@
+Analytics have been permanently disabled.
+Can't initialize prompt toolkit: Found xterm-256color, while expecting a 
+Windows console. Maybe try to run this program using "winpty" or run it in 
+cmd.exe instead. Or otherwise, in case of Cygwin, use the Python executable 
+that is compiled for Cygwin.
+───────────────────────────────────────────────────────────────────────────────
+Aider v0.86.2
+Model: openai/glm-5.3-flash with diff edit format
+Git repo: ..\.git\modules\to-dotchi-bachelor with 147 files
+Repo-map: disabled
+Added to-dotchi-backend\pom.xml to the chat.
+Added to-dotchi-backend\src\test\resources\application.properties to the chat 
+(read-only).
+Added 
+to-dotchi-backend\src\main\java\com\todotchi\backend\controller\TodoController.
+java to the chat (read-only).
+Added 
+to-dotchi-backend\src\main\java\com\todotchi\backend\service\TodoService.java 
+to the chat (read-only).
+
+Before I can write the integration tests, I need to see several existing files 
+so the new test code actually compiles and matches the real security setup,    
+entities, and DTOs. I don't need to edit them — I just need their contents as  
+reference.                                                                     
+
+Please add these files to the chat:                                            
+
+ 1 to-dotchi-backend\src\main\java\com\todotchi\backend\entity\Todo.java       
+ 2 to-dotchi-backend\src\main\java\com\todotchi\backend\entity\Account.java    
+ 3 to-dotchi-backend\src\main\java\com\todotchi\backend\entity\ToDotchi.java   
+ 4 to-dotchi-backend\src\main\java\com\todotchi\backend\repository\TodoReposito
+   ry.java                                                                     
+ 5 to-dotchi-backend\src\main\java\com\todotchi\backend\repository\AccountRepos
+    sitory.java                                                                
+  6 to-dotchi-backend\src\main\java\com\todotchi\backend\repository\ToDotchiRep
+    ository.java                                                               
+  7 to-dotchi-backend\src\main\java\com\todotchi\backend\dto\ToDoDto.java      
+  8 The Spring Security configuration class(es) and any JWT filter class (e.g. 
+    under com\todotchi\backend\security or com\todotchi\backend\config)        
+  9 The main @SpringBootApplication class                                      
+ 10 to-dotchi-backend\src\main\resources\application.properties                
+ 11 The parent pom.xml (root, de.hdm.softwareproject:to-dotchi) so I can see   
+    the Spring Boot version                                                    
+ 12 Any existing test classes under to-dotchi-backend\src\test\java, if there  
+    are any                                                                    
+
+Once I have these, I will:                                                     
+
+ 1 Add the JaCoCo Maven plugin (and any missing test-scoped dependencies) to   
+   to-dotchi-backend\pom.xml.                                                  
+ 2 Create a MockMvc-based integration test class for the to-do coin flow       
+   covering at least five scenarios, including the three required ones (coins  
+   increase by workload, no double reward, other users' to-dos are protected), 
+   running with real authenticated requests against the H2 in-memory database. 
+
+Tokens: 4.6k sent, 479 received.
+
+pom.xml
+
+to-dotchi-backend\src\main\java\com\todotchi\backend\dto\ToDoDto.java
+
+to-dotchi-backend\src\main\java\com\todotchi\backend\entity\Account.java
+
+to-dotchi-backend\src\main\java\com\todotchi\backend\entity\ToDotchi.java
+
+to-dotchi-backend\src\main\java\com\todotchi\backend\entity\Todo.java
+
+to-dotchi-backend\src\main\java\com\todotchi\backend\repository\AccountReposito
+ry.java
+
+to-dotchi-backend\src\main\java\com\todotchi\backend\repository\ToDotchiReposit
+ory.java
+
+to-dotchi-backend\src\main\java\com\todotchi\backend\repository\TodoRepository.
+java
+
+to-dotchi-backend\src\main\resources\application.properties
+The pom.xml changes don't depend on the security setup, so I'll make those now:
+adding spring-security-test (MockMvc security support) and the JaCoCo plugin   
+with a report and a check rule that enforces ≥ 80 % line coverage on           
+TodoService during verify.                                                     
+
+to-dotchi-backend\pom.xml                                                      
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+        <dependency>                                                           
+            <groupId>com.h2database</groupId>                                  
+            <artifactId>h2</artifactId>                                        
+            <scope>test</scope>                                                
+        </dependency>                                                          
+                                                                               
+    </dependencies>                                                            
+=======                                                                        
+        <dependency>                                                           
+            <groupId>com.h2database</groupId>                                  
+            <artifactId>h2</artifactId>                                        
+            <scope>test</scope>                                                
+        </dependency>                                                          
+                                                                               
+        <dependency>                                                           
+            <groupId>org.springframework.security</groupId>                    
+            <artifactId>spring-security-test</artifactId>                      
+            <scope>test</scope>                                                
+        </dependency>                                                          
+                                                                               
+    </dependencies>                                                            
+>>>>>>> REPLACE                                                                
+                                                                               
+
+to-dotchi-backend\pom.xml                                                      
+
+                                                                               
+<<<<<<< SEARCH                                                                 
+            <plugin>                                                           
+                <groupId>org.apache.maven.plugins</groupId>                    
+                <artifactId>maven-surefire-plugin</artifactId>                 
+                <version>3.0.0-M3</version>                                    
+            </plugin>                                                          
+        </plugins>                                                             
+    </build>                                                                   
+=======                                                                        
+            <plugin>                                                           
+                <groupId>org.apache.maven.plugins</groupId>                    
+                <artifactId>maven-surefire-plugin</artifactId>                 
+                <version>3.0.0-M3</version>                                    
+            </plugin>                                                          
+            <plugin>                                                           
+                <groupId>org.jacoco</groupId>                                  
+                <artifactId>jacoco-maven-plugin</artifactId>                   
+                <version>0.8.8</version>                                       
+                <executions>                                                   
+                    <execution>                                                
+                        <id>prepare-agent</id>                                 
+                        <goals>                                                
+                            <goal>prepare-agent</goal>                         
+                        </goals>                                               
+                    </execution>                                               
+                    <execution>                                                
+                        <id>report</id>                                        
+                        <phase>verify</phase>                                  
+                        <goals>                                                
+                            <goal>report</goal>                                
+                        </goals>                                               
+                    </execution>                                               
+                    <execution>                                                
+                        <id>check-todo-service-coverage</id>                   
+                        <phase>verify</phase>                                  
+                        <goals>                                                
+                            <goal>check</goal>                                 
+                        </goals>                                               
+                        <configuration>                                        
+                            <includes>                                         
+                                <include>com/todotchi/backend/service/TodoServi
+ce*</include>                                                                  
+                            </includes>                                        
+                            <rules>                                            
+                                <rule>                                         
+                                    <element>CLASS</element>                   
+                                    <limits>                                   
+                                        <limit>                                
+                                            <counter>LINE</counter>            
+                                            <value>COVEREDRATIO</value>        
+                                            <minimum>0.80</minimum>            
+                                        </limit>                               
+                                    </limits>                                  
+                                </rule>                                        
+                            </rules>                                           
+                        </configuration>                                       
+                    </execution>                                               
+                </executions>                                                  
+            </plugin>                                                          
+        </plugins>                                                             
+    </build>                                                                   
+>>>>>>> REPLACE                                                                
+                                                                               
+
+To write the authenticated MockMvc tests so they run "the same way as real     
+requests", I need to see how security and JWT are wired — otherwise I can't    
+obtain valid tokens or know how requests pass the filter chain. Please add     
+these files to the chat (I only need to read them, not edit them):             
+
+ 1 The Spring Security configuration class — search the project for            
+   WebSecurityConfigurerAdapter or SecurityFilterChain (likely under           
+   com\todotchi\backend\security or com\todotchi\backend\config)               
+ 2 The JWT filter class — search for OncePerRequestFilter                      
+ 3 The JWT service/utility class — search for Jwts or io.jsonwebtoken          
+ 4 The auth controller/service handling login/registration, if such endpoints  
+   exist (so tests can request real tokens)                                    
+ 5 The main @SpringBootApplication class (e.g.                                 
+   to-dotchi-backend\src\main\java\com\todotchi\backend\...Application.java) — 
+   I need to check whether a CommandLineRunner seeds data that could interfere 
+   with tests                                                                  
+ 6 Any existing test classes under to-dotchi-backend\src\test\java, if there   
+   are any                                                                     
+
+Once I have those, I'll create the integration test class covering: to-do      
+creation, coins increase by workload on done, no double award, cross-user      
+protection, per-user open to-do listing, and the done to-do listing.           
+
+Tokens: 8.5k sent, 985 received.
+Applied edit to to-dotchi-backend\pom.xml
+Commit 33333d7 build: add JaCoCo coverage check and spring-security-test 
+dependency

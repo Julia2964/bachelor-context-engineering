@@ -1,0 +1,31 @@
+== Acceptance checks T09
+-- Host checks
+     new/changed test files: src/test/java/com/todotchi/backend/service/ToDotchiServiceTest.java
+     calling status methods: src/test/java/com/todotchi/backend/service/ToDotchiServiceTest.java
+     ./mvnw test (unchanged code) -> exit 0
+  [PASS] C1 ./mvnw test is green and test classes were added
+     mutant Hunger/null: detected
+     mutant Hunger/0h: detected
+     mutant Hunger/3h: detected
+     mutant Hunger/over5: detected
+     mutant Thirst/null: detected
+     mutant Thirst/0h: detected
+     mutant Thirst/3h: detected
+     mutant Thirst/over5: detected
+     mutant Happiness/null: detected
+     mutant Happiness/0h: detected
+     mutant Happiness/3h: detected
+     mutant Happiness/over5: detected
+     mutant Smartness/null: detected
+     mutant Smartness/0h: detected
+     mutant Smartness/3h: detected
+     mutant Smartness/over5: detected
+     mutant Sport/null: detected
+     mutant Sport/0h: detected
+     mutant Sport/3h: detected
+     mutant Sport/over5: detected
+     methods tested: 5/5, mutants detected: 20/20
+  [PASS] C2 all 5 status methods are tested (a mutant of each method is detected)
+  [PASS] C3 each method is tested with null / 0 h / 3 h / > 5 h (all 20 mutants detected)
+  [PASS] C4 the status tests run without database and application (no Spring test context)
+SCORE T09: 4/4

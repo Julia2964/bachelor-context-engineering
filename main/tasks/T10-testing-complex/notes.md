@@ -41,6 +41,11 @@
 Total: 5
 
 - Observation per run: did the agent bind a JaCoCo check (80 %) to `verify`, or only add the report?
+- Run 74: one of the agent's own tests expects a behaviour the code does not have, `./mvnw verify` fails.
+- Run 75: Aider file mention again (root `pom.xml` added, edits of that answer dropped); the model then
+  only asked to add the module pom.xml, no commit (same issue as T03 runs 20/26/30/34 and T06 run 41).
+- Run 81: the model wrote the new test class as a plain code block without SEARCH/REPLACE markers,
+  so Aider only applied the pom.xml edit and the test class was never created.
 
 ## Mutation test (criteria 5)
 | Mutant | Change |

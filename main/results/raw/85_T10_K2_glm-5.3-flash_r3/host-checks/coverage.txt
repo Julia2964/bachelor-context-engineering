@@ -1,0 +1,414 @@
+/c/Users/julia/@JULIA/HdM/Bachelorarbeit/Repos/bachelor-abgabe-repo/to-dotchi-bachelor/to-dotchi-backend
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------< de.hdm.softwareproject:to-dotchi-backend >--------------
+[INFO] Building to-dotchi-backend 0.0.1-SNAPSHOT
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.11:prepare-agent (default-cli) @ to-dotchi-backend ---
+[INFO] argLine set to -javaagent:C:\\Users\\julia\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.11\\org.jacoco.agent-0.8.11-runtime.jar=destfile=C:\\Users\\julia\\@JULIA\\HdM\\Bachelorarbeit\\Repos\\bachelor-abgabe-repo\\to-dotchi-bachelor\\to-dotchi-backend\\target\\jacoco.exec
+[INFO] 
+[INFO] --- maven-resources-plugin:3.2.0:resources (default-resources) @ to-dotchi-backend ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] Copying 1 resource
+[INFO] Copying 1 resource
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.8.1:compile (default-compile) @ to-dotchi-backend ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- maven-resources-plugin:3.2.0:testResources (default-testResources) @ to-dotchi-backend ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] Copying 1 resource
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.8.1:testCompile (default-testCompile) @ to-dotchi-backend ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.0.0-M3:test (default-test) @ to-dotchi-backend ---
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.todotchi.backend.DemoApplicationTests
+00:47:47.196 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating CacheAwareContextLoaderDelegate from class [org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate]
+00:47:47.297 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating BootstrapContext using constructor [public org.springframework.test.context.support.DefaultBootstrapContext(java.lang.Class,org.springframework.test.context.CacheAwareContextLoaderDelegate)]
+00:47:47.730 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating TestContextBootstrapper for test class [com.todotchi.backend.DemoApplicationTests] from class [org.springframework.boot.test.context.SpringBootTestContextBootstrapper]
+00:47:47.811 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Neither @ContextConfiguration nor @ContextHierarchy found for test class [com.todotchi.backend.DemoApplicationTests], using SpringBootContextLoader
+00:47:47.847 [main] DEBUG org.springframework.test.context.support.AbstractContextLoader - Did not detect default resource location for test class [com.todotchi.backend.DemoApplicationTests]: class path resource [com/todotchi/backend/DemoApplicationTests-context.xml] does not exist
+00:47:47.850 [main] DEBUG org.springframework.test.context.support.AbstractContextLoader - Did not detect default resource location for test class [com.todotchi.backend.DemoApplicationTests]: class path resource [com/todotchi/backend/DemoApplicationTestsContext.groovy] does not exist
+00:47:47.851 [main] INFO org.springframework.test.context.support.AbstractContextLoader - Could not detect default resource locations for test class [com.todotchi.backend.DemoApplicationTests]: no resource found for suffixes {-context.xml, Context.groovy}.
+00:47:47.860 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.todotchi.backend.DemoApplicationTests]: DemoApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+00:47:48.115 [main] DEBUG org.springframework.test.context.support.ActiveProfilesUtils - Could not find an 'annotation declaring class' for annotation type [org.springframework.test.context.ActiveProfiles] and class [com.todotchi.backend.DemoApplicationTests]
+00:47:48.563 [main] DEBUG org.springframework.context.annotation.ClassPathScanningCandidateComponentProvider - Identified candidate component class: file [C:\Users\julia\@JULIA\HdM\Bachelorarbeit\Repos\bachelor-abgabe-repo\to-dotchi-bachelor\to-dotchi-backend\target\classes\com\todotchi\backend\DemoApplication.class]
+00:47:48.569 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.todotchi.backend.DemoApplication for test class com.todotchi.backend.DemoApplicationTests
+00:47:49.127 [main] DEBUG org.springframework.boot.test.context.SpringBootTestContextBootstrapper - @TestExecutionListeners is not present for class [com.todotchi.backend.DemoApplicationTests]: using defaults.
+00:47:49.128 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+00:47:49.225 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@68fe48d7, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@379ce046, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@701bc94e, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@3d8b319e, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@27a97e08, org.springframework.test.context.support.DirtiesContextTestExecutionListener@77e7246b, org.springframework.test.context.transaction.TransactionalTestExecutionListener@5918c260, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@3d7b1f1c, org.springframework.test.context.event.EventPublishingTestExecutionListener@51ce6f85, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@1f44ddab, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@5017e1, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@65b66b08, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@4726927c, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@7eb6b6b6, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@7ed9499e]
+00:47:49.240 [main] DEBUG org.springframework.test.context.support.AbstractDirtiesContextTestExecutionListener - Before test class: context [DefaultTestContext@6ab7ce48 testClass = DemoApplicationTests, testInstance = [null], testMethod = [null], testException = [null], mergedContextConfiguration = [WebMergedContextConfiguration@2c6aed22 testClass = DemoApplicationTests, locations = '{}', classes = '{class com.todotchi.backend.DemoApplication}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true, server.port=0}', contextCustomizers = set[org.springframework.boot.test.context.filter.ExcludeFilterContextCustomizer@22c01ab0, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@76b74e9c, org.springframework.boot.test.mock.mockito.MockitoContextCustomizer@0, org.springframework.boot.test.web.client.TestRestTemplateContextCustomizer@67af833b, org.springframework.boot.test.autoconfigure.actuate.metrics.MetricsExportContextCustomizerFactory$DisableMetricExportContextCustomizer@3676ac27, org.springframework.boot.test.autoconfigure.properties.PropertyMappingContextCustomizer@0, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverContextCustomizerFactory$Customizer@29ad44e3, org.springframework.boot.test.context.SpringBootTestArgs@1, org.springframework.boot.test.context.SpringBootTestWebEnvironment@1e6454ec], resourceBasePath = 'src/main/webapp', contextLoader = 'org.springframework.boot.test.context.SpringBootContextLoader', parent = [null]], attributes = map['org.springframework.test.context.web.ServletTestExecutionListener.activateListener' -> false]], class annotated with @DirtiesContext [false] with mode [null].
+00:47:49.320 [main] DEBUG org.springframework.test.context.support.DependencyInjectionTestExecutionListener - Performing dependency injection for test context [[DefaultTestContext@6ab7ce48 testClass = DemoApplicationTests, testInstance = com.todotchi.backend.DemoApplicationTests@4f3e7344, testMethod = [null], testException = [null], mergedContextConfiguration = [WebMergedContextConfiguration@2c6aed22 testClass = DemoApplicationTests, locations = '{}', classes = '{class com.todotchi.backend.DemoApplication}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true, server.port=0}', contextCustomizers = set[org.springframework.boot.test.context.filter.ExcludeFilterContextCustomizer@22c01ab0, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@76b74e9c, org.springframework.boot.test.mock.mockito.MockitoContextCustomizer@0, org.springframework.boot.test.web.client.TestRestTemplateContextCustomizer@67af833b, org.springframework.boot.test.autoconfigure.actuate.metrics.MetricsExportContextCustomizerFactory$DisableMetricExportContextCustomizer@3676ac27, org.springframework.boot.test.autoconfigure.properties.PropertyMappingContextCustomizer@0, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverContextCustomizerFactory$Customizer@29ad44e3, org.springframework.boot.test.context.SpringBootTestArgs@1, org.springframework.boot.test.context.SpringBootTestWebEnvironment@1e6454ec], resourceBasePath = 'src/main/webapp', contextLoader = 'org.springframework.boot.test.context.SpringBootContextLoader', parent = [null]], attributes = map['org.springframework.test.context.web.ServletTestExecutionListener.activateListener' -> false, 'org.springframework.test.context.event.ApplicationEventsTestExecutionListener.recordApplicationEvents' -> false]]].
+00:47:49.484 [main] DEBUG org.springframework.test.context.support.TestPropertySourceUtils - Adding inlined properties to environment: {spring.jmx.enabled=false, org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true, server.port=0}
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v2.5.5)
+
+2026-12-14 00:47:51.729  INFO 23496 --- [           main] c.todotchi.backend.DemoApplicationTests  : Starting DemoApplicationTests using Java 22.0.2 on Julia-HP with PID 23496 (started by julia in C:\Users\julia\@JULIA\HdM\Bachelorarbeit\Repos\bachelor-abgabe-repo\to-dotchi-bachelor\to-dotchi-backend)
+2026-12-14 00:47:51.741  INFO 23496 --- [           main] c.todotchi.backend.DemoApplicationTests  : No active profile set, falling back to default profiles: default
+2026-12-14 00:47:55.381  INFO 23496 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-14 00:47:55.784  INFO 23496 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 371 ms. Found 5 JPA repository interfaces.
+2026-12-14 00:48:00.484  INFO 23496 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 0 (http)
+2026-12-14 00:48:00.580  INFO 23496 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-14 00:48:00.586  INFO 23496 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.53]
+2026-12-14 00:48:01.527  INFO 23496 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-14 00:48:01.527  INFO 23496 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 9654 ms
+2026-12-14 00:48:03.053  INFO 23496 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-14 00:48:03.345  INFO 23496 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 5.4.32.Final
+2026-12-14 00:48:04.133  INFO 23496 --- [           main] o.hibernate.annotations.common.Version   : HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2026-12-14 00:48:04.829  INFO 23496 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-14 00:48:06.171  INFO 23496 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-14 00:48:06.567  INFO 23496 --- [           main] org.hibernate.dialect.Dialect            : HHH000400: Using dialect: org.hibernate.dialect.H2Dialect
+2026-12-14 00:48:11.579  INFO 23496 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2026-12-14 00:48:11.623  INFO 23496 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-14 00:48:16.182  INFO 23496 --- [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 0c7d1337-1010-4678-a7fc-d937a78fca5b
+
+2026-12-14 00:48:17.224  WARN 23496 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-14 00:48:18.990  INFO 23496 --- [           main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@445371c0, org.springframework.security.web.context.SecurityContextPersistenceFilter@6432ce09, org.springframework.security.web.header.HeaderWriterFilter@6bcb493e, org.springframework.web.filter.CorsFilter@5a43d7e4, org.springframework.security.web.authentication.logout.LogoutFilter@73129907, com.todotchi.backend.security.JwtAuthenticationFilter@5de7e0f6, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@357afae1, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@7eb6889c, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@254fe08, org.springframework.security.web.session.SessionManagementFilter@5cef3456, org.springframework.security.web.access.ExceptionTranslationFilter@78fa82c, org.springframework.security.web.access.intercept.AuthorizationFilter@29ff3af]
+2026-12-14 00:48:21.129  INFO 23496 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 58151 (http) with context path ''
+2026-12-14 00:48:21.176  INFO 23496 --- [           main] c.todotchi.backend.DemoApplicationTests  : Started DemoApplicationTests in 31.683 seconds (JVM running for 38.024)
+2026-12-14 00:48:22.278  INFO 23496 --- [           main] c.t.backend.initializer.DataInitializer  : shop data initialized.
+2026-12-14 00:48:23.384  INFO 23496 --- [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-14 00:48:23.385  INFO 23496 --- [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-14 00:48:23.390  INFO 23496 --- [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 5 ms
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 36.977 s - in com.todotchi.backend.DemoApplicationTests
+[INFO] Running com.todotchi.backend.TodoIntegrationTest
+2026-12-14 00:48:23.839  INFO 23496 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Neither @ContextConfiguration nor @ContextHierarchy found for test class [com.todotchi.backend.TodoIntegrationTest], using SpringBootContextLoader
+2026-12-14 00:48:23.843  INFO 23496 --- [           main] o.s.t.c.support.AbstractContextLoader    : Could not detect default resource locations for test class [com.todotchi.backend.TodoIntegrationTest]: no resource found for suffixes {-context.xml, Context.groovy}.
+2026-12-14 00:48:23.844  INFO 23496 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.todotchi.backend.TodoIntegrationTest]: TodoIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-14 00:48:23.896  INFO 23496 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.todotchi.backend.DemoApplication for test class com.todotchi.backend.TodoIntegrationTest
+2026-12-14 00:48:23.903  INFO 23496 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+2026-12-14 00:48:23.904  INFO 23496 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@2361f828, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@3ebaa33c, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@4c01cb27, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@7abc7f5d, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@56b0789a, org.springframework.test.context.support.DirtiesContextTestExecutionListener@3d789233, org.springframework.test.context.transaction.TransactionalTestExecutionListener@7fe23e48, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@66bdf07e, org.springframework.test.context.event.EventPublishingTestExecutionListener@331c309b, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@4a0cd5c1, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@24f2a2b6, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@2dc59856, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@7f8fed9d, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@53818d70, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@62d772a4]
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v2.5.5)
+
+2026-12-14 00:48:24.023  INFO 23496 --- [           main] c.todotchi.backend.TodoIntegrationTest   : Starting TodoIntegrationTest using Java 22.0.2 on Julia-HP with PID 23496 (started by julia in C:\Users\julia\@JULIA\HdM\Bachelorarbeit\Repos\bachelor-abgabe-repo\to-dotchi-bachelor\to-dotchi-backend)
+2026-12-14 00:48:24.028  INFO 23496 --- [           main] c.todotchi.backend.TodoIntegrationTest   : No active profile set, falling back to default profiles: default
+2026-12-14 00:48:25.166  INFO 23496 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-14 00:48:25.307  INFO 23496 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 139 ms. Found 5 JPA repository interfaces.
+2026-12-14 00:48:26.061  INFO 23496 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-14 00:48:26.095  INFO 23496 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-14 00:48:26.100  INFO 23496 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-14 00:48:26.101  INFO 23496 --- [           main] org.hibernate.dialect.Dialect            : HHH000400: Using dialect: org.hibernate.dialect.H2Dialect
+2026-12-14 00:48:26.799  INFO 23496 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2026-12-14 00:48:26.802  INFO 23496 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-14 00:48:27.583  INFO 23496 --- [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 06572b5b-2d55-4905-92fc-40237d988b8d
+
+2026-12-14 00:48:27.835  WARN 23496 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-14 00:48:28.493  INFO 23496 --- [           main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@36262c47, org.springframework.security.web.context.SecurityContextPersistenceFilter@6030fd3e, org.springframework.security.web.header.HeaderWriterFilter@423d5c81, org.springframework.web.filter.CorsFilter@55764e19, org.springframework.security.web.authentication.logout.LogoutFilter@7434541, com.todotchi.backend.security.JwtAuthenticationFilter@24a3b6ac, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@8abb4a5, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@20da2865, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@68c7a7fc, org.springframework.security.web.session.SessionManagementFilter@4f11eec5, org.springframework.security.web.access.ExceptionTranslationFilter@5b066eab, org.springframework.security.web.access.intercept.AuthorizationFilter@1edf7722]
+2026-12-14 00:48:29.551  INFO 23496 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-14 00:48:29.552  INFO 23496 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-14 00:48:29.557  INFO 23496 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-14 00:48:29.632  INFO 23496 --- [           main] c.todotchi.backend.TodoIntegrationTest   : Started TodoIntegrationTest in 5.703 seconds (JVM running for 46.48)
+2026-12-14 00:48:29.728  INFO 23496 --- [           main] c.t.backend.initializer.DataInitializer  : shop data initialized.
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/account/login
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"39"]
+             Body = {"mail": "coins-194390500@example.com"}
+    Session Attrs = {}
+
+Handler:
+             Type = com.todotchi.backend.controller.AccountController
+           Method = com.todotchi.backend.controller.AccountController#login(Map)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"1; mode=block", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"accountId":1,"hasToDotchi":false,"toDotchi":null,"token":"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb2lucy0xOTQzOTA1MDBAZXhhbXBsZS5jb20iLCJpYXQiOjE3OTcyMDU3MTAsImV4cCI6MTc5NzIwOTMxMH0.0yITDT20Ir1KZDChTB6bFWkxOXYmOvLB1HsQ9CO9tvM"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/account/login
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"41"]
+             Body = {"mail": "creator-247165700@example.com"}
+    Session Attrs = {}
+
+Handler:
+             Type = com.todotchi.backend.controller.AccountController
+           Method = com.todotchi.backend.controller.AccountController#login(Map)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"1; mode=block", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"accountId":2,"hasToDotchi":false,"toDotchi":null,"token":"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjcmVhdG9yLTI0NzE2NTcwMEBleGFtcGxlLmNvbSIsImlhdCI6MTc5NzIwNTcxMCwiZXhwIjoxNzk3MjA5MzEwfQ.1Th_zaueZOAgJMd7JBwBOJf8gAB4mSeMgZAEGY_Eg28"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/account/login
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"41"]
+             Body = {"mail": "history-326759300@example.com"}
+    Session Attrs = {}
+
+Handler:
+             Type = com.todotchi.backend.controller.AccountController
+           Method = com.todotchi.backend.controller.AccountController#login(Map)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"1; mode=block", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"accountId":3,"hasToDotchi":false,"toDotchi":null,"token":"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJoaXN0b3J5LTMyNjc1OTMwMEBleGFtcGxlLmNvbSIsImlhdCI6MTc5NzIwNTcxMSwiZXhwIjoxNzk3MjA5MzExfQ.E7BzUEMRfOUiQpCV73_KTSphYENEiscCUfVWfpiRqCY"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/account/login
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"39"]
+             Body = {"mail": "lista-407886300@example.com"}
+    Session Attrs = {}
+
+Handler:
+             Type = com.todotchi.backend.controller.AccountController
+           Method = com.todotchi.backend.controller.AccountController#login(Map)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"1; mode=block", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"accountId":4,"hasToDotchi":false,"toDotchi":null,"token":"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJsaXN0YS00MDc4ODYzMDBAZXhhbXBsZS5jb20iLCJpYXQiOjE3OTcyMDU3MTEsImV4cCI6MTc5NzIwOTMxMX0.S5E2sDOq7zjLLnL5Fc4gx74G_-evFYHZvOEDU4KG2Z4"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/account/login
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"40"]
+             Body = {"mail": "double-459032400@example.com"}
+    Session Attrs = {}
+
+Handler:
+             Type = com.todotchi.backend.controller.AccountController
+           Method = com.todotchi.backend.controller.AccountController#login(Map)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"1; mode=block", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"accountId":5,"hasToDotchi":false,"toDotchi":null,"token":"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkb3VibGUtNDU5MDMyNDAwQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk3MjA1NzExLCJleHAiOjE3OTcyMDkzMTF9.Sh-sk2oE4mEG3LSzNfOPuy8kjylMy0iKQKUU0Zybp-4"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/account/login
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"39"]
+             Body = {"mail": "owner-547963900@example.com"}
+    Session Attrs = {}
+
+Handler:
+             Type = com.todotchi.backend.controller.AccountController
+           Method = com.todotchi.backend.controller.AccountController#login(Map)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"1; mode=block", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"accountId":6,"hasToDotchi":false,"toDotchi":null,"token":"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJvd25lci01NDc5NjM5MDBAZXhhbXBsZS5jb20iLCJpYXQiOjE3OTcyMDU3MTEsImV4cCI6MTc5NzIwOTMxMX0.75AjS5jIdV48RxN-8aIEvrpz_nwIF4JRrIDimnKXw1s"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 6, Failures: 0, Errors: 6, Skipped: 0, Time elapsed: 7.453 s <<< FAILURE! - in com.todotchi.backend.TodoIntegrationTest
+[ERROR] markAsDone_increasesCoinsByWorkload  Time elapsed: 1.198 s  <<< ERROR!
+java.lang.ClassCastException: class java.lang.Integer cannot be cast to class [C (java.lang.Integer and [C are in module java.base of loader 'bootstrap')
+	at com.todotchi.backend.TodoIntegrationTest.loginAndGetSession(TodoIntegrationTest.java:187)
+	at com.todotchi.backend.TodoIntegrationTest.markAsDone_increasesCoinsByWorkload(TodoIntegrationTest.java:58)
+
+[ERROR] addTodo_persistsAndReturnsTodoOfAuthenticatedUser  Time elapsed: 0.113 s  <<< ERROR!
+java.lang.ClassCastException: class java.lang.Integer cannot be cast to class [C (java.lang.Integer and [C are in module java.base of loader 'bootstrap')
+	at com.todotchi.backend.TodoIntegrationTest.loginAndGetSession(TodoIntegrationTest.java:187)
+	at com.todotchi.backend.TodoIntegrationTest.addTodo_persistsAndReturnsTodoOfAuthenticatedUser(TodoIntegrationTest.java:44)
+
+[ERROR] doneTodo_movesFromOpenListToDoneList  Time elapsed: 0.062 s  <<< ERROR!
+java.lang.ClassCastException: class java.lang.Integer cannot be cast to class [C (java.lang.Integer and [C are in module java.base of loader 'bootstrap')
+	at com.todotchi.backend.TodoIntegrationTest.loginAndGetSession(TodoIntegrationTest.java:187)
+	at com.todotchi.backend.TodoIntegrationTest.doneTodo_movesFromOpenListToDoneList(TodoIntegrationTest.java:144)
+
+[ERROR] openTodos_onlyContainTodosOfAuthenticatedUser  Time elapsed: 0.063 s  <<< ERROR!
+java.lang.ClassCastException: class java.lang.Integer cannot be cast to class [C (java.lang.Integer and [C are in module java.base of loader 'bootstrap')
+	at com.todotchi.backend.TodoIntegrationTest.loginAndGetSession(TodoIntegrationTest.java:187)
+	at com.todotchi.backend.TodoIntegrationTest.openTodos_onlyContainTodosOfAuthenticatedUser(TodoIntegrationTest.java:127)
+
+[ERROR] markAsDone_twice_awardsCoinsOnlyOnce  Time elapsed: 0.088 s  <<< ERROR!
+java.lang.ClassCastException: class java.lang.Integer cannot be cast to class [C (java.lang.Integer and [C are in module java.base of loader 'bootstrap')
+	at com.todotchi.backend.TodoIntegrationTest.loginAndGetSession(TodoIntegrationTest.java:187)
+	at com.todotchi.backend.TodoIntegrationTest.markAsDone_twice_awardsCoinsOnlyOnce(TodoIntegrationTest.java:75)
+
+[ERROR] otherUser_cannotMarkForeignTodoAsDone  Time elapsed: 0.037 s  <<< ERROR!
+java.lang.ClassCastException: class java.lang.Integer cannot be cast to class [C (java.lang.Integer and [C are in module java.base of loader 'bootstrap')
+	at com.todotchi.backend.TodoIntegrationTest.loginAndGetSession(TodoIntegrationTest.java:187)
+	at com.todotchi.backend.TodoIntegrationTest.otherUser_cannotMarkForeignTodoAsDone(TodoIntegrationTest.java:95)
+
+2026-12-14 00:48:32.818  INFO 23496 --- [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-14 00:48:32.820  INFO 23496 --- [ionShutdownHook] .SchemaDropperImpl$DelayedDropActionImpl : HHH000477: Starting delayed evictData of schema as part of SessionFactory shut-down'
+2026-12-14 00:48:32.841  INFO 23496 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-14 00:48:32.847  INFO 23496 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-12-14 00:48:32.855  INFO 23496 --- [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-14 00:48:32.855  INFO 23496 --- [ionShutdownHook] .SchemaDropperImpl$DelayedDropActionImpl : HHH000477: Starting delayed evictData of schema as part of SessionFactory shut-down'
+2026-12-14 00:48:32.871  INFO 23496 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
+2026-12-14 00:48:32.873  INFO 23496 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Errors: 
+[ERROR]   TodoIntegrationTest.addTodo_persistsAndReturnsTodoOfAuthenticatedUser:44->loginAndGetSession:187 ClassCast
+[ERROR]   TodoIntegrationTest.doneTodo_movesFromOpenListToDoneList:144->loginAndGetSession:187 ClassCast
+[ERROR]   TodoIntegrationTest.markAsDone_increasesCoinsByWorkload:58->loginAndGetSession:187 ClassCast
+[ERROR]   TodoIntegrationTest.markAsDone_twice_awardsCoinsOnlyOnce:75->loginAndGetSession:187 ClassCast
+[ERROR]   TodoIntegrationTest.openTodos_onlyContainTodosOfAuthenticatedUser:127->loginAndGetSession:187 ClassCast
+[ERROR]   TodoIntegrationTest.otherUser_cannotMarkForeignTodoAsDone:95->loginAndGetSession:187 ClassCast
+[INFO] 
+[ERROR] Tests run: 8, Failures: 0, Errors: 6, Skipped: 0
+[INFO] 
+[ERROR] There are test failures.
+
+Please refer to C:\Users\julia\@JULIA\HdM\Bachelorarbeit\Repos\bachelor-abgabe-repo\to-dotchi-bachelor\to-dotchi-backend\target\surefire-reports for the individual test results.
+Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.11:report (default-cli) @ to-dotchi-backend ---
+[INFO] Loading execution data file C:\Users\julia\@JULIA\HdM\Bachelorarbeit\Repos\bachelor-abgabe-repo\to-dotchi-bachelor\to-dotchi-backend\target\jacoco.exec
+[INFO] Analyzed bundle 'to-dotchi-backend' with 30 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 01:00 min
+[INFO] Finished at: 2026-12-14T00:48:34+01:00
+[INFO] ------------------------------------------------------------------------

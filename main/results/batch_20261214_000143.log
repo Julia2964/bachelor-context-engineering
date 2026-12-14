@@ -1,0 +1,137 @@
+[00:01:43] Batch start: study=main block=10 run=all dry_run=0
+[00:01:44] === Run 82: T09 K1 glm-5.3-flash r2 -> main-exp/T09/K1/glm-5.3-flash/r2
+[00:03:28] Agent finished (exit 0)
+[00:03:29] Check: ./mvnw test
+[00:04:14] Starting app
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copying
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copied
+[00:05:57] Acceptance tests
+[00:17:13] SCORE T09: 4/4
+Appended run 82: 82,T09,K1,glm-5.3-flash,2,main-exp/T09/K1/glm-5.3-flash/r2,2026-12-14T00:01:44+01:00,2026-12-14T00:03:28+01:00,104,1,6588,2416,1,1,1,1,1,NA,4,4,0,
+remote: 
+remote: Create a pull request for 'main-exp/T09/K1/glm-5.3-flash/r2' on GitHub by visiting:        
+remote:      https://github.com/Julia2964/to-dotchi-bachelor/pull/new/main-exp/T09/K1/glm-5.3-flash/r2        
+remote: 
+[00:17:26] Pushed main-exp/T09/K1/glm-5.3-flash/r2
+[00:17:31] Run 82 done
+[00:17:32] === Run 83: T10 K1 glm-5.3-flash r3 -> main-exp/T10/K1/glm-5.3-flash/r3
+[00:20:19] Agent finished (exit 0)
+[00:20:21] Check: ./mvnw test
+[00:21:13] Starting app
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copying
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copied
+[00:22:49] Acceptance tests
+[00:23:33] SCORE T10: 1/5
+Appended run 83: 83,T10,K1,glm-5.3-flash,3,main-exp/T10/K1/glm-5.3-flash/r3,2026-12-14T00:17:33+01:00,2026-12-14T00:20:19+01:00,166,2,13036,1464,1,1,1,1,1,NA,1,5,0,
+remote: 
+remote: Create a pull request for 'main-exp/T10/K1/glm-5.3-flash/r3' on GitHub by visiting:        
+remote:      https://github.com/Julia2964/to-dotchi-bachelor/pull/new/main-exp/T10/K1/glm-5.3-flash/r3        
+remote: 
+[00:23:43] Pushed main-exp/T10/K1/glm-5.3-flash/r3
+[00:23:46] Run 83 done
+[00:23:56] === Run 84: T10 K3 glm-5.3-flash r2 -> main-exp/T10/K3/glm-5.3-flash/r2
+[00:30:31] Agent finished (exit 0)
+[00:30:43] Check: ./mvnw test
+[00:32:01] Starting app
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copying
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copied
+[00:33:46] Acceptance tests
+[00:35:18] SCORE T10: 1/5
+Appended run 84: 84,T10,K3,glm-5.3-flash,2,main-exp/T10/K3/glm-5.3-flash/r2,2026-12-14T00:23:56+01:00,2026-12-14T00:30:31+01:00,395,1,49962,3110,1,1,1,1,1,NA,1,5,0,
+remote: 
+remote: Create a pull request for 'main-exp/T10/K3/glm-5.3-flash/r2' on GitHub by visiting:        
+remote:      https://github.com/Julia2964/to-dotchi-bachelor/pull/new/main-exp/T10/K3/glm-5.3-flash/r2        
+remote: 
+[00:35:37] Pushed main-exp/T10/K3/glm-5.3-flash/r2
+[00:35:43] Run 84 done
+[00:35:44] === Run 85: T10 K2 glm-5.3-flash r3 -> main-exp/T10/K2/glm-5.3-flash/r3
+[00:42:56] Agent finished (exit 0)
+[00:42:58] Check: ./mvnw test
+[00:44:26] Starting app
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copying
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copied
+[00:46:08] Acceptance tests
+[00:49:58] SCORE T10: 3/5
+Appended run 85: 85,T10,K2,glm-5.3-flash,3,main-exp/T10/K2/glm-5.3-flash/r3,2026-12-14T00:35:44+01:00,2026-12-14T00:42:56+01:00,432,1,7703,2949,1,2,1,0,0,NA,3,5,0,
+remote: 
+remote: Create a pull request for 'main-exp/T10/K2/glm-5.3-flash/r3' on GitHub by visiting:        
+remote:      https://github.com/Julia2964/to-dotchi-bachelor/pull/new/main-exp/T10/K2/glm-5.3-flash/r3        
+remote: 
+[00:50:16] Pushed main-exp/T10/K2/glm-5.3-flash/r3
+[00:50:22] Run 85 done
+[00:50:37] === Run 86: T10 K3 glm-5.3-flash r3 -> main-exp/T10/K3/glm-5.3-flash/r3
+[00:57:16] Agent finished (exit 0)
+[00:57:27] Check: ./mvnw test
+[00:58:55] Starting app
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copying
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copied
+[01:00:51] Acceptance tests
+[01:04:06] SCORE T10: 5/5
+Appended run 86: 86,T10,K3,glm-5.3-flash,3,main-exp/T10/K3/glm-5.3-flash/r3,2026-12-14T00:50:37+01:00,2026-12-14T00:57:16+01:00,399,1,49962,2809,1,2,1,1,1,NA,5,5,0,
+remote: 
+remote: Create a pull request for 'main-exp/T10/K3/glm-5.3-flash/r3' on GitHub by visiting:        
+remote:      https://github.com/Julia2964/to-dotchi-bachelor/pull/new/main-exp/T10/K3/glm-5.3-flash/r3        
+remote: 
+[01:04:20] Pushed main-exp/T10/K3/glm-5.3-flash/r3
+[01:04:25] Run 86 done
+[01:04:36] === Run 87: T09 K3 glm-5.3-flash r2 -> main-exp/T09/K3/glm-5.3-flash/r2
+[01:06:08] Agent finished (exit 0)
+[01:06:16] Check: ./mvnw test
+[01:06:45] Starting app
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copying
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copied
+[01:08:28] Acceptance tests
+[01:19:35] SCORE T09: 4/4
+Appended run 87: 87,T09,K3,glm-5.3-flash,2,main-exp/T09/K3/glm-5.3-flash/r2,2026-12-14T01:04:36+01:00,2026-12-14T01:06:07+01:00,91,1,49834,1600,1,1,1,1,1,NA,4,4,0,
+remote: 
+remote: Create a pull request for 'main-exp/T09/K3/glm-5.3-flash/r2' on GitHub by visiting:        
+remote:      https://github.com/Julia2964/to-dotchi-bachelor/pull/new/main-exp/T09/K3/glm-5.3-flash/r2        
+remote: 
+[01:19:47] Pushed main-exp/T09/K3/glm-5.3-flash/r2
+[01:19:53] Run 87 done
+[01:19:53] === Run 88: T09 K2 glm-5.3-flash r3 -> main-exp/T09/K2/glm-5.3-flash/r3
+[01:21:13] Agent finished (exit 0)
+[01:21:14] Check: ./mvnw test
+[01:21:51] Starting app
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copying
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copied
+[01:23:32] Acceptance tests
+[01:35:19] SCORE T09: 4/4
+Appended run 88: 88,T09,K2,glm-5.3-flash,3,main-exp/T09/K2/glm-5.3-flash/r3,2026-12-14T01:19:54+01:00,2026-12-14T01:21:13+01:00,79,1,9715,1896,1,1,1,1,1,NA,4,4,0,
+remote: 
+remote: Create a pull request for 'main-exp/T09/K2/glm-5.3-flash/r3' on GitHub by visiting:        
+remote:      https://github.com/Julia2964/to-dotchi-bachelor/pull/new/main-exp/T09/K2/glm-5.3-flash/r3        
+remote: 
+[01:35:30] Pushed main-exp/T09/K2/glm-5.3-flash/r3
+[01:35:35] Run 88 done
+[01:35:46] === Run 89: T09 K3 glm-5.3-flash r3 -> main-exp/T09/K3/glm-5.3-flash/r3
+[01:36:53] Agent finished (exit 0)
+[01:37:02] Check: ./mvnw test
+[01:37:26] Starting app
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copying
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copied
+[01:38:51] Acceptance tests
+[01:49:49] SCORE T09: 4/4
+Appended run 89: 89,T09,K3,glm-5.3-flash,3,main-exp/T09/K3/glm-5.3-flash/r3,2026-12-14T01:35:47+01:00,2026-12-14T01:36:53+01:00,66,1,49834,1754,1,1,1,1,1,NA,4,4,0,
+remote: 
+remote: Create a pull request for 'main-exp/T09/K3/glm-5.3-flash/r3' on GitHub by visiting:        
+remote:      https://github.com/Julia2964/to-dotchi-bachelor/pull/new/main-exp/T09/K3/glm-5.3-flash/r3        
+remote: 
+[01:50:02] Pushed main-exp/T09/K3/glm-5.3-flash/r3
+[01:50:07] Run 89 done
+[01:50:08] === Run 90: T09 K1 glm-5.3-flash r3 -> main-exp/T09/K1/glm-5.3-flash/r3
+[01:51:30] Agent finished (exit 0)
+[01:51:31] Check: ./mvnw test
+[01:51:57] Starting app
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copying
+ to-dotchi-bachelor-db-1 copy seed-data/seed.sql to to-dotchi-bachelor-db-1:/tmp/seed.sql Copied
+[01:53:45] Acceptance tests
+[02:04:08] SCORE T09: 3/4
+Appended run 90: 90,T09,K1,glm-5.3-flash,3,main-exp/T09/K1/glm-5.3-flash/r3,2026-12-14T01:50:08+01:00,2026-12-14T01:51:30+01:00,82,1,6588,1793,1,1,1,1,1,NA,3,4,0,
+remote: 
+remote: Create a pull request for 'main-exp/T09/K1/glm-5.3-flash/r3' on GitHub by visiting:        
+remote:      https://github.com/Julia2964/to-dotchi-bachelor/pull/new/main-exp/T09/K1/glm-5.3-flash/r3        
+remote: 
+[02:04:20] Pushed main-exp/T09/K1/glm-5.3-flash/r3
+[02:04:25] Run 90 done
+[02:04:25] Batch end

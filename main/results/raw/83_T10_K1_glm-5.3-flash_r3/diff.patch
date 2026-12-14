@@ -1,0 +1,68 @@
+diff --git a/to-dotchi-backend/pom.xml b/to-dotchi-backend/pom.xml
+index 129869a..a8c76d2 100644
+--- a/to-dotchi-backend/pom.xml
++++ b/to-dotchi-backend/pom.xml
+@@ -75,6 +75,12 @@
+ 			<scope>test</scope>
+ 		</dependency>
+ 
++		<dependency>
++			<groupId>org.springframework.security</groupId>
++			<artifactId>spring-security-test</artifactId>
++			<scope>test</scope>
++		</dependency>
++
+ 	</dependencies>
+ 
+ 	<build>
+@@ -88,6 +94,50 @@
+ 				<artifactId>maven-surefire-plugin</artifactId>
+ 				<version>3.0.0-M3</version>
+ 			</plugin>
++			<plugin>
++				<groupId>org.jacoco</groupId>
++				<artifactId>jacoco-maven-plugin</artifactId>
++				<version>0.8.8</version>
++				<executions>
++					<execution>
++						<id>prepare-agent</id>
++						<goals>
++							<goal>prepare-agent</goal>
++						</goals>
++					</execution>
++					<execution>
++						<id>report</id>
++						<phase>verify</phase>
++						<goals>
++							<goal>report</goal>
++						</goals>
++					</execution>
++					<execution>
++						<id>check-todo-service-coverage</id>
++						<phase>verify</phase>
++						<goals>
++							<goal>check</goal>
++						</goals>
++						<configuration>
++							<includes>
++								<include>com/todotchi/backend/service/TodoService*</include>
++							</includes>
++							<rules>
++								<rule>
++									<element>CLASS</element>
++									<limits>
++										<limit>
++											<counter>LINE</counter>
++											<value>COVEREDRATIO</value>
++											<minimum>0.80</minimum>
++										</limit>
++									</limits>
++								</rule>
++							</rules>
++						</configuration>
++					</execution>
++				</executions>
++			</plugin>
+         </plugins>
+ 	</build>
+ 
