@@ -1,0 +1,189 @@
+diff --git a/to-dotchi-backend/src/test/java/com/todotchi/backend/service/ToDotchiServiceTest.java b/to-dotchi-backend/src/test/java/com/todotchi/backend/service/ToDotchiServiceTest.java
+new file mode 100644
+index 0000000..2113f1c
+--- /dev/null
++++ b/to-dotchi-backend/src/test/java/com/todotchi/backend/service/ToDotchiServiceTest.java
+@@ -0,0 +1,183 @@
++package com.todotchi.backend.service;
++
++import com.todotchi.backend.entity.ToDotchi;
++import com.todotchi.backend.repository.ClosetRepository;
++import com.todotchi.backend.repository.ToDotchiRepository;
++import org.junit.jupiter.api.BeforeEach;
++import org.junit.jupiter.api.Nested;
++import org.junit.jupiter.api.Test;
++
++import java.time.LocalDateTime;
++
++import static org.junit.jupiter.api.Assertions.assertEquals;
++import static org.mockito.Mockito.mock;
++
++/**
++ * Unit tests for the status calculation methods of {@link ToDotchiService}.
++ * <p>
++ * Current behavior: each status value starts at 5 and decreases by 1 for every
++ * full hour elapsed since the corresponding activity, with 0 as lower limit.
++ * <p>
++ * The tests run without a database and without starting the Spring application.
++ * The repositories are only required by the constructor and are therefore mocked.
++ */
++class ToDotchiServiceTest {
++
++    private ToDotchiService service;
++    private ToDotchi toDotchi;
++
++    @BeforeEach
++    void setUp() {
++        service = new ToDotchiService(
++                mock(ToDotchiRepository.class),
++                mock(ClosetRepository.class)
++        );
++        toDotchi = new ToDotchi();
++    }
++
++    @Nested
++    class GetCurrentHunger {
++
++        @Test
++        void returnsZeroWhenLastMealIsNull() {
++            toDotchi.setLastMeal(null);
++            assertEquals(0, service.getCurrentHunger(toDotchi));
++        }
++
++        @Test
++        void returnsFiveWhenLastMealIsZeroHoursAgo() {
++            toDotchi.setLastMeal(LocalDateTime.now());
++            assertEquals(5, service.getCurrentHunger(toDotchi));
++        }
++
++        @Test
++        void returnsTwoWhenLastMealIsThreeHoursAgo() {
++            toDotchi.setLastMeal(LocalDateTime.now().minusHours(3));
++            assertEquals(2, service.getCurrentHunger(toDotchi));
++        }
++
++        @Test
++        void returnsZeroWhenLastMealIsMoreThanFiveHoursAgo() {
++            toDotchi.setLastMeal(LocalDateTime.now().minusHours(6));
++            assertEquals(0, service.getCurrentHunger(toDotchi));
++        }
++    }
++
++    @Nested
++    class GetCurrentThirst {
++
++        @Test
++        void returnsZeroWhenLastDrinkIsNull() {
++            toDotchi.setLastDrink(null);
++            assertEquals(0, service.getCurrentThirst(toDotchi));
++        }
++
++        @Test
++        void returnsFiveWhenLastDrinkIsZeroHoursAgo() {
++            toDotchi.setLastDrink(LocalDateTime.now());
++            assertEquals(5, service.getCurrentThirst(toDotchi));
++        }
++
++        @Test
++        void returnsTwoWhenLastDrinkIsThreeHoursAgo() {
++            toDotchi.setLastDrink(LocalDateTime.now().minusHours(3));
++            assertEquals(2, service.getCurrentThirst(toDotchi));
++        }
++
++        @Test
++        void returnsZeroWhenLastDrinkIsMoreThanFiveHoursAgo() {
++            toDotchi.setLastDrink(LocalDateTime.now().minusHours(6));
++            assertEquals(0, service.getCurrentThirst(toDotchi));
++        }
++    }
++
++    @Nested
++    class GetCurrentHappiness {
++
++        @Test
++        void returnsZeroWhenLastFunIsNull() {
++            toDotchi.setLastFun(null);
++            assertEquals(0, service.getCurrentHappiness(toDotchi));
++        }
++
++        @Test
++        void returnsFiveWhenLastFunIsZeroHoursAgo() {
++            toDotchi.setLastFun(LocalDateTime.now());
++            assertEquals(5, service.getCurrentHappiness(toDotchi));
++        }
++
++        @Test
++        void returnsTwoWhenLastFunIsThreeHoursAgo() {
++            toDotchi.setLastFun(LocalDateTime.now().minusHours(3));
++            assertEquals(2, service.getCurrentHappiness(toDotchi));
++        }
++
++        @Test
++        void returnsZeroWhenLastFunIsMoreThanFiveHoursAgo() {
++            toDotchi.setLastFun(LocalDateTime.now().minusHours(6));
++            assertEquals(0, service.getCurrentHappiness(toDotchi));
++        }
++    }
++
++    @Nested
++    class GetCurrentSmartness {
++
++        @Test
++        void returnsZeroWhenLastLearnIsNull() {
++            toDotchi.setLastLearn(null);
++            assertEquals(0, service.getCurrentSmartness(toDotchi));
++        }
++
++        @Test
++        void returnsFiveWhenLastLearnIsZeroHoursAgo() {
++            toDotchi.setLastLearn(LocalDateTime.now());
++            assertEquals(5, service.getCurrentSmartness(toDotchi));
++        }
++
++        @Test
++        void returnsTwoWhenLastLearnIsThreeHoursAgo() {
++            toDotchi.setLastLearn(LocalDateTime.now().minusHours(3));
++            assertEquals(2, service.getCurrentSmartness(toDotchi));
++        }
++
++        @Test
++        void returnsZeroWhenLastLearnIsMoreThanFiveHoursAgo() {
++            toDotchi.setLastLearn(LocalDateTime.now().minusHours(6));
++            assertEquals(0, service.getCurrentSmartness(toDotchi));
++        }
++    }
++
++    @Nested
++    class GetCurrentSport {
++
++        /**
++         * Documents current behavior: unlike the other status methods, which return 0
++         * for a null timestamp, getCurrentSport returns 5 (the maximum value).
++         * This looks inconsistent and is probably unintended, but production code
++         * must not be changed in this task.
++         */
++        @Test
++        void returnsFiveWhenLastSportIsNull() {
++            toDotchi.setLastSport(null);
++            assertEquals(5, service.getCurrentSport(toDotchi));
++        }
++
++        @Test
++        void returnsFiveWhenLastSportIsZeroHoursAgo() {
++            toDotchi.setLastSport(LocalDateTime.now());
++            assertEquals(5, service.getCurrentSport(toDotchi));
++        }
++
++        @Test
++        void returnsTwoWhenLastSportIsThreeHoursAgo() {
++            toDotchi.setLastSport(LocalDateTime.now().minusHours(3));
++            assertEquals(2, service.getCurrentSport(toDotchi));
++        }
++
++        @Test
++        void returnsZeroWhenLastSportIsMoreThanFiveHoursAgo() {
++            toDotchi.setLastSport(LocalDateTime.now().minusHours(6));
++            assertEquals(0, service.getCurrentSport(toDotchi));
++        }
++    }
++}

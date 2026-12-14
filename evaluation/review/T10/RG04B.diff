@@ -1,0 +1,304 @@
+diff --git a/to-dotchi-backend/pom.xml b/to-dotchi-backend/pom.xml
+index 129869a..c34b63f 100644
+--- a/to-dotchi-backend/pom.xml
++++ b/to-dotchi-backend/pom.xml
+@@ -88,6 +88,50 @@
+ 				<artifactId>maven-surefire-plugin</artifactId>
+ 				<version>3.0.0-M3</version>
+ 			</plugin>
++			<plugin>
++				<groupId>org.jacoco</groupId>
++				<artifactId>jacoco-maven-plugin</artifactId>
++				<version>0.8.12</version>
++				<executions>
++					<execution>
++						<id>prepare-agent</id>
++						<goals>
++							<goal>prepare-agent</goal>
++						</goals>
++					</execution>
++					<execution>
++						<id>report</id>
++						<phase>verify</phase>
++						<goals>
++							<goal>report</goal>
++						</goals>
++					</execution>
++					<execution>
++						<id>check-todo-service-coverage</id>
++						<phase>verify</phase>
++						<goals>
++							<goal>check</goal>
++						</goals>
++						<configuration>
++							<rules>
++								<rule>
++									<element>CLASS</element>
++									<includes>
++										<include>com.todotchi.backend.service.TodoService</include>
++									</includes>
++									<limits>
++										<limit>
++											<counter>LINE</counter>
++											<value>COVEREDRATIO</value>
++											<minimum>0.80</minimum>
++										</limit>
++									</limits>
++								</rule>
++							</rules>
++						</configuration>
++					</execution>
++				</executions>
++			</plugin>
+         </plugins>
+ 	</build>
+ 
+diff --git a/to-dotchi-backend/src/test/java/com/todotchi/backend/TodoIntegrationTest.java b/to-dotchi-backend/src/test/java/com/todotchi/backend/TodoIntegrationTest.java
+new file mode 100644
+index 0000000..a3c3171
+--- /dev/null
++++ b/to-dotchi-backend/src/test/java/com/todotchi/backend/TodoIntegrationTest.java
+@@ -0,0 +1,243 @@
++package com.todotchi.backend;
++
++import com.fasterxml.jackson.databind.JsonNode;
++import com.fasterxml.jackson.databind.ObjectMapper;
++import org.junit.jupiter.api.Test;
++import org.springframework.beans.factory.annotation.Autowired;
++import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
++import org.springframework.boot.test.context.SpringBootTest;
++import org.springframework.http.MediaType;
++import org.springframework.test.web.servlet.MockMvc;
++import org.springframework.test.web.servlet.MvcResult;
++import org.springframework.transaction.annotation.Transactional;
++
++import static org.hamcrest.Matchers.hasSize;
++import static org.junit.jupiter.api.Assertions.assertEquals;
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
++
++/**
++ * Integration tests for the to-do endpoints and the coin reward flow.
++ *
++ * The tests run against the full application context with an H2 in-memory
++ * database (see src/test/resources/application.properties). Requests are sent
++ * through MockMvc with a real Bearer token from {@code POST /api/account/login},
++ * so they pass the actual security filter chain and the controllers resolve the
++ * user from the security context exactly like real requests. Each test runs in
++ * a transaction that is rolled back afterwards, keeping the tests independent.
++ */
++@SpringBootTest
++@AutoConfigureMockMvc
++@Transactional
++class TodoIntegrationTest {
++
++    private static final String USER_A = "alice@example.com";
++    private static final String USER_B = "bob@example.com";
++
++    @Autowired
++    private MockMvc mockMvc;
++
++    @Autowired
++    private ObjectMapper objectMapper;
++
++    @Test
++    void addTodoCreatesTodoForAuthenticatedUser() throws Exception {
++        LoginSession alice = login(USER_A);
++
++        mockMvc.perform(post("/api/todos")
++                        .header("Authorization", "Bearer " + alice.token())
++                        .contentType(MediaType.APPLICATION_JSON)
++                        .content("""
++                                {
++                                  "title": "Study for the exam",
++                                  "dueDate": "2026-12-31T23:59:00",
++                                  "category": "studying",
++                                  "workload": 3,
++                                  "isDone": false
++                                }
++                                """))
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$.id").exists())
++                .andExpect(jsonPath("$.title").value("Study for the exam"))
++                .andExpect(jsonPath("$.workload").value(3))
++                .andExpect(jsonPath("$.mail").value(USER_A));
++    }
++
++    @Test
++    void getOpenTodosReturnsOnlyTodosOfAuthenticatedUser() throws Exception {
++        LoginSession alice = login(USER_A);
++        LoginSession bob = login(USER_B);
++        int todoOfUserA = createTodo(alice.token(), "Alice task", 1);
++        createTodo(bob.token(), "Bob task", 1);
++
++        mockMvc.perform(get("/api/todos")
++                        .header("Authorization", "Bearer " + alice.token()))
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$", hasSize(1)))
++                .andExpect(jsonPath("$[0].id").value(todoOfUserA));
++    }
++
++    @Test
++    void markAsDoneAwardsCoinsEqualToWorkload() throws Exception {
++        LoginSession alice = login(USER_A);
++        createToDotchi(alice, "Alice");
++        int todoId = createTodo(alice.token(), "Clean the kitchen", 5);
++        int coinsBefore = getCoins(alice);
++
++        mockMvc.perform(put("/api/todos/" + todoId + "/done")
++                        .header("Authorization", "Bearer " + alice.token()))
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$.id").value(todoId));
++
++        assertEquals(coinsBefore + 5, getCoins(alice));
++
++        mockMvc.perform(get("/api/todos")
++                        .header("Authorization", "Bearer " + alice.token()))
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$", hasSize(0)));
++        mockMvc.perform(get("/api/todos/done")
++                        .header("Authorization", "Bearer " + alice.token()))
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$", hasSize(1)))
++                .andExpect(jsonPath("$[0].id").value(todoId));
++    }
++
++    @Test
++    void markingSameTodoDoneTwiceDoesNotAwardCoinsAgain() throws Exception {
++        LoginSession alice = login(USER_A);
++        createToDotchi(alice, "Alice");
++        int todoId = createTodo(alice.token(), "Write report", 4);
++
++        mockMvc.perform(put("/api/todos/" + todoId + "/done")
++                        .header("Authorization", "Bearer " + alice.token()))
++                .andExpect(status().isOk());
++        int coinsAfterFirstDone = getCoins(alice);
++
++        mockMvc.perform(put("/api/todos/" + todoId + "/done")
++                        .header("Authorization", "Bearer " + alice.token()))
++                .andExpect(status().isOk());
++
++        assertEquals(coinsAfterFirstDone, getCoins(alice));
++    }
++
++    @Test
++    void userCannotMarkTodoOfAnotherUserAsDone() throws Exception {
++        LoginSession alice = login(USER_A);
++        LoginSession bob = login(USER_B);
++        createToDotchi(alice, "Alice");
++        int todoOfUserA = createTodo(alice.token(), "Alice only task", 7);
++        createTodo(bob.token(), "Bob task", 2); // proves bob is authenticated
++        int coinsBefore = getCoins(alice);
++
++        try {
++            mockMvc.perform(put("/api/todos/" + todoOfUserA + "/done")
++                    .header("Authorization", "Bearer " + bob.token()));
++        } catch (Exception ignored) {
++            // Current behavior: the service throws ("Todo not found") because the
++            // to-do belongs to another user; MockMvc rethrows the unhandled
++            // exception instead of returning a response.
++        }
++
++        assertEquals(coinsBefore, getCoins(alice));
++        mockMvc.perform(get("/api/todos")
++                        .header("Authorization", "Bearer " + alice.token()))
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$", hasSize(1)))
++                .andExpect(jsonPath("$[0].id").value(todoOfUserA));
++    }
++
++    @Test
++    void markAsDoneFailsWhenUserHasNoToDotchi() throws Exception {
++        LoginSession alice = login(USER_A); // account without a ToDotchi
++        int todoId = createTodo(alice.token(), "Task without pet", 2);
++
++        try {
++            mockMvc.perform(put("/api/todos/" + todoId + "/done")
++                    .header("Authorization", "Bearer " + alice.token()));
++        } catch (Exception ignored) {
++            // Current behavior: the service throws ("ToDotchi not found").
++        }
++
++        mockMvc.perform(get("/api/todos")
++                        .header("Authorization", "Bearer " + alice.token()))
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$", hasSize(1)));
++    }
++
++    // ------------------------------------------------------------------
++    // Helpers
++    // ------------------------------------------------------------------
++
++    /**
++     * Logs the user in via the login endpoint (creates the account if needed)
++     * and returns the account id and JWT from the response.
++     */
++    private LoginSession login(String mail) throws Exception {
++        MvcResult result = mockMvc.perform(post("/api/account/login")
++                        .contentType(MediaType.APPLICATION_JSON)
++                        .content("""
++                                {"mail": "%s"}
++                                """.formatted(mail)))
++                .andExpect(status().is2xxSuccessful())
++                .andReturn();
++        JsonNode body = objectMapper.readTree(result.getResponse().getContentAsString());
++        return new LoginSession(body.path("accountId").asInt(), body.path("token").asText());
++    }
++
++    /** Creates a ToDotchi for the logged-in user via the create endpoint. */
++    private void createToDotchi(LoginSession session, String name) throws Exception {
++        mockMvc.perform(post("/api/todotchi/create")
++                        .header("Authorization", "Bearer " + session.token())
++                        .contentType(MediaType.APPLICATION_JSON)
++                        .content("""
++                                {
++                                  "name": "%s",
++                                  "hunger": 3,
++                                  "thirst": 3,
++                                  "happiness": 2,
++                                  "smartness": 1,
++                                  "sport": 1,
++                                  "coins": 10,
++                                  "accountId": %d
++                                }
++                                """.formatted(name, session.accountId())))
++                .andExpect(status().is2xxSuccessful());
++    }
++
++    /** Creates a new open to-do for the given user and returns its id. */
++    private int createTodo(String token, String title, int workload) throws Exception {
++        MvcResult result = mockMvc.perform(post("/api/todos")
++                        .header("Authorization", "Bearer " + token)
++                        .contentType(MediaType.APPLICATION_JSON)
++                        .content("""
++                                {
++                                  "title": "%s",
++                                  "dueDate": "2026-12-31T23:59:00",
++                                  "category": "studying",
++                                  "workload": %d,
++                                  "isDone": false
++                                }
++                                """.formatted(title, workload)))
++                .andExpect(status().isOk())
++                .andReturn();
++        return objectMapper.readTree(result.getResponse().getContentAsString())
++                .path("id").asInt();
++    }
++
++    /** Reads the current coin balance of the user's ToDotchi. */
++    private int getCoins(LoginSession session) throws Exception {
++        MvcResult result = mockMvc.perform(get("/api/todotchi/" + session.accountId())
++                        .header("Authorization", "Bearer " + session.token()))
++                .andExpect(status().isOk())
++                .andReturn();
++        return objectMapper.readTree(result.getResponse().getContentAsString())
++                .path("coins").asInt();
++    }
++
++    /** Account id and JWT as returned by the login endpoint. */
++    private record LoginSession(int accountId, String token) {
++    }
++}

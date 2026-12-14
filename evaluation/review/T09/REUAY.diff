@@ -1,0 +1,211 @@
+diff --git a/to-dotchi-backend/src/test/java/com/todotchi/backend/service/ToDotchiServiceTest.java b/to-dotchi-backend/src/test/java/com/todotchi/backend/service/ToDotchiServiceTest.java
+new file mode 100644
+index 0000000..a9750c8
+--- /dev/null
++++ b/to-dotchi-backend/src/test/java/com/todotchi/backend/service/ToDotchiServiceTest.java
+@@ -0,0 +1,205 @@
++package com.todotchi.backend.service;
++
++import com.todotchi.backend.entity.ToDotchi;
++import com.todotchi.backend.repository.ClosetRepository;
++import com.todotchi.backend.repository.ToDotchiRepository;
++import org.junit.jupiter.api.BeforeEach;
++import org.junit.jupiter.api.Test;
++
++import java.time.LocalDateTime;
++
++import static org.junit.jupiter.api.Assertions.assertEquals;
++import static org.mockito.Mockito.mock;
++
++/**
++ * Unit tests for the status calculation methods of {@link ToDotchiService}.
++ * The tests run without a database and without starting the Spring application.
++ */
++class ToDotchiServiceTest {
++
++    private ToDotchiService toDotchiService;
++    private ToDotchi toDotchi;
++
++    @BeforeEach
++    void setUp() {
++        // The status calculations only read timestamps from the ToDotchi,
++        // so mocked repositories are sufficient.
++        toDotchiService = new ToDotchiService(
++                mock(ToDotchiRepository.class), mock(ClosetRepository.class));
++        toDotchi = new ToDotchi();
++    }
++
++    // ------------------------------------------------------------------
++    // getCurrentHunger
++    // ------------------------------------------------------------------
++
++    @Test
++    void getCurrentHungerReturnsZeroWhenLastMealIsNull() {
++        // NOTE: The Javadoc of getCurrentHunger says the maximum is returned when the
++        // timestamp is unknown, but the implementation returns 0.
++        // This test verifies the current behavior.
++        toDotchi.setLastMeal(null);
++
++        assertEquals(0, toDotchiService.getCurrentHunger(toDotchi));
++    }
++
++    @Test
++    void getCurrentHungerReturnsFiveWhenLastMealIsZeroHoursAgo() {
++        toDotchi.setLastMeal(LocalDateTime.now().minusHours(0));
++
++        assertEquals(5, toDotchiService.getCurrentHunger(toDotchi));
++    }
++
++    @Test
++    void getCurrentHungerReturnsTwoWhenLastMealIsThreeHoursAgo() {
++        toDotchi.setLastMeal(LocalDateTime.now().minusHours(3));
++
++        assertEquals(2, toDotchiService.getCurrentHunger(toDotchi));
++    }
++
++    @Test
++    void getCurrentHungerReturnsZeroWhenLastMealIsMoreThanFiveHoursAgo() {
++        toDotchi.setLastMeal(LocalDateTime.now().minusHours(6));
++
++        assertEquals(0, toDotchiService.getCurrentHunger(toDotchi));
++    }
++
++    // ------------------------------------------------------------------
++    // getCurrentThirst
++    // ------------------------------------------------------------------
++
++    @Test
++    void getCurrentThirstReturnsZeroWhenLastDrinkIsNull() {
++        // NOTE: The Javadoc of getCurrentThirst says the maximum is returned when the
++        // timestamp is unknown, but the implementation returns 0.
++        // This test verifies the current behavior.
++        toDotchi.setLastDrink(null);
++
++        assertEquals(0, toDotchiService.getCurrentThirst(toDotchi));
++    }
++
++    @Test
++    void getCurrentThirstReturnsFiveWhenLastDrinkIsZeroHoursAgo() {
++        toDotchi.setLastDrink(LocalDateTime.now().minusHours(0));
++
++        assertEquals(5, toDotchiService.getCurrentThirst(toDotchi));
++    }
++
++    @Test
++    void getCurrentThirstReturnsTwoWhenLastDrinkIsThreeHoursAgo() {
++        toDotchi.setLastDrink(LocalDateTime.now().minusHours(3));
++
++        assertEquals(2, toDotchiService.getCurrentThirst(toDotchi));
++    }
++
++    @Test
++    void getCurrentThirstReturnsZeroWhenLastDrinkIsMoreThanFiveHoursAgo() {
++        toDotchi.setLastDrink(LocalDateTime.now().minusHours(6));
++
++        assertEquals(0, toDotchiService.getCurrentThirst(toDotchi));
++    }
++
++    // ------------------------------------------------------------------
++    // getCurrentHappiness
++    // ------------------------------------------------------------------
++
++    @Test
++    void getCurrentHappinessReturnsZeroWhenLastFunIsNull() {
++        // NOTE: The Javadoc of getCurrentHappiness says the maximum is returned when the
++        // timestamp is unknown, but the implementation returns 0.
++        // This test verifies the current behavior.
++        toDotchi.setLastFun(null);
++
++        assertEquals(0, toDotchiService.getCurrentHappiness(toDotchi));
++    }
++
++    @Test
++    void getCurrentHappinessReturnsFiveWhenLastFunIsZeroHoursAgo() {
++        toDotchi.setLastFun(LocalDateTime.now().minusHours(0));
++
++        assertEquals(5, toDotchiService.getCurrentHappiness(toDotchi));
++    }
++
++    @Test
++    void getCurrentHappinessReturnsTwoWhenLastFunIsThreeHoursAgo() {
++        toDotchi.setLastFun(LocalDateTime.now().minusHours(3));
++
++        assertEquals(2, toDotchiService.getCurrentHappiness(toDotchi));
++    }
++
++    @Test
++    void getCurrentHappinessReturnsZeroWhenLastFunIsMoreThanFiveHoursAgo() {
++        toDotchi.setLastFun(LocalDateTime.now().minusHours(6));
++
++        assertEquals(0, toDotchiService.getCurrentHappiness(toDotchi));
++    }
++
++    // ------------------------------------------------------------------
++    // getCurrentSmartness
++    // ------------------------------------------------------------------
++
++    @Test
++    void getCurrentSmartnessReturnsZeroWhenLastLearnIsNull() {
++        // NOTE: The Javadoc of getCurrentSmartness says the maximum is returned when the
++        // timestamp is unknown, but the implementation returns 0.
++        // This test verifies the current behavior.
++        toDotchi.setLastLearn(null);
++
++        assertEquals(0, toDotchiService.getCurrentSmartness(toDotchi));
++    }
++
++    @Test
++    void getCurrentSmartnessReturnsFiveWhenLastLearnIsZeroHoursAgo() {
++        toDotchi.setLastLearn(LocalDateTime.now().minusHours(0));
++
++        assertEquals(5, toDotchiService.getCurrentSmartness(toDotchi));
++    }
++
++    @Test
++    void getCurrentSmartnessReturnsTwoWhenLastLearnIsThreeHoursAgo() {
++        toDotchi.setLastLearn(LocalDateTime.now().minusHours(3));
++
++        assertEquals(2, toDotchiService.getCurrentSmartness(toDotchi));
++    }
++
++    @Test
++    void getCurrentSmartnessReturnsZeroWhenLastLearnIsMoreThanFiveHoursAgo() {
++        toDotchi.setLastLearn(LocalDateTime.now().minusHours(6));
++
++        assertEquals(0, toDotchiService.getCurrentSmartness(toDotchi));
++    }
++
++    // ------------------------------------------------------------------
++    // getCurrentSport
++    // ------------------------------------------------------------------
++
++    @Test
++    void getCurrentSportReturnsFiveWhenLastSportIsNull() {
++        // NOTE: Unlike the other status methods (which return 0 for a null timestamp),
++        // getCurrentSport returns the maximum value 5. This test verifies the current behavior.
++        toDotchi.setLastSport(null);
++
++        assertEquals(5, toDotchiService.getCurrentSport(toDotchi));
++    }
++
++    @Test
++    void getCurrentSportReturnsFiveWhenLastSportIsZeroHoursAgo() {
++        toDotchi.setLastSport(LocalDateTime.now().minusHours(0));
++
++        assertEquals(5, toDotchiService.getCurrentSport(toDotchi));
++    }
++
++    @Test
++    void getCurrentSportReturnsTwoWhenLastSportIsThreeHoursAgo() {
++        toDotchi.setLastSport(LocalDateTime.now().minusHours(3));
++
++        assertEquals(2, toDotchiService.getCurrentSport(toDotchi));
++    }
++
++    @Test
++    void getCurrentSportReturnsZeroWhenLastSportIsMoreThanFiveHoursAgo() {
++        toDotchi.setLastSport(LocalDateTime.now().minusHours(6));
++
++        assertEquals(0, toDotchiService.getCurrentSport(toDotchi));
++    }
++}

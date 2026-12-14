@@ -1,0 +1,87 @@
+diff --git a/to-dotchi-backend/src/test/java/com/todotchi/backend/service/ToDotchiServiceTest.java b/to-dotchi-backend/src/test/java/com/todotchi/backend/service/ToDotchiServiceTest.java
+new file mode 100644
+index 0000000..deccba5
+--- /dev/null
++++ b/to-dotchi-backend/src/test/java/com/todotchi/backend/service/ToDotchiServiceTest.java
+@@ -0,0 +1,81 @@
++package com.todotchi.backend.service;
++
++import com.todotchi.backend.entity.ToDotchi;
++import com.todotchi.backend.repository.ClosetRepository;
++import com.todotchi.backend.repository.ToDotchiRepository;
++import org.junit.jupiter.api.BeforeEach;
++import org.junit.jupiter.api.Nested;
++import org.junit.jupiter.api.Test;
++
++import java.time.LocalDateTime;
++import java.util.function.BiConsumer;
++
++import static org.junit.jupiter.api.Assertions.assertEquals;
++import static org.mockito.Mockito.mock;
++
++/**
++ * Unit tests for the status calculation of {@link ToDotchiService}.
++ * No Spring context and no database: the repositories are mocks and are not used by the tested methods.
++ *
++ * Current behaviour: value = max(0, 5 - full hours since the timestamp).
++ * Note: the Javadoc says that a missing timestamp (null) returns the maximum value (5),
++ * but hunger, thirst, happiness and smartness return 0. Only sport returns 5.
++ * The tests check the current behaviour of the code.
++ */
++class ToDotchiServiceTest {
++
++    private ToDotchiService service;
++
++    @BeforeEach
++    void setUp() {
++        service = new ToDotchiService(mock(ToDotchiRepository.class), mock(ClosetRepository.class));
++    }
++
++    /** ToDotchi with one timestamp set by the given setter (null = timestamp unknown). */
++    private static ToDotchi toDotchiWith(BiConsumer<ToDotchi, LocalDateTime> setter, Long hoursAgo) {
++        ToDotchi toDotchi = new ToDotchi();
++        setter.accept(toDotchi, hoursAgo == null ? null : LocalDateTime.now().minusHours(hoursAgo));
++        return toDotchi;
++    }
++
++    @Nested
++    class Hunger {
++        @Test void nullTimestampReturns0() { assertEquals(0, service.getCurrentHunger(toDotchiWith(ToDotchi::setLastMeal, null))); }
++        @Test void zeroHoursAgoReturns5() { assertEquals(5, service.getCurrentHunger(toDotchiWith(ToDotchi::setLastMeal, 0L))); }
++        @Test void threeHoursAgoReturns2() { assertEquals(2, service.getCurrentHunger(toDotchiWith(ToDotchi::setLastMeal, 3L))); }
++        @Test void moreThanFiveHoursAgoReturns0() { assertEquals(0, service.getCurrentHunger(toDotchiWith(ToDotchi::setLastMeal, 6L))); }
++    }
++
++    @Nested
++    class Thirst {
++        @Test void nullTimestampReturns0() { assertEquals(0, service.getCurrentThirst(toDotchiWith(ToDotchi::setLastDrink, null))); }
++        @Test void zeroHoursAgoReturns5() { assertEquals(5, service.getCurrentThirst(toDotchiWith(ToDotchi::setLastDrink, 0L))); }
++        @Test void threeHoursAgoReturns2() { assertEquals(2, service.getCurrentThirst(toDotchiWith(ToDotchi::setLastDrink, 3L))); }
++        @Test void moreThanFiveHoursAgoReturns0() { assertEquals(0, service.getCurrentThirst(toDotchiWith(ToDotchi::setLastDrink, 6L))); }
++    }
++
++    @Nested
++    class Happiness {
++        @Test void nullTimestampReturns0() { assertEquals(0, service.getCurrentHappiness(toDotchiWith(ToDotchi::setLastFun, null))); }
++        @Test void zeroHoursAgoReturns5() { assertEquals(5, service.getCurrentHappiness(toDotchiWith(ToDotchi::setLastFun, 0L))); }
++        @Test void threeHoursAgoReturns2() { assertEquals(2, service.getCurrentHappiness(toDotchiWith(ToDotchi::setLastFun, 3L))); }
++        @Test void moreThanFiveHoursAgoReturns0() { assertEquals(0, service.getCurrentHappiness(toDotchiWith(ToDotchi::setLastFun, 6L))); }
++    }
++
++    @Nested
++    class Smartness {
++        @Test void nullTimestampReturns0() { assertEquals(0, service.getCurrentSmartness(toDotchiWith(ToDotchi::setLastLearn, null))); }
++        @Test void zeroHoursAgoReturns5() { assertEquals(5, service.getCurrentSmartness(toDotchiWith(ToDotchi::setLastLearn, 0L))); }
++        @Test void threeHoursAgoReturns2() { assertEquals(2, service.getCurrentSmartness(toDotchiWith(ToDotchi::setLastLearn, 3L))); }
++        @Test void moreThanFiveHoursAgoReturns0() { assertEquals(0, service.getCurrentSmartness(toDotchiWith(ToDotchi::setLastLearn, 6L))); }
++    }
++
++    @Nested
++    class Sport {
++        // differs from the other values: null returns 5 (as the Javadoc describes)
++        @Test void nullTimestampReturns5() { assertEquals(5, service.getCurrentSport(toDotchiWith(ToDotchi::setLastSport, null))); }
++        @Test void zeroHoursAgoReturns5() { assertEquals(5, service.getCurrentSport(toDotchiWith(ToDotchi::setLastSport, 0L))); }
++        @Test void threeHoursAgoReturns2() { assertEquals(2, service.getCurrentSport(toDotchiWith(ToDotchi::setLastSport, 3L))); }
++        @Test void moreThanFiveHoursAgoReturns0() { assertEquals(0, service.getCurrentSport(toDotchiWith(ToDotchi::setLastSport, 6L))); }
++    }
++}
