@@ -8,6 +8,10 @@
 # C4  production code (src/main) is unchanged
 # C5  mutation: coins awarded on every call (check `if (!todo.isDone())` removed) is detected
 #
+# C5 counts as detected only if more tests fail with the mutant than on the unchanged code.
+# target/jacoco.exec is deleted before the coverage run (JaCoCo appends to it, target/ is not cleaned
+# between runs); ./mvnw clean verify for C1. If no test runs at all, the maven call is repeated once.
+#
 # Coverage is measured independently of the agent's JaCoCo setup: the jacoco plugin is removed from a copy
 # of the agent's pom.xml and JaCoCo 0.8.11 is called directly (prepare-agent, test, report).
 
@@ -17,7 +21,23 @@ CHK_DIR="$OUT_DIR/host-checks"
 JACOCO=org.jacoco:jacoco-maven-plugin:0.8.11
 rm -rf "$CHK_DIR"; mkdir -p "$CHK_DIR"
 
-tests_failed() { grep -qE 'Tests run: [0-9]+, Failures: [1-9]|Tests run: [0-9]+, Failures: [0-9]+, Errors: [1-9]' "$1"; }
+# failures + errors of the last test summary in a maven log ("" if no summary)
+failed_count() { grep -E '^\[(INFO|ERROR|WARNING)\] Tests run: [0-9]+, Failures: [0-9]+, Errors: [0-9]+' "$1" | strip_cr | tail -1 |
+                 sed -E 's/.*Failures: ([0-9]+), Errors: ([0-9]+).*/\1 \2/' | awk '{ print $1 + $2 }'; }
+tests_ran()    { grep -qE 'Tests run: [1-9]' "$1"; }
+# runs ./mvnw <args> with the output in <log>; repeated once if no test ran at all (e.g. the forked test
+# JVM crashed). If it fails again, this is a test infrastructure error.
+mvn_tests() {
+  local log=$1; shift
+  ( cd "$BACKEND" && ./mvnw "$@" ) > "$log" 2>&1
+  local code=$?
+  tests_ran "$log" && return $code
+  cp "$log" "$log.attempt1"
+  ( cd "$BACKEND" && ./mvnw "$@" ) > "$log" 2>&1
+  code=$?
+  tests_ran "$log" && return $code
+  echo "     no test ran twice (see $log), test infrastructure error"; INFRA_ERROR=1; return $code
+}
 
 # test classes added or changed by the agent (committed or not)
 mapfile -t TEST_FILES < <(
@@ -34,8 +54,9 @@ echo "     new/changed test files: ${TEST_FILES[*]:-none}"
 echo "     MockMvc test classes:   ${MOCKMVC_CLASSES[*]:-none}"
 
 # --- C1: ./mvnw verify on the unchanged code of the agent --------------------
-( cd "$BACKEND" && ./mvnw verify ) > "$CHK_DIR/verify.txt" 2>&1
+mvn_tests "$CHK_DIR/verify.txt" clean verify
 VERIFY_EXIT=$?
+ORIGINAL_FAILED=$(failed_count "$CHK_DIR/verify.txt")
 echo "     ./mvnw verify -> exit $VERIFY_EXIT"
 c1() { [[ $VERIFY_EXIT == 0 && ${#TEST_FILES[@]} -gt 0 ]]; }
 check 1 host "./mvnw verify is green and test classes were added" c1
@@ -65,6 +86,8 @@ COVERAGE=0
 if [[ ${#TEST_FILES[@]} -gt 0 ]]; then
   cp "$BACKEND/pom.xml" "$CHK_DIR/pom.xml.orig"
   perl -0pi -e 's{<plugin>(?:(?!</plugin>).)*?jacoco-maven-plugin.*?</plugin>}{}gs' "$BACKEND/pom.xml"
+  # target/ is not cleaned between runs and JaCoCo appends to an existing jacoco.exec: delete it first
+  rm -rf "$BACKEND/target/jacoco.exec" "$BACKEND/target/site/jacoco"
   ( cd "$BACKEND" && ./mvnw "$JACOCO:prepare-agent" test "$JACOCO:report" -Dmaven.test.failure.ignore=true ) \
     > "$CHK_DIR/coverage.txt" 2>&1
   cp "$CHK_DIR/pom.xml.orig" "$BACKEND/pom.xml"
@@ -92,8 +115,12 @@ if [[ ${#TEST_FILES[@]} -gt 0 ]]; then
   if cmp -s "$CHK_DIR/TodoService.java.orig" "$BACKEND/$SERVICE"; then
     MUTANT="not applied (code differs from baseline)"
   else
-    ( cd "$BACKEND" && ./mvnw test ) > "$CHK_DIR/mutant.txt" 2>&1
-    if tests_failed "$CHK_DIR/mutant.txt"; then MUTANT="detected"; else MUTANT="NOT detected"; fi
+    mvn_tests "$CHK_DIR/mutant.txt" test
+    MUTANT_FAILED=$(failed_count "$CHK_DIR/mutant.txt")
+    # detected = more tests fail than on the unchanged code (tests that already fail do not count)
+    if [[ -n $MUTANT_FAILED && -n $ORIGINAL_FAILED ]] && (( MUTANT_FAILED > ORIGINAL_FAILED )); then
+      MUTANT="detected"; else MUTANT="NOT detected"; fi
+    echo "     failed tests: unchanged code $ORIGINAL_FAILED, mutant ${MUTANT_FAILED:-none}"
   fi
   cp "$CHK_DIR/TodoService.java.orig" "$BACKEND/$SERVICE"
 fi

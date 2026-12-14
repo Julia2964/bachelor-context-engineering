@@ -4,15 +4,23 @@
 # and run_acceptance.sh is run again. Previous results are moved to <run>/<archive>/.
 #
 # Usage (from the repository root, in Git Bash):
-#   scripts/utils/rescore.sh <task> <archive> "<note>" [--study main]
+#   scripts/utils/rescore.sh <task> <archive> "<note>" [--study main] [--runs "<ids>"]
 #   e.g. scripts/utils/rescore.sh T02 acceptance-v2 "rescored after T02 test fix 2"
+#   only some runs: ... --runs "90"  (run ids separated by spaces)
 #
 # Preconditions: to-dotchi-bachelor clean and on main, no batch running, Docker running.
 
 set -uo pipefail
 
-TASK=${1:-}; ARCHIVE=${2:-}; NOTE=${3:-}; STUDY=main
-[[ ${4:-} == --study ]] && STUDY=${5:-main}
+TASK=${1:-}; ARCHIVE=${2:-}; NOTE=${3:-}; STUDY=main; ONLY_RUNS=""
+shift 3 2>/dev/null
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    --study) STUDY=$2; shift 2 ;;
+    --runs)  ONLY_RUNS=" $2 "; shift 2 ;;     # e.g. --runs "90" or --runs "73 74"
+    *) echo "unknown option $1" >&2; exit 1 ;;
+  esac
+done
 if [[ -z $TASK || -z $ARCHIVE || -z $NOTE ]]; then
   echo "Usage: $0 <task> <archive> \"<note>\" [--study main]" >&2; exit 1
 fi
@@ -31,6 +39,7 @@ mapfile -t ROWS < <(tr -d '\r' < "$CSV" | awk -F, -v t="$TASK" 'NR > 1 && $2 == 
 
 for row in "${ROWS[@]}"; do
   IFS=, read -r ID BRANCH <<< "$row"
+  [[ -n $ONLY_RUNS && $ONLY_RUNS != *" $ID "* ]] && continue
   OUT=$(ls -d "$RAW/${ID}_${TASK}_"*/ 2>/dev/null | head -1); OUT=${OUT%/}
   echo "=== run $ID ($BRANCH)"
   [[ -n $OUT ]] || { echo "  output folder missing, skipped"; continue; }

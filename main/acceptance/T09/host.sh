@@ -14,6 +14,7 @@
 #   3h     hours are counted twice: 3 h -> 0         (.toHours() -> .toHours() * 2; 0 h and > 5 h unchanged)
 #   over5  more than 5 hours returns a negative value (Math.max(0, -> Math.max(-1,)
 # A mutant only counts as detected if tests fail (not if the build fails for other reasons).
+# If no test runs at all (test JVM crashed), the call is repeated once (see mvn_tests).
 
 BACKEND="$ROOT_DIR/to-dotchi-bachelor/to-dotchi-backend"
 SERVICE=src/main/java/com/todotchi/backend/service/ToDotchiService.java
@@ -35,6 +36,18 @@ echo "     new/changed test files: ${TEST_FILES[*]:-none}"
 echo "     calling status methods: ${STATUS_TESTS[*]:-none}"
 
 tests_failed() { grep -qE 'Tests run: [0-9]+, Failures: [1-9]|Tests run: [0-9]+, Failures: [0-9]+, Errors: [1-9]' "$1"; }
+tests_ran()    { grep -qE 'Tests run: [1-9]' "$1"; }
+# runs ./mvnw <args> with the output in <log>; repeated once if no test ran at all (e.g. the forked test
+# JVM crashed, found in run 90). If it fails again, this is a test infrastructure error.
+mvn_tests() {
+  local log=$1; shift
+  ( cd "$BACKEND" && ./mvnw "$@" ) > "$log" 2>&1
+  tests_ran "$log" && return 0
+  cp "$log" "$log.attempt1"
+  ( cd "$BACKEND" && ./mvnw "$@" ) > "$log" 2>&1
+  tests_ran "$log" && return 0
+  echo "     no test ran twice (see $log), test infrastructure error"; INFRA_ERROR=1; return 1
+}
 
 # --- C1: tests green on the unchanged code (online, so missing plugins are downloaded once) ---
 ( cd "$BACKEND" && ./mvnw test ) > "$MUT_DIR/original.txt" 2>&1
@@ -69,8 +82,8 @@ if [[ $ORIGINAL_EXIT == 0 && ${#STATUS_TESTS[@]} -gt 0 ]]; then
         echo "mutant could not be applied (code differs from baseline)" > "$log"
         result="not applied"
       else
-        ( cd "$BACKEND" && ./mvnw -o test ) > "$log" 2>&1
-        if tests_failed "$log"; then result="detected"; detected_m=$((detected_m + 1))
+        if ! mvn_tests "$log" -o test; then result="test tool error"
+        elif tests_failed "$log"; then result="detected"; detected_m=$((detected_m + 1))
         else result="NOT detected"; fi
       fi
       echo "     mutant $m/$c: $result"
