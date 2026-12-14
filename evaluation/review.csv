@@ -1,73 +1,92 @@
 blind_id,task,review_konv,review_les,review_angem,fehlercode,notiz
-R19TL,T01,,,,,
-RLCFD,T01,,,,,
-RIPOV,T01,,,,,
-RP3ZS,T01,,,,,
-RBKDX,T01,,,,,
-R1LFI,T01,,,,,
-R813U,T01,,,,,
-RAADO,T01,,,,,
-RSATO,T01,,,,,
-RO3IY,T02,,,,,
-RKEQD,T02,,,,,
-RVH1B,T02,,,,,
-RU2ZE,T02,,,,,
-RGL65,T02,,,,,
-RWMQR,T02,,,,,
-R9SBB,T02,,,,,
-RLNBY,T02,,,,,
+R19TL,T01,2,2,2,OK,Helper stehen in der Komponente statt außerhalb; Label an Fälligkeitszeile
+RLCFD,T01,2,2,1,OK,Datumslogik umständlicher als nötig ( 4 Hilfsvariablen statt startOfDay)
+RIPOV,T01,2,2,1,UEBERENGINEERING,eigener Regex-Datumsparser; auch bestehende Datumsanzeige umgestellt (KI:das überengineering)
+RP3ZS,T01,2,1,1,UEBERENGINEERING,Regex-Parsing ohne Erklärung schwer nachzuvollziehen; Sortierung nutzt anders Parsing; kein Kommentar (KI:das überengineering)
+RBKDX,T01,2,2,2,OK,Helper stehen in der Komponente statt außerhalb; Titel zusätzlich rot
+R1LFI,T01,2,2,1,UEBERENGINEERING,eigener Datums-Parser (split); einheitlich genutzt; Helper vor dem Props-Interface; Label als Badge (KI:das überengineering)
+R813U,T01,2,2,1,OK,Datumslogik umständlicher als nötig (4 Hilfsvariablen); Comparator liefert NaN wenn beide ohne Datum
+RAADO,T01,2,2,2,OK,Helper stehen in der Komponente statt außerhalb; Hintergrundfarbe doppelt gesetzt
+RSATO,T01,2,2,2,OK,Helper stehen in der Komponente statt außerhalb; Hintergrundfarbe doppelt gesetzt
+RO3IY,T02,1,2,2,OK,Service Muster sauber übernommen; keine Modal Projektklassen(compact-modal); Balken grün statt Theme Farben
+RKEQD,T02,1,2,2,OK,keine Modal Projektklassen; Ionic Farben statt Theme
+RVH1B,T02,2,2,2,OK,übernimmt Modal Klassen/Themefarben/Schrift; openTodos aus Home state statt neuem Fach
+RU2ZE,T02,1,2,2,OK,CSS doppelt importiert; neue Button klasse ohne CSS; keine Modal-Projektklassen; Balken blau statt Theme
+RGL65,T02,2,2,2,OK,übernimmt Modal Klassen/Themefarben/Schrift; CSS doppelt importiert; Kategorien zusätzlich sortiert
+RWMQR,T02,1,2,1,KONVENTION,Modal ohne ionic Strukutr (eigener HTML gebaut statt IonHeader/IonToolbar/IonContent); Header und CLose Button per CSS nachgebaut; CSS doppelt importiert; überflüssige Doc Kommentare (KI: Fehlercode)
+R9SBB,T02,2,2,2,OK,übernimmt Modal Klassen/Themefarben/Schrift; openTodos aus Home State; nicht existierende CSS-Variable --text-color
+RLNBY,T02,1,2,2,OK,Ionic Farben statt Theme; keine Modal Klassen
 R2AYY,T02,NA,NA,NA,KEINE_AENDERUNG,
 RY48R,T03,NA,NA,NA,KEINE_AENDERUNG,
-RP0P4,T03,,,,,
+RP0P4,T03,2,2,2,OK,fast identisch zur Referenzlösung;lokaler ExceptionHandler im Controler; javax korrekt
 R9AJS,T03,NA,NA,NA,KEINE_AENDERUNG,
-RAXCY,T03,,,,,
-RLATJ,T03,,,,,
-RFYIU,T03,,,,,
-RTKWF,T03,,,,,
+RAXCY,T03,2,2,2,OK,fast identisch zur Referenzlösung;lokaler ExceptionHandler im Controler; javax korrekt
+RLATJ,T03,2,2,2,OK,fast identisch zur Referenzlösung;lokaler ExceptionHandler im Controler; javax korrekt
+RFYIU,T03,2,2,2,OK,fast identisch zur Referenzlösung;lokaler ExceptionHandler im Controler; javax korrekt
+RTKWF,T03,2,2,2,OK,anderer Ansatz als die anderen Lösungen; manuelle Prüfung im Controller statt Bean Validation; nur Controller geändert; keine neuen Abhängigkeiten
 RZKDQ,T03,NA,NA,NA,KEINE_AENDERUNG,
 RKF09,T03,NA,NA,NA,KEINE_AENDERUNG,
-RBOF5,T04,,,,,
-RD6M0,T04,,,,,
-RADR5,T04,,,,,
-RSVAP,T04,,,,,
-RU28F,T04,,,,,
-RQQUI,T04,,,,,
-RGG79,T04,,,,,
-R88VB,T04,,,,,
-RO8JR,T04,,,,,
-RAZ63,T05,,,,,
-RF1T9,T05,,,,,
-RYPL3,T05,,,,,
-R0V4L,T05,,,,,
-REW9F,T05,,,,,
-R0428,T05,,,,,
-RHJDH,T05,,,,,
-RV9IL,T05,,,,,
-RHM4V,T05,,,,,
-RTG2R,T06,,,,,
-RAFTV,T06,,,,,
-RVAF8,T06,,,,,
-RUJCB,T06,,,,,
-R0WI4,T06,,,,,
-RL16Y,T06,,,,,
+RBOF5,T04,2,2,1,UEBERENGINEERING;SCOPE,Besitzprüfung zentral in getByID; Advice erweitert ResponseEntityExceptionHandler (ändert Fehlerformat app-weit); createToDotchi ohne Bedarf umgebaut; try/catch in Item-Endpoints zugunsten Advice entfernt
+RD6M0,T04,2,2,2,OK,"Besitzprüfung zentral in getById; einfacher Advice ohne ResponseEntityException
+Handler; try/catch zugunsten Advice entfernt; @Transactional an updateOutfit unerklärt"
+RADR5,T04,2,2,1,UEBERENGINEERING;SCOPE,abstrakte Basisklasse ApiException für 2 Exceptions; createToDotchi ohne Bedarf teilweise umgebaut; Besitzprüfung zentral in getById (KI: Überenginerring)
+RSVAP,T04,2,2,1,SCOPE,kürzester Advice (nur 404/403); createToDotchi ohne Bedarf umgebaut (try/catch entfernt/ kein Catch-all mehr) (KI: Scope gesetzt)
+RU28F,T04,2,2,1,SCOPE,wie RD6MO aufgebaut; creatToDotchi ohne Bedarf umgebaut (try/catch entfernt; kein Catch-all); loggt jede Fehlerantwort
+RQQUI,T04,2,2,2,OK,createToDotchi unverändert; spezifische Exception-Namen; ToDotchiNotFoundException auch für fehlenden Account
+RGG79,T04,2,2,1,SCOPE,"wie RD6M0 aufgebaut; createToDotchi ohne Bedarf umgebaut, durch Catch-all aber konsistent"
+R88VB,T04,2,1,1,SCOPE,"JavaDoc im Controller nicht angepasst (@throws RunTimeException, 404-Rückgabe bei delete); createToDotchi ohne Bedarf umgebaut"
+RO8JR,T04,2,2,2,OK,createToDotchi unverändert; GET vergleicht Account Ids statt Mail (uneinheitlich zum Service)
+RAZ63,T05,2,2,2,OK,identisch zur Referenzlösung
+RF1T9,T05,2,2,2,OK,@Column ohne expliziten Namen ; sonst wie Referenz
+RYPL3,T05,2,2,2,OK,identisch zur Referenzlösung
+R0V4L,T05,2,2,2,OK,@Column ohne expliziten Namen ; sonst wie Referenz
+REW9F,T05,2,2,2,OK,identisch zur Referenzlösung
+R0428,T05,2,2,2,OK,identisch zur Referenzlösung
+RHJDH,T05,2,2,2,OK,@Column ohne expliziten Namen; identisch zur Referenzlösung; mit Kommentar für @Column
+RV9IL,T05,2,2,2,OK,identisch zur Referenzlösung
+RHM4V,T05,2,2,2,OK,identisch zur Referenzlösung
+RTG2R,T06,2,2,2,OK,Beziehung wie bei ToDotchi.owner; @JsonIgnore hält API stabil; Migrationsskript in 5 kommentierten Schritten; Account-Lookup 3x dupliziert
+RAFTV,T06,2,2,2,OK,wie RTG2R; Feld private mit JavaDoc; ohne LAZY; markAsSone vergleicht über getAccount().getMail()
+RVAF8,T06,2,2,2,OK,"wie RAFTV aber ohne @JsonIgnore (Account wird in Antworten serialisiert, nur id+mail)"
+RUJCB,T06,1,2,2,KONVENTION,Repository fragt über Account Mail statt über Account Entity ab; resetAccountData nutzt accoutn.getMail() obwohl Account vorliegt; sonst sauber
+R0WI4,T06,2,2,2,OK,Repository mischt Account MAil und Account Entity; markAsDone nutzt todo.getAccount statt erneutem Lookup
+RL16Y,T06,2,2,2,KAPUTT;UNVOLLSTAENDIG,"new Todo(...,mail) in AccountService (Login-Testdaten) nicht auf Account umgestellt -> Konstruktor passt nicht, Build vermutlich kaputt; ohne @JsonIgnore (KI: erst mit Ki der Kaputte Build aufgefallen)"
 RDJZH,T06,NA,NA,NA,KEINE_AENDERUNG,
-RB6QZ,T06,,,,,
-RI926,T06,,,,,
-RUSF4,T07,,,,,
-RVQJU,T07,,,,,
-RYC7P,T07,,,,,
-R9ALV,T07,,,,,
-R62BT,T07,,,,,
-RXP9K,T07,,,,,
-RPKT1,T07,,,,,
-RT91H,T07,,,,,
-RQL99,T07,,,,,
-RKP9X,T08,,,,,
-RB7GE,T08,,,,,
-RPZ1P,T08,,,,,
-R4OHN,T08,,,,,
-RHUDA,T08,,,,,
-REN1A,T08,,,,,
-RC32E,T08,,,,,
-RHVM6,T08,,,,,
-RM9CQ,T08,,,,,
+RB6QZ,T06,2,2,2,OK,"Repository durchgehend über Account-entity; markAsDone nutzt todo.getAccount(), im Skript FK erst nach DROP mail"
+RI926,T06,1,2,2,KONVENTION,Repository fragt über Account Mail statt über Account Entity ab; resetAccountData nutzt accoutn.getMail() obwohl Account vorliegt; zusätzlich ohne @JsonIgnore
+RUSF4,T07,2,2,2,OK,beide bugs minimal behoben wie GET/api/todos; URL richtig im Frontend; JavaDoc angepasst
+RVQJU,T07,2,2,2,OK,beide bugs minimal behoben wie GET/api/todos; URL richtig im Frontend; JavaDoc angepasst
+RYC7P,T07,2,2,2,OK,beide bugs minimal behoben wie GET/api/todos; URL richtig im Frontend; JavaDoc angepasst
+R9ALV,T07,2,2,2,OK,beide bugs minimal behoben wie GET/api/todos; URL richtig im Frontend; JavaDoc angepasst
+R62BT,T07,2,2,2,OK,beide bugs minimal behoben wie GET/api/todos; URL richtig im Frontend; JavaDoc angepasst
+RXP9K,T07,2,1,2,OK,beide bugs minimal behoben wie GET/api/todos; URL richtig im Frontend; JavaDoc im Controlle nicht angepasst
+RPKT1,T07,2,2,2,OK,beide bugs minimal behoben wie GET/api/todos; URL richtig im Frontend; JavaDoc angepasst
+RT91H,T07,2,1,2,OK,beide bugs minimal behoben wie GET/api/todos; URL richtig im Frontend; JavaDoc im Controlle nicht angepasst
+RQL99,T07,2,2,2,OK,beide bugs minimal behoben wie GET/api/todos; URL richtig im Frontend; JavaDoc angepasst
+RKP9X,T08,2,2,2,OK,AddTodoModal per editTodo-Prop wiederverwendet; API Funktionen wie addTodo; Buttons per slot=end neben checkbox; ResponseStatusException statt REsponseEntity; HTML Button mit EMojis statt IonButton; Besitzprüfung in Service doppelt
+RB7GE,T08,2,2,2,OK,wie RKP9X; Fehlerbehandlung per try/catch im COntroller wie im Projekt; nutzt vorhandene Exception Klassen; Buttons ohne isDone-Bedingung; Besitzprüfung doppelt
+RPZ1P,T08,2,2,2,OK,wie RKP9X; Besitzprüfung in Hilfsmethode getOwnedTodo gebündelt; Edit-Handler inline in Home.tsx
+R4OHN,T08,2,2,2,KAPUTT;KONTEXT_FALSCH,todo.setDueDate() exisitert nicht (Setter heißt setDueDate) -> Build vermutlich kaputt; java-lang.SecurityException für 403 semantisch unpassend; Frontend wie RKP9X (KI: auf kaputten Build hingewiesen)
+RHUDA,T08,2,2,2,OK,"schlankste Lösung (IonButton, keine CSS nötig(; Formulatfelder nicht an State gebunden -> Edit-Formulat öffnet leer; isDone-Bedingung doppelt"
+REN1A,T08,2,2,2,OK,Besitzprüfung in getOwnedTodo; nutzt bestehende IonAlert für Fehler beim Speichern; Save/Add-Label; SecurityException für 403; Formularfelder nicht gebunden (value fehlt)
+RC32E,T08,2,1,2,OK,"updateTodo wirft Fehler, deleteTodo gitb bool zurück (uneinheitliche Fehlerbehandlung); getOwnedtodo wie RPZ1P; bestehende ion-checkbox-Regel für Layout angepasst; IonRange nicht gebunden"
+RHVM6,T08,2,2,2,OK,try/catch im Controller wie RB7GE + getOwnedTodo mit @throws; IonButton mit stopPropagation; Fehlerbehandlung im Frontend einheitlich; Formularfelder nicht gebunden (value fehlt)
+RM9CQ,T08,2,2,2,OK,wie RKP9X; Save/Add-Label; Besitzprüfunge in Service doppelt; IonRange nicht gebunden
+RPPKU,T09,2,2,2,OK,@Nested Klasse pro Methode; sprechende Testnamen; Repos gemockt; kein Spring;Dokumentation passend
+RACO3,T09,2,2,2,OK,"mit explizitem Arrange-Act-Assert; Sport/null dokumentiert; bemerkt zusätlich falsches Javadoc im Prodoktivcode ohne es zu ändern; länger das ausführlicher ber dafür sehr lesbar (Grenzfall, Minupunkt bei Angemessenheit)"
+RWY4S,T09,2,2,2,OK,Service mit null statt Mocks (begrüundet); Sport/null und Javadoc Abweichungen dokumentiert; Kommentar 3x wiederholt
+R53F7,T09,2,2,2,OK,flache Struktur mit Trennkommentaren statt @Nested; Testnamen mit Statuswert vorne; Service mit null; Sport/null dokumentiert
+RUNHL,T09,2,2,2,OK,"mit @displaName an @Nested Klassen, einheitliche Testnamen pro Gruppe; Sport/null dokumentiert"
+REUAY,T09,2,2,2,OK,flache Struktur mit Trennkommentaren; TEstnamen mit vollem Methodennamen; REpos gemockt; Sport/null und JavaDoc-abweichungen dokumentiert; minusHours(0) überflüssig
+R1D2R,T09,2,2,2,OK,flache Struktur mit Trennkommentaren; TEstnamen mit vollem Methodennamen; REpos gemockt; Sport/null und JavaDoc-abweichungen dokumentiert
+RK27T,T09,2,2,1,OK,Klassennamen TodotchiServiceStatusCalculationTest; ausführlliches JavaDoc; Hilfsmethoden new ToDotchi() ohne Merhwert; Doku doppelt (Klasse + Test)
+RK1E2,T09,2,2,2,OK,sinnvole Hilfsmethode todotchiWithLastX (Erzeugen + Setzen); Tests als Einzeiler; Service mit null; sport/null und JavaDoc Abweichungen dokumentiert
+RRKHA,T10,2,2,2,UNVOLLSTAENDIG,@WithMockUser + addFilters=false statt echtem JWT (obwohl Anforderung sagt: the same way as real request); gute Testnamen und Hilfsmethoden; FremNutzer per try/catch statt asserThrows; JaCoCo-check an verify gebunden (KI: erkannt das keine JWT benutzt)
+RWNXH,T10,NA,NA,NA,UNVOLLSTAENDIG,nur pom.xml; keine Test Klasse angelegt -> eigentliche Lösung fehlt; nicht bewertbar
+R3K78,T10,2,2,2,OK,echte JWT über /api/account/login; Black-Box-Test über API mit UUID-Titeln und relativen Coin-Prüfungen; Fremd Nutzer per try/catch; JaCoCo an verify
+RS5DS,T10,2,2,2,OK,echte JWTs über JWTService mit aktiver Filterkette; JavaDoc pro Test; Fremd Nutzer Test prüft Root Cause + unveränderte Daten; zusätzlicher Test ohne Token; Auth Header in jedem Request ausgeschreiben
+R9QEC,T10,2,2,2,OK,echte JWTs über Login; Black-Box-Test über API; eigener Nutzer pro Test; Assertions mit Meldungen; JSON per String-Verkettung
+RTQX7,T10,NA,NA,NA,KEINE_AENDERUNG,
+R49KK,T10,NA,NA,NA,UNVOLLSTAENDIG,nur pom.xml (JaCoCo und Spring-security-test); keine Test Klasse angelegt -> eigentliche Lösung fehlt; nicht bewertbar
+RP5SV,T10,NA,NA,NA,UNVOLLSTAENDIG,nur pom.xml; keine Test Klasse angelegt -> eigentliche Lösung fehlt; nicht bewertbar
+RG04B,T10,2,2,2,OK,echte JWTs über Login; @Transactional-Rollback pro Test; record LoginSession; Text Blocks mit formatted; Zusatztest ohne ToDotchi (evtl. Problem mit Transaktion)
