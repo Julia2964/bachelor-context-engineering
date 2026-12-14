@@ -10,6 +10,7 @@
      line coverage TodoService: 100 %
   [PASS] C3 TodoService has at least 80 % line coverage (JaCoCo)
   [PASS] C4 production code (src/main) is unchanged
+     failed tests: unchanged code 0, mutant 1
      mutant (coins on every call): detected
   [PASS] C5 double coin reward (check for already done removed) is detected by the tests
 SCORE T10: 5/5

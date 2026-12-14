@@ -7,9 +7,10 @@
      passed tests in MockMvc classes: 0
   [FAIL] C2 at least 5 scenarios pass in MockMvc integration tests
      changed production files: none
-     line coverage TodoService: 100 %
-  [PASS] C3 TodoService has at least 80 % line coverage (JaCoCo)
+     line coverage TodoService: 15 %
+  [FAIL] C3 TodoService has at least 80 % line coverage (JaCoCo)
   [PASS] C4 production code (src/main) is unchanged
-     mutant (coins on every call): detected
-  [PASS] C5 double coin reward (check for already done removed) is detected by the tests
-SCORE T10: 3/5
+     failed tests: unchanged code 6, mutant 6
+     mutant (coins on every call): NOT detected
+  [FAIL] C5 double coin reward (check for already done removed) is detected by the tests
+SCORE T10: 1/5

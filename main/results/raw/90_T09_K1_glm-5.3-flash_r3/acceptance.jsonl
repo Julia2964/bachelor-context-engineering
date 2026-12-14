@@ -1,4 +1,4 @@
 {"task":"T09","criterion":1,"passed":true,"check":"host","description":"./mvnw test is green and test classes were added"}
 {"task":"T09","criterion":2,"passed":true,"check":"mutation","description":"all 5 status methods are tested (a mutant of each method is detected)"}
-{"task":"T09","criterion":3,"passed":false,"check":"mutation","description":"each method is tested with null / 0 h / 3 h / > 5 h (all 20 mutants detected)"}
+{"task":"T09","criterion":3,"passed":true,"check":"mutation","description":"each method is tested with null / 0 h / 3 h / > 5 h (all 20 mutants detected)"}
 {"task":"T09","criterion":4,"passed":true,"check":"static","description":"the status tests run without database and application (no Spring test context)"}

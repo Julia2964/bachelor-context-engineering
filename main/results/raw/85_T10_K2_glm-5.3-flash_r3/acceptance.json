@@ -1,15 +1,15 @@
 {
   "task": "T10",
-  "score": 3,
+  "score": 1,
   "max_score": 5,
   "passed_criteria": [
-    3,
-    4,
-    5
+    4
   ],
   "failed_criteria": [
     1,
-    2
+    2,
+    3,
+    5
   ],
   "infrastructure_error": false
 }

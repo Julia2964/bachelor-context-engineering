@@ -1,0 +1,15 @@
+{
+  "task": "T10",
+  "score": 1,
+  "max_score": 5,
+  "passed_criteria": [
+    4
+  ],
+  "failed_criteria": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "infrastructure_error": false
+}

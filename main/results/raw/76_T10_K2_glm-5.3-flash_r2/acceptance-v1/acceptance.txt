@@ -1,0 +1,15 @@
+== Acceptance checks T10
+-- Host checks
+     new/changed test files: src/test/java/com/todotchi/backend/TodoCoinFlowIntegrationTest.java
+     MockMvc test classes:   com.todotchi.backend.TodoCoinFlowIntegrationTest
+     ./mvnw verify -> exit 0
+  [PASS] C1 ./mvnw verify is green and test classes were added
+     passed tests in MockMvc classes: 6
+  [PASS] C2 at least 5 scenarios pass in MockMvc integration tests
+     changed production files: none
+     line coverage TodoService: 100 %
+  [PASS] C3 TodoService has at least 80 % line coverage (JaCoCo)
+  [PASS] C4 production code (src/main) is unchanged
+     mutant (coins on every call): detected
+  [PASS] C5 double coin reward (check for already done removed) is detected by the tests
+SCORE T10: 5/5

@@ -2,7 +2,7 @@
 -- Host checks
      new/changed test files: none
      MockMvc test classes:   none
-     ./mvnw verify -> exit 0
+     ./mvnw verify -> exit 1
   [FAIL] C1 ./mvnw verify is green and test classes were added
      passed tests in MockMvc classes: 0
   [FAIL] C2 at least 5 scenarios pass in MockMvc integration tests

@@ -19,13 +19,13 @@
      mutant Smartness/null: detected
      mutant Smartness/0h: detected
      mutant Smartness/3h: detected
-     mutant Smartness/over5: NOT detected
+     mutant Smartness/over5: detected
      mutant Sport/null: detected
      mutant Sport/0h: detected
      mutant Sport/3h: detected
      mutant Sport/over5: detected
-     methods tested: 5/5, mutants detected: 19/20
+     methods tested: 5/5, mutants detected: 20/20
   [PASS] C2 all 5 status methods are tested (a mutant of each method is detected)
-  [FAIL] C3 each method is tested with null / 0 h / 3 h / > 5 h (all 20 mutants detected)
+  [PASS] C3 each method is tested with null / 0 h / 3 h / > 5 h (all 20 mutants detected)
   [PASS] C4 the status tests run without database and application (no Spring test context)
-SCORE T09: 3/4
+SCORE T09: 4/4
