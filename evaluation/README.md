@@ -75,11 +75,6 @@ Rules:
 | `KAPUTT` | breaks the build or an existing function |
 | `KEINE_AENDERUNG` | empty diff |
 
-## Consistency check
-
-After all tasks are reviewed, 10 random diffs are rated a second time without looking at the
-first rating (`review_wdh.csv`). The agreement is reported as intra-rater reliability.
-
 ## After the review
 
 `review.csv`, `mapping.csv` and `main/results/results.csv` are merged into one table with

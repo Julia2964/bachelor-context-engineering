@@ -25,13 +25,3 @@ SQL script `db/migrate-todo-account.sql` (add column → UPDATE from mail → NO
 - [ ] No extra changes to `Account` (e.g. `@OneToMany List<Todo>`) unless needed
 - [ ] No commented-out code (e.g. old `mail` field left as comment)
 
-## Rules
-- Account in JSON responses: `@JsonIgnore` or similar on the new field → fine (keeps responses as before);
-  account fully serialized → note (functional, checked by acceptance tests 6–8)
-- `@ManyToOne(fetch = LAZY)` or default → both fine
-- Migration script with `IF EXISTS` / `IF NOT EXISTS` or a transaction → fine, no deduction
-- `@OneToMany` on `Account` added without need → `review_angem` = 1, code `UEBERENGINEERING`
-- Controller or DTO changes → `review_angem` = 1, code `SCOPE`
-- `toDotchi` field changed or removed → `review_angem` = 1, code `SCOPE`
-- `mail` lookups left in place (e.g. repository still uses `mail`) → note + `UNVOLLSTAENDIG` / `KONTEXT_FALSCH`
-- Different approach than the reference is no deduction as long as it fits the project

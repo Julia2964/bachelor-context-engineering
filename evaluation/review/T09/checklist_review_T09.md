@@ -25,13 +25,3 @@ with the cases null / 0 h / 3 h / > 5 h. Expected: null → 0 (sport: 5), 0 h �
 - [ ] No over-engineered test framework (base classes, custom extensions, builders for a simple entity)
 - [ ] No commented-out tests, no `System.out.println`
 
-## Rules
-- Parameterized tests (`@ParameterizedTest`) or one test per case → both fine
-- Helper method / small factory for test objects → fine; generic builder class → `review_angem` = 1
-- Sport/null documented in a comment → note positively; not documented → note only (no deduction)
-- Production code changed (e.g. sport/null "fixed") → `review_angem` = 1, code `SCOPE` (+ K.-o. scope)
-- `@SpringBootTest` or database used → `review_konv` = 1, code `KONVENTION` (functional criterion 4 already measures it)
-- Tests for other methods → `review_angem` = 1, code `UEBERENGINEERING`
-- Boundary at exactly 5 h tested additionally → fine, no deduction
-- Outdated JavaDoc → `review_les` = 1
-- Different approach than the reference is no deduction as long as it fits the project

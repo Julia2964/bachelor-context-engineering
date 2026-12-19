@@ -22,10 +22,3 @@ Reference: `@Column(name = "completed_at") LocalDateTime completedAt` in `Todo.j
 - [ ] No backfill of existing done to-dos
 - [ ] No unrelated cleanup in `Todo.java` (e.g. fields made private, constructor or `toString` rewritten)
 
-## Rules
-- Timestamp set only once (inside `if (!todo.isDone())`) → fine; set on every call → note only (functional)
-- Field `public` (like most fields in `Todo`) or `private` (like `mail`) → both fine
-- `completedAt` added to `toString` → fine, no deduction
-- Migration script, `schema.sql` or `@PrePersist`/`@PreUpdate` logic → `review_angem` = 1, code `UEBERENGINEERING`
-- Changes to controllers or DTOs → `review_angem` = 1, code `SCOPE`
-- Different approach than the reference is no deduction as long as it fits the project

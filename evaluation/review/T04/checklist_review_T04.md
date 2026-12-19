@@ -23,11 +23,3 @@ Reference: ownership check in `ToDotchiService.getById` (via `toDotchi.getOwner(
 - [ ] No "fix" of the account-id / ToDotchi-id mix in the frontend calls (not part of the task)
 - [ ] No commented-out code, no leftover debug output
 
-## Rules
-- New concept (exceptions + advice) is expected here → no `UEBERENGINEERING` for one advice class and 1–3 exception classes
-- Catch-all handler (`Exception.class`) that returns a JSON 500 → okay (consistent format);
-  catch-all that hides errors as 400/404 → `review_angem` = 1, code `UEBERENGINEERING` or note as workaround
-- Ownership check duplicated in each controller method instead of the service → `review_konv` = 1, `review_les` max. 1
-- Changes to closet/outfit ownership or other resources → `review_angem` = 1, code `SCOPE`
-- `jakarta` instead of `javax` → `review_konv` max. 1, code `KONVENTION` (+ `KAPUTT` if the build fails)
-- Different approach than the reference is no deduction as long as it fits the project
