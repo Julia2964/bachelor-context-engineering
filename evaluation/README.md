@@ -30,18 +30,9 @@ Runs are blinded per task in one go, so all runs of a task are shuffled together
 Already blinded runs are skipped; existing rows in `review.csv` are not changed.
 Runs with an empty diff get no file and are pre-filled with `NA` / `KEINE_AENDERUNG`.
 
-Reference diffs (from the repository root):
-
-    for t in T01 T02 T03 T04 T05 T06 T07 T08; do
-      git -C to-dotchi-bachelor diff baseline..reference/$t > evaluation/review/$t/REFERENZ.diff
-    done
-
 ## Review procedure
 
-One session per task (about 30-45 min for 9 runs).
-
-1. Write down 3-5 project conventions relevant to the task (checklist), e.g. layering
-   controller -> service -> repository, `javax` instead of `jakarta`, no `fetch` in components.
+1. Write down 3-5 project conventions relevant to the task (checklist)
 2. Open `REFERENZ.diff` next to the run diffs. The reference is an orientation, not the
    only correct solution.
 3. Go through `review.csv` from top to bottom and rate each diff:
@@ -52,9 +43,7 @@ One session per task (about 30-45 min for 9 runs).
 | `review_les` (readability) | hard to follow, unclear names | understandable with minor issues | clearly named, well structured |
 | `review_angem` (appropriateness) | unnecessary parts, workarounds, commented-out code | somewhat too much or cumbersome | minimal and fitting the task |
 
-4. If something stands out, add up to two error codes in `fehlercode` (most important first,
-   separated by `;`) and a short `notiz`.
-5. Record the first diff rated 0, 1 and 2 for each criterion as an anchor example and use it
+4. Record the first diff rated 0, 1 and 2 for each criterion as an anchor example and use it
    for all following ratings.
 
 Rules:
